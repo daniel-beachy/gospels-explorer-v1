@@ -48,3 +48,21 @@ Nobody can answer questions during these runs. Everything needed is in the repo.
 **Fallback:** if commentary sites won't open, publish O1 to O4 with the texts and the match, and mark the readings "not written yet". Don't write readings from memory.
 
 **Size:** 10%.
+
+---
+
+# Gospels Explorer: bugs found by a code check (Dec 22)
+
+Found by reading the site's code and running a scratch copy of the built site with its own public data. Nothing is fixed yet. **Do these before O4**, which sends more people to Passage and Reader by link. Each fix gets a check that fails before it and passes after.
+
+The data itself came out clean: every verse belongs to one passage, none is there twice, and word links go both ways. The 11 verses with no text are ones modern editions leave out (Mark 9:44, for example).
+
+| Id | Item | Done when | Size |
+|---|---|---|---|
+| B1 | **Going back can blank the whole site.** `Passage.tsx` keeps `hover` when the passage changes, then reads `unit.text[hover.g]!.align[hover.i]`. If the new passage lacks that Gospel (or has fewer words), it throws, and React removes the page. Reproduced: open `#/p/cana`, then `#/p/baptism`, rest the mouse on a word in Mark, press Back. The page is empty until a reload | `hover` is cleared when the passage changes and the lookup allows for a missing Gospel; the steps above show Cana | 0.2 |
+| B2 | **A link to a verse opens at the top of the chapter on a slow connection.** `Reader.tsx` scrolls once, 250 ms after the address changes, whether or not the Gospel (1 to 1.75 MB) has loaded. Reproduced with one second added to each data file: `#/read/mk/16?v=9` stays at the top. With no delay it scrolls correctly | The scroll waits for the verses to be on the page; the link lands on verse 9 with the delay too | 0.2 |
+| B3 | **The word popup gives wrong grammar for about 2,500 words.** `cng` in `src/greek.ts` reads each code letter by letter, so N always means nominative first and neuter after that. "I", "we" and "you" as subjects (`P-1NS`, `P-1NP`, `P-2NS`) say "neuter" instead of "nominative". "Not" (`PRT-N`, 1,241 words, and `CONJ-N`, `ADV-N`) says "nominative" instead of "negative". Names that don't change form (`N-PRI`, 460) say "plural", and numbers (`A-NUI`, 281) say "nominative". `S-1SNSM` and `ADV-S` are off too. Reproduced by running `decodeMorph` on every code in the data | Codes are read by position for each part of speech; a test covers every code in the data | 0.4 |
+| B4 | **"Son" is spelled `hyios`.** `translit` in `src/greek.ts` turns υ into "u" only after α, ε, η and ο, so υἱός misses out. In the SBL style the file names, υι is a pair and the word is `huios`. 254 words. Reproduced by running it | υἱός gives `huios`; `kyrios` and `hypo` stay as they are | 0.1 |
+| B5 | **Three passages say two Gospels "only" when John has them too.** The label ignores John, so Walking on the water, the anointing at Bethany, and Jesus appearing to the women (`walking-water`, `anointing`, `appearance-women`) are tagged "Matthew & Mark", with the hint "Shared by Matthew and Mark only". The map adds "; also in John" to that, which contradicts it. Reproduced on the site | The label and hint name John where he has the passage; the theory text still counts only the first three Gospels | 0.1 |
+
+**Size:** 1%.
