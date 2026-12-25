@@ -66,3 +66,14 @@ The data itself came out clean: every verse belongs to one passage, none is ther
 | B5 | **Three passages say two Gospels "only" when John has them too.** The label ignores John, so Walking on the water, the anointing at Bethany, and Jesus appearing to the women (`walking-water`, `anointing`, `appearance-women`) are tagged "Matthew & Mark", with the hint "Shared by Matthew and Mark only". The map adds "; also in John" to that, which contradicts it. Reproduced on the site | The label and hint name John where he has the passage; the theory text still counts only the first three Gospels | 0.1 |
 
 **Size:** 1%.
+
+## Extra round: another bug hunt
+
+**Only when nothing else is left.** Take Z1 or Z2 only if every other item in this file is `done` or `blocked`, and the other projects in the picker's list have no ordinary item left either (look at their queues and logs). Until then, leave this section alone.
+
+| Id | Item | Done when | Size |
+|---|---|---|---|
+| Z1 | **Hunt.** Look for real bugs with fresh eyes, first in what changed since Dec 26 and then in the parts no earlier list covers. Use the app the way a visitor would (odd input, empty data, slow or failed loading, back button, keyboard only, 375 px, dark mode), and read the code behind anything that shows a number or a claim. Have a separate subagent try to disprove each find. Keep only what you can reproduce. Write them in `docs/bugs-found.md`, worst first: what happens, how to see it, where in the code | Every bug listed was reproduced, and the steps are written down; or the log says what was checked and that nothing was found | 1 |
+| Z2 | **Fix.** After Z1, by a run that didn't write the list. Reproduce each bug first and drop the ones that don't hold up. Then fix the rest, worst first, each with a test that failed before the fix. Mark each one fixed, dropped or left in the file, with the reason | Checks pass; nothing on the list is unmarked; screens that changed were looked at again; live if this repo publishes | 1.5 |
+
+**Don't** restyle, rename or rewrite working code, or add features. If a find could let someone get at data they shouldn't, fix it and describe it only as "input handling fixed": this repo is public.
