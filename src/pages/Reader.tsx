@@ -19,8 +19,15 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
 
   useEffect(() => {
     setOpenVar(v ? new Set([`${ch}:${v}`]) : new Set())
-    if (v) setTimeout(() => document.getElementById(`v-${ch}-${v}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250)
   }, [g, ch, v])
+
+  // Scroll to the linked verse once the verses are on the page, however long they take to load.
+  const ready = !!verses && !!index
+  useEffect(() => {
+    if (!v || !ready) return
+    const t = setTimeout(() => document.getElementById(`v-${ch}-${v}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250)
+    return () => clearTimeout(t)
+  }, [g, ch, v, ready])
 
   const units = useMemo(() => Object.fromEntries((index?.units ?? []).map(u => [u.id, u])), [index])
   const signature = useMemo(() => new Set((fps?.[g] ?? []).filter(f => f.count >= 6 && f.z > 2).slice(0, 25).map(f => f.lemma)), [fps, g])
