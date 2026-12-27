@@ -22,6 +22,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:28 UTC | done | O3 | `#/ot/<passage>`: Gospel, old Greek translation and Hebrew side by side with English under each word, stacked on phones; a card for any word names its partner; verses around it one tap away; arrow keys walk the words. Browser checks open all 177 links. Seen at 1440, 1024 and 375 px, light and dark, on Isa 7:14, 42:1-4, 53, Psa 22, Zec 12, Dan 7. No menu entry until O4; the readings say they aren't written yet
 2026-12-27 13:28 UTC | lock | O4
 2026-12-27 13:32 UTC | done | O4 | `#/ot`: 74 passages joined by 177 lines to the four Gospels, colored by how much of the wording is shared (old Greek or Hebrew), filters by Gospel, book and kind kept in the address, and a full list below. New menu entry, a card on the home page, a panel on Passage and flags in Reader. Also fixed on the old pages: headings covering the first words of the synopsis on phones, and Discoveries scrolling sideways at 375 px. Menu button now from 1100 px. Seen at 1440, 1024 and 375 px, light and dark. Not tried on a real phone, Safari or Firefox
+2026-12-27 14:06 UTC | lock | O5
 
 ## For the owner
 
