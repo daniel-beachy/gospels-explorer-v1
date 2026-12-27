@@ -44,7 +44,7 @@ def form(s):
 def lxx_tokens(ref):
     """[word, punctuation after] for one verse."""
     out = []
-    for w in lxx(ref).split():
+    for w in re.sub(r"\bμή ποτε\b", "μήποτε", lxx(ref)).split():      # printed as two words in Psalm 91:12
         m = re.match(r"^(.*?)([.,;·:]*)$", w)
         if bare(m[1]):
             out.append([m[1].replace("ʼ", "’"), m[2]])
@@ -156,13 +156,14 @@ def weight(g, lv):
     return (4 if content else 1) + (1 if lv == 2 else 0)
 
 
-def match_greek(G, span, O):
+def match_greek(G, span, O, fixed=None):
     """Pairs Gospel word -> (Old Testament word, level).
 
     Takes the best run of matching words in the same order (one missing word on either side allowed inside a run),
     then the next best among what is left, so clauses that changed places are still found. A run needs a word that
     carries meaning: "and the" alone is no evidence of anything."""
-    free_g, free_o, pairs = set(span), set(range(len(O))), {}
+    fixed = fixed or {}                                 # hand-made pairs; they also steady the small words beside them
+    free_g, free_o, pairs = set(span) - set(fixed), set(range(len(O))) - set(fixed.values()), {}
     lv = {(i, j): l for i in span for j in free_o if (l := level(G[i], O[j]))}
     while True:
         best, best_s = None, 0
@@ -189,21 +190,29 @@ def match_greek(G, span, O):
             pairs[i] = (j, lv[i, j])
             free_g.discard(i)
             free_o.discard(j)
-    # small words that sit right beside a matched word on both sides of the comparison
-    grew = True
-    while grew:
-        grew = False
-        for i in sorted(free_g):
-            for d in (-1, 1):
-                if i + d in pairs:
-                    j = pairs[i + d][0] - d
-                    if j in free_o and (i, j) in lv:
-                        pairs[i] = (j, lv[i, j])
-                        free_g.discard(i)
-                        free_o.discard(j)
-                        grew = True
-                        break
-    return pairs
+    # Small words are placed afresh, each beside the words around it: "me" next to its own verb, not an earlier "me".
+    small = {i for i, (j, l) in pairs.items() if weight(G[i], 1) == 1}
+    for i in small:
+        free_g.add(i)
+        free_o.add(pairs.pop(i)[0])
+    while True:
+        anchors = {**{i: j for i, (j, _) in pairs.items()}, **fixed}
+        best = None
+        for (i, j), l in lv.items():
+            if i not in free_g or j not in free_o or weight(G[i], 1) != 1:
+                continue
+            for a, b in anchors.items():
+                far, slip = abs(i - a), abs((i - a) - (j - b))
+                if far <= 4 and slip <= 2:
+                    cost = (slip * 2 + far + (0 if l == 2 else 3), i, j)
+                    if best is None or cost < best:
+                        best = cost
+        if best is None:
+            return pairs
+        _, i, j = best
+        pairs[i] = (j, lv[i, j])
+        free_g.discard(i)
+        free_o.discard(j)
 
 
 def build_link(link, a, books, greek, known):
@@ -230,17 +239,21 @@ def build_link(link, a, books, greek, known):
             return None
         return v_of[v], int(i)
 
-    pairs = match_greek(G, span, O)
+    fixed = {}
+    for part in ("changed", "same"):
+        for x, s in a.get(part, []):
+            o = spot(s, lambda r: len(lxx_tokens(r)))
+            for i in ranges(x):
+                if i not in span:
+                    errors.append(f"{where}: {part} word {i} is outside the span")
+                elif o:
+                    fixed[i] = at_o.index(o)
+                    if bool(level(G[i], O[fixed[i]])) != (part == "same"):
+                        errors.append(f"{where}: {i} {G[i][0]} is called {part} against {O[fixed[i]][0]}")
+    pairs = match_greek(G, span, O, fixed)
+    pairs.update({i: (j, level(G[i], O[j])) for i, j in fixed.items() if level(G[i], O[j])})
     g = {i: {"g": [at_o[j], SAME if l == 2 else ROOT_]} for i, (j, l) in pairs.items()}
-    for x, s in a.get("changed", []):
-        o = spot(s, lambda r: len(lxx_tokens(r)))
-        for i in ranges(x):
-            if i not in span:
-                errors.append(f"{where}: changed word {i} is outside the span")
-            elif i in g:
-                errors.append(f"{where}: {i} {G[i][0]} is called changed, but it matches {O[pairs[i][0]][0]}")
-            elif o:
-                g[i] = {"g": [o, CHANGED]}
+    g.update({i: {"g": [at_o[j], CHANGED]} for i, j in fixed.items() if i not in pairs})
     for x, s, kind in a.get("heb", []):
         o = spot(s, lambda r: len(hebrew()[r]["words"]))
         if kind not in ("=", "~"):
@@ -299,9 +312,14 @@ def check(only):
 
 
 # ---------- output ----------
+def vowels_only(s):
+    """Hebrew letters and vowel points, without the signs for chanting."""
+    return re.sub("[\u0591-\u05af\u05bd\u05c0]", "", s)
+
+
 def heb_word(w):
     """[Hebrew, transliteration, English] without the data set's division marks."""
-    word = w[0].split("\\")[0].replace("/", "")
+    word = vowels_only(w[0].split("\\")[0].replace("/", ""))
     sound = re.sub(r"[./\\-]", "", w[1]).lower()
     gloss = re.sub(r"<obj\.>", "", w[2])
     gloss = re.sub(r"<[^>]*>", "", gloss)                # words English doesn't need
@@ -313,7 +331,7 @@ def heb_word(w):
 def heb_text(ref):
     out = ""
     for w in hebrew()[ref]["words"]:
-        out += w[0].split("\\")[0].replace("/", "") + ("־" if "\\־" in w[0] else " ")
+        out += vowels_only(w[0].split("\\")[0].replace("/", "")) + ("־" if "\\־" in w[0] else " ")
     return out.strip()
 
 
