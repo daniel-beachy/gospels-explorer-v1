@@ -39,6 +39,9 @@ The processed data in `public/data` is committed. To rebuild it from the sources
 scripts/fetch_data.sh                 # downloads into data/raw (gitignored)
 python3 scripts/check_pericopes.py    # validates the parallel table
 python3 scripts/build_data.py         # alignment, statistics, variants -> public/data
+python3 scripts/check_quotations.py    # the list of Old Testament passages against the texts and two published lists
+python3 scripts/build_ot.py            # lines up each Gospel use with the Greek and Hebrew -> public/data/ot
+python3 -m unittest discover tests     # five passages worked by hand, and the verse numbers
 python3 scripts/build_notes.py        # compiles data/ai into public/data/notes.json, verifying every Greek citation
 ```
 

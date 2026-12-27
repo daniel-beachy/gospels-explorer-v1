@@ -5,7 +5,7 @@
 
 What is computed here, from the texts alone:
   same   the Gospel word stands in the Greek Old Testament passage in the same form
-  root   the same dictionary word in a different form
+  root   the same dictionary word in a different form, or a word from the same root (KIN below)
 What is written by hand (by AI, see data/ot/annot/) and only checked here:
   the dictionary form and plain English of each word of the Greek Old Testament
   span      which words of the Gospel verse are the quotation or echo
@@ -24,6 +24,11 @@ CONTENT = {"noun", "verb", "adj", "num", "adv", "pron"}
 FUNCTION = {"ὁ", "καί", "δέ", "ἐν", "εἰς", "ἐκ", "ἐπί", "ἀπό", "αὐτός", "σύ", "ἐγώ", "ὅτι", "γάρ", "οὗτος", "πρός", "ὅς",
             "κατά", "μετά", "διά", "εἰμί", "οὐ", "μή", "ἵνα", "ἡμεῖς", "ὑμεῖς", "ἀλλά", "ἤ", "τίς", "τις", "ἐάν", "ἄν", "ὡς",
             "περί", "πρό", "ὑπέρ", "παρά", "ὑπό", "ἀντί", "ἕως", "οὐδέ", "μηδέ", "τε", "ἑαυτοῦ", "πᾶς"}
+# Different dictionary words from one root, among those that stand in for each other in these passages.
+KIN = [set(x.split()) for x in """καλέω μετακαλέω ἐπικαλέω|κολλάω προσκολλάω|στρέφω ἐπιστρέφω|σκοτία σκότος|κλαίω ἀποκλαίω|κράζω κραυγάζω
+ἀποστέλλω ἐξαποστέλλω|ἐμπτύω ἔμπτυσμα|ῥαπίζω ῥάπισμα|ἀναβλέπω ἀνάβλεψις|εὐθύνω εὐθύς|ἀργύριον ἀργυροῦς|ἅγιος ἁγιάζω|ὁράω ἐφοράω
+πτέρνα πτερνισμός|ἀκούω ἀκοή|ἀνίστημι ἐξανίστημι|οἰκιακός οἶκος|μαρτυρία μάρτυς|ὁδός εὐοδόω|κρύπτω ἀποκρύπτω|βασιλεύω βασιλεία
+ἱστάνω ἵστημι|εὐθεῖα εὐθύς|φέρω ἐκφέρω|ἔρχομαι ἐξέρχομαι""".replace("\n", "|").split("|")]
 errors = []
 
 
@@ -142,12 +147,14 @@ def ranges(x):
 
 # ---------- the match with the Greek ----------
 def level(g, o):
-    """g = Gospel token, o = Old Testament token. 0 none, 1 same dictionary word, 2 same form."""
-    if form(g[0]) == form(o[0]):
-        return 2
+    """g = Gospel token, o = Old Testament token. 0 none, 1 same root, 2 same form."""
     lg, lo = bare(g[2]), bare(o[2])
+    # short words can look alike and be different words (ἡ "the", ἤ "or", ᾖ "is")
+    if form(g[0]) == form(o[0]) and (len(form(g[0])) > 3 or lg == lo or not lo):
+        return 2
     if lg != lo:
-        return 0
+        kin = any({unicodedata.normalize("NFC", g[2]), unicodedata.normalize("NFC", o[2])} <= k for k in KIN)
+        return 1 if kin else 0
     return 2 if g[4] == "N-PRI" else 1       # a name spelled differently is still the same name
 
 
@@ -161,7 +168,7 @@ def match_greek(G, span, O, fixed=None):
 
     Takes the best run of matching words in the same order (one missing word on either side allowed inside a run),
     then the next best among what is left, so clauses that changed places are still found. A run needs a word that
-    carries meaning: "and the" alone is no evidence of anything."""
+    carries meaning: "and the" alone is no evidence of anything, though three small words in a row in the same form are."""
     fixed = fixed or {}                                 # hand-made pairs; they also steady the small words beside them
     free_g, free_o, pairs = set(span) - set(fixed), set(range(len(O))) - set(fixed.values()), {}
     lv = {(i, j): l for i in span for j in free_o if (l := level(G[i], O[j]))}
@@ -182,7 +189,8 @@ def match_greek(G, span, O, fixed=None):
             # ties go to the run nearest what is already matched
             near = min((abs((i - j) - (p - q)) for p, (q, _) in pairs.items()), default=0)
             s -= min(near, 50) * 0.02
-            if s > best_s and any(weight(G[x], 1) > 1 for x, _ in run):
+            exact = sum(1 for (x, y), (x2, y2) in zip(run, run[1:]) if x2 - x == 1 and y2 - y == 1 and lv[x2, y2] == 2)
+            if s > best_s and (any(weight(G[x], 1) > 1 for x, _ in run) or (exact == len(run) - 1 >= 2 and lv[run[0]] == 2)):
                 best, best_s = run, s
         if not best:
             break
@@ -190,8 +198,10 @@ def match_greek(G, span, O, fixed=None):
             pairs[i] = (j, lv[i, j])
             free_g.discard(i)
             free_o.discard(j)
+        if not any(weight(G[x], 1) > 1 for x, _ in best):
+            fixed = {**fixed, **{i: j for i, j in best}}
     # Small words are placed afresh, each beside the words around it: "me" next to its own verb, not an earlier "me".
-    small = {i for i, (j, l) in pairs.items() if weight(G[i], 1) == 1}
+    small = {i for i, (j, l) in pairs.items() if weight(G[i], 1) == 1 and i not in fixed}
     for i in small:
         free_g.add(i)
         free_o.add(pairs.pop(i)[0])
@@ -203,8 +213,8 @@ def match_greek(G, span, O, fixed=None):
                 continue
             for a, b in anchors.items():
                 far, slip = abs(i - a), abs((i - a) - (j - b))
-                if far <= 4 and slip <= 2:
-                    cost = (slip * 2 + far + (0 if l == 2 else 3), i, j)
+                if far <= 4 and slip <= 2 and (l == 2 or (far == 1 and slip == 0)):
+                    cost = (slip * 2 + far + (0 if l == 2 else 1.5), i, j)
                     if best is None or cost < best:
                         best = cost
         if best is None:
@@ -248,9 +258,11 @@ def build_link(link, a, books, greek, known):
                     errors.append(f"{where}: {part} word {i} is outside the span")
                 elif o:
                     fixed[i] = at_o.index(o)
-                    if bool(level(G[i], O[fixed[i]])) != (part == "same"):
+                    alike = form(G[i][0]) == form(O[fixed[i]][0]) or bare(G[i][2]) == bare(O[fixed[i]][2])
+                    if alike if part == "changed" else not level(G[i], O[fixed[i]]):
                         errors.append(f"{where}: {i} {G[i][0]} is called {part} against {O[fixed[i]][0]}")
-    pairs = match_greek(G, span, O, fixed)
+    alone = set(a.get("none", []))                       # words that only look as if they had a partner
+    pairs = match_greek(G, [i for i in span if i not in alone], O, fixed)
     pairs.update({i: (j, level(G[i], O[j])) for i, j in fixed.items() if level(G[i], O[j])})
     g = {i: {"g": [at_o[j], SAME if l == 2 else ROOT_]} for i, (j, l) in pairs.items()}
     g.update({i: {"g": [at_o[j], CHANGED]} for i, j in fixed.items() if i not in pairs})
@@ -321,9 +333,13 @@ def heb_word(w):
     """[Hebrew, transliteration, English] without the data set's division marks."""
     word = vowels_only(w[0].split("\\")[0].replace("/", ""))
     sound = re.sub(r"[./\\-]", "", w[1]).lower()
-    gloss = re.sub(r"<obj\.>", "", w[2])
+    parts = [x.strip() for x in re.sub(r"<obj\.>", "", w[2]).split("/")]
+    noun = re.search(r"/?(?:H?N|H?A|H?V.[crs])[^/]*/Sp", w[4])     # not "he will take her"
+    if len(parts) > 1 and noun and parts[-1] in ("my", "your", "his", "her", "its", "our", "their"):
+        parts.insert(-1, parts.pop())                    # "father/ his" is "his father"
+    gloss = " ".join(parts)
     gloss = re.sub(r"<[^>]*>", "", gloss)                # words English doesn't need
-    gloss = re.sub(r"[\[\]/]", "", gloss).replace("Yahweh", "the LORD")
+    gloss = re.sub(r"[\[\]/¿]|(?<=\s)!", "", gloss).replace("Yahweh", "the LORD")
     gloss = re.sub(r"\s+", " ", gloss).strip().replace("the the LORD", "the LORD")
     return [word, sound, gloss or "–"]
 

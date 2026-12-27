@@ -1,4 +1,5 @@
 """Five passages worked out by hand from the texts, before the build was run on them, and the verse numbers.
+"root" is the same word in another form, or another word from the same root (ekalesa for metekalesa, argyria for argyrous).
 Run: python3 -m unittest discover tests"""
 import json, sys, unittest
 from pathlib import Path
@@ -79,8 +80,8 @@ class ByHand(unittest.TestCase):
     def test_hosea_11_1(self):
         self.greek("hos-11-1", "mt", "2:15", """Ἐξ = same ἐξ
             Αἰγύπτου = same Αἰγύπτου
-            ἐκάλεσα = changed μετεκάλεσα
-            τὸν = changed τὰ
+            ἐκάλεσα = root μετεκάλεσα
+            τὸν = root τὰ
             υἱόν = changed τέκνα
             μου = changed αὐτοῦ""")
         # against the Hebrew nothing is changed
@@ -110,7 +111,7 @@ class ByHand(unittest.TestCase):
         greek = [(a, b) for a, b, _ in got]
         self.assertIn(("ἔλαβον", "same ἔλαβον"), greek)
         self.assertIn(("τριάκοντα", "same τριάκοντα"), greek)
-        self.assertIn(("ἀργύρια", "changed ἀργυροῦς"), greek)
+        self.assertIn(("ἀργύρια", "root ἀργυροῦς"), greek)
         self.assertIn(("κεραμέως", "changed χωνευτήριον"), greek)   # potter, where this Greek has a furnace
         self.assertIn(("ἀγρὸν", "added"), greek)                     # the field is in neither text
         hebrew = {a: c for a, _, c in got}
