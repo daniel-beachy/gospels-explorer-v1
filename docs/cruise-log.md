@@ -11,6 +11,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:14 UTC | lock | B2
 2026-12-27 13:14 UTC | done | B2 | the scroll waits for the verses and the passage list; checked with a second added to every data file (failed before, passes now)
 2026-12-27 13:14 UTC | lock | B3
+2026-12-27 13:15 UTC | done | B3 | `decodeMorph` reads each part of a code by its place; `npm test` covers 19 worked cases and every code in the data (failed before, passes now). Words that don't change form say so
 
 ## For the owner
 
