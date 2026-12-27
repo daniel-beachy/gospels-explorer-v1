@@ -7,6 +7,7 @@ import Fingerprints from './pages/Fingerprints'
 import VariantsPage from './pages/Variants'
 import Discoveries from './pages/Discoveries'
 import OldPassage from './pages/OldPassage'
+import OldTestament from './pages/OldTestament'
 import About from './pages/About'
 import type { G } from './data'
 
@@ -15,6 +16,7 @@ const NAV = [
   ['discoveries', 'Discoveries'],
   ['p/baptism', 'Synopsis'],
   ['read/mk/1', 'Read'],
+  ['ot', 'Old Testament'],
   ['fingerprints', 'Fingerprints'],
   ['variants', 'Variants'],
   ['about', 'About'],
@@ -48,7 +50,7 @@ export default function App() {
     case 'fingerprints': page = <Fingerprints />; break
     case 'variants': page = <VariantsPage />; break
     case 'discoveries': page = <Discoveries />; break
-    case 'ot': page = <OldPassage id={parts[1] ?? 'isa-7-14'} use={query.get('in')} />; break
+    case 'ot': page = parts[1] ? <OldPassage id={parts[1]} use={query.get('in')} /> : <OldTestament query={query} />; break
     case 'about': page = <About />; break
     default: page = <Home />
   }

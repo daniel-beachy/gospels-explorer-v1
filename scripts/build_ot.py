@@ -389,6 +389,12 @@ def build():
     folder = OUT / "ot"
     folder.mkdir(exist_ok=True)
     index = []
+    offset = {}                                          # how many words of the Gospel come before each verse
+    for g, verses in books.items():
+        n = 0
+        for r, v in verses.items():
+            offset[g, r] = n
+            n += len(v["w"])
     wanted = set()
     for p in load_passages():
         used, links = [], []
@@ -418,7 +424,7 @@ def build():
             n = len(span)
             count = lambda k, kind: sum(1 for i in span if b["map"].get(i, {}).get(k, [0, 0])[1] == kind)
             links.append({"ot": l["ot"].split(" ")[1], "g": GOS[g], "ref": cv, "unit": vs[0]["u"], "kind": l["kind"],
-                          "formula": l["formula"], **({"note": curly(l["note"])} if "note" in l else {}),
+                          "formula": l["formula"], "pos": offset[g, vs[0]["r"]], **({"note": curly(l["note"])} if "note" in l else {}),
                           "en": [[v["r"], v["en"]] for v in vs], "starts": starts(vs), "words": words,
                           "n": n, "greek": [count("g", SAME), count("g", ROOT_), count("g", CHANGED)],
                           "hebrew": [count("h", "same"), count("h", "changed")]})
@@ -433,7 +439,7 @@ def build():
         head = {"id": p["id"], "book": book, "name": BOOKS[book], "ref": num(p["ref"]), "title": curly(p["title"]), "kind": p["kind"]}
         dump(folder / f"{p['id']}.json", {**head, "reason": curly(p["reason"]), **({"also": curly(p["also"])} if "also" in p else {}),
                                           "verses": verses, "around": near, "links": links})
-        index.append({**head, "links": [{k: l[k] for k in ("ot", "g", "ref", "unit", "kind", "formula", "n", "greek", "hebrew")}
+        index.append({**head, "links": [{k: l[k] for k in ("ot", "g", "ref", "unit", "kind", "formula", "pos", "n", "greek", "hebrew")}
                                         for l in links]})
     errors.extend(f"{k}: a line-up with no link in quotations.json" for k in notes if k not in wanted)
     if errors:
