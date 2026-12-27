@@ -10,6 +10,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:14 UTC | done | B1 | `hover` is cleared when the passage changes and a missing Gospel is allowed for. New `npm run check:site` (headless Chromium) follows the reported steps: failed before, passes now
 2026-12-27 13:14 UTC | lock | B2
 2026-12-27 13:14 UTC | done | B2 | the scroll waits for the verses and the passage list; checked with a second added to every data file (failed before, passes now)
+2026-12-27 13:14 UTC | lock | B3
 
 ## For the owner
 
