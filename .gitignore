@@ -4,3 +4,4 @@ data/raw
 .DS_Store
 *.local
 data/ai/dumps
+__pycache__/
