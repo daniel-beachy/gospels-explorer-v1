@@ -37,14 +37,14 @@ def open_source(src):
     url = src["url"]
     m = re.match(r"https://www\.sefaria\.org/([^?]+)", url)
     if m:
-        url = "https://www.sefaria.org/api/v3/texts/" + urllib.parse.quote(urllib.parse.unquote(m[1])) + "?version=english"
+        url = "https://www.sefaria.org/api/v3/texts/" + urllib.parse.quote(urllib.parse.unquote(m[1])) + "?version=english&version=source"
     r = subprocess.run(["curl", "-sL", "-m", "40", "-w", "\n%{http_code}", url], capture_output=True)
     body, code = r.stdout.decode("utf-8", "replace").rsplit("\n", 1)
     if code != "200":
         return None, f"HTTP {code}"
     if m:
-        v = json.loads(body).get("versions") or []
-        return (plain(flat(v[0]["text"])), "") if v else (None, "no English text")
+        v = sorted(json.loads(body).get("versions") or [], key=lambda x: x["language"] != "en")  # English if there is any
+        return (plain(flat(v[0]["text"])), "") if v else (None, "no text")
     return plain(body), ""
 
 
