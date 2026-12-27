@@ -460,6 +460,29 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015
 .ot-line { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 .ot-readings { margin-top: 48px; }
 .ot-readings h2 { font-size: clamp(26px, 3vw, 34px); }
+.ot-readings .how { font-size: 14px; color: var(--muted); max-width: 78ch; margin: 8px 0 0; line-height: 1.5; }
+.rd-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 22px; }
+.rd h3 { font-size: 21px; font-weight: 600; border-bottom: 3px solid var(--rule-strong); padding-bottom: 6px; margin-bottom: 10px; }
+.rd p { font-family: var(--serif); font-size: 17px; line-height: 1.58; color: var(--ink-2); margin: 0 0 12px; }
+.rd p strong { color: var(--ink); }
+.rd q { color: var(--ink); quotes: '“' '”'; }
+.rd .greek, .rd .hebrew { color: var(--ink); white-space: nowrap; }
+.rd sup { font-family: var(--sans); font-size: 11px; line-height: 0; }
+.rd sup a { color: var(--sch); text-decoration: none; font-weight: 700; padding: 4px 3px; margin: 0 -1px; }
+.rd sup a:hover { text-decoration: underline; }
+.rd sup span { color: var(--muted); }
+.rd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+.rd-two .rd { border-radius: 12px; padding: 20px 22px 10px; background: var(--sch-bg); }
+.rd-two .rd.ai { background: var(--ai-bg); }
+.rd-two h3 { border: 0; padding: 0; margin: 10px 0 8px; }
+.rd-sources { margin-top: 26px; font-size: 14px; }
+.rd-sources h3 { font-size: 18px; }
+.rd-sources ol { columns: 2; column-gap: 30px; margin: 10px 0 0; padding-left: 24px; }
+.rd-sources li { break-inside: avoid; margin-bottom: 9px; color: var(--muted); line-height: 1.4; }
+.rd-sources li a { color: var(--ink); }
+.rd-sources li:target { outline: 2px solid var(--sch); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 1080px) { .rd-three { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 74ch; } }
+@media (max-width: 760px) { .rd-two { grid-template-columns: minmax(0, 1fr); } .rd-sources ol { columns: 1; } .rd-two .rd { padding: 16px 16px 6px; } }
 @media (max-width: 1080px) {
   .ot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .show-g .ot-h, .show-h .ot-g { display: none; }

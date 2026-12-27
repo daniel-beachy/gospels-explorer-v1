@@ -66,7 +66,7 @@ export function SchBadge({ label = 'Scholarship' }: { label?: string }) {
 }
 
 // ---------- rich text with cite chips ----------
-function inline(s: string, key: string): ReactNode[] {
+export function inline(s: string, key: string): ReactNode[] {
   // **bold** and *italic*
   const out: ReactNode[] = []
   const re = /(\*\*[^*]+\*\*|\*[^*]+\*)/g

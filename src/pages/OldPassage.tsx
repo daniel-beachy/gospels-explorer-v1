@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import type { OtLink, OtPassage, OtRef, OtVerse } from '../data'
 import { ABBR, NAME, OT_KIND, loadOt, loadOtIndex, loadIndex, otHref, prettyRefs } from '../data'
+import Readings from '../components/Readings'
 import { decodeMorph, translit } from '../greek'
 import { AIBadge, DataBadge, usePromise } from '../ui'
 
@@ -46,10 +47,7 @@ export default function OldPassage({ id, use }: { id: string; use: string | null
       <Compare key={`${id}:${i}`} p={p} link={link} unitTitle={units.units.find(u => u.id === link.unit)?.title} />
       <Around p={p} link={link} key={id} />
 
-      <section className="ot-readings">
-        <h2>How it is read</h2>
-        <p className="muted">The readings for this passage aren't written yet: its own setting, Jewish reading and Christian reading, side by side.</p>
-      </section>
+      <Readings id={id} key={`r-${id}`} />
 
       <nav className="unit-nav">
         {prev ? <a className="card" href={`#/ot/${prev.id}`}><div className="dir">← {prev.name} {prettyRefs(prev.ref)}</div><div className="t">{prev.title}</div></a> : <span />}

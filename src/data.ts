@@ -193,6 +193,16 @@ export interface OtPassage extends OtHead {
 }
 export const loadOtIndex = () => load<{ passages: OtMeta[] }>('ot/index.json')
 export const loadOt = (id: string) => load<OtPassage>(`ot/${id}.json`)
+
+/** A piece of a reading: text, a source number, words quoted from a source or a verse, or a Hebrew or Greek word. */
+export type ReadingBit = string | { n: number } | { q: string; n?: number; r?: string; g?: G } | { w: string; l: 'he' | 'gr' }
+export type ReadingPart = 'setting' | 'jewish' | 'christian' | 'disputed' | 'limits'
+export interface OtReadings {
+  id: string
+  parts: Record<ReadingPart, ReadingBit[][]> | null
+  sources: { title: string; when: string; tradition: 'jewish' | 'christian' | 'scholarly'; url: string; opened: string }[]
+}
+export const loadOtReadings = (id: string) => load<OtReadings>(`ot/readings/${id}.json`)
 export const OT_KIND: Record<OtKind, { label: string; hint: string }> = {
   quoted: { label: 'Quoted', hint: 'The Gospel points to Scripture, or repeats a clause of it nearly whole' },
   alluded: { label: 'Echoed', hint: "The Gospel's own sentence takes up words or figures of the passage without citing it" },
