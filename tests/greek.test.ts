@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { decodeMorph } from '../src/greek.ts'
+import { decodeMorph, translit } from '../src/greek.ts'
 
 const cases: Record<string, string> = {
   'P-1NS': 'personal pronoun · 1st person · nominative singular',
@@ -43,3 +43,11 @@ test('every code in the data is read in full', () => {
   })
   assert.deepEqual(bad, [])
 })
+
+const sounds: Record<string, string> = {
+  υἱός: 'huios', Υἱὸν: 'Huion', εἰδυῖα: 'eiduia', κύριος: 'kyrios', ὑπό: 'hypo', αὐτοῦ: 'autou', οὐρανός: 'ouranos',
+  Δαυίδ: 'Dauid', Λευί: 'Leui', Μωϋσῆς: 'Mōysēs', ἰσχύϊ: 'ischyi', πραΰς: 'prays', ἄγγελος: 'angelos', ῥῆμα: 'rhēma',
+}
+for (const [word, want] of Object.entries(sounds)) {
+  test(`translit ${word}`, () => assert.equal(translit(word), want))
+}

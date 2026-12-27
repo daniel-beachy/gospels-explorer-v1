@@ -8,19 +8,23 @@ const VOWELS = 'αεηιουω'
 
 /** Transliterate polytonic Greek into SBL-style Latin letters. */
 export function translit(word: string): string {
-  const letters: { ch: string; rough: boolean; upper: boolean }[] = []
+  const letters: { ch: string; rough: boolean; apart: boolean; upper: boolean }[] = []
   for (const c of word.normalize('NFD')) {
     if (c === '\u0314') { if (letters.length) letters[letters.length - 1].rough = true; continue }
+    // two dots: this vowel is said on its own (Μωϋσῆς)
+    if (c === '\u0308') { if (letters.length) letters[letters.length - 1].apart = true; continue }
     if (/\p{M}/u.test(c)) continue
     const lower = c.toLowerCase()
     if (BASE[lower] === undefined) continue
-    letters.push({ ch: lower, rough: false, upper: c !== lower })
+    letters.push({ ch: lower, rough: false, apart: false, upper: c !== lower })
   }
   let out = ''
-  letters.forEach(({ ch }, i) => {
+  letters.forEach(({ ch, apart }, i) => {
     const next = letters[i + 1]?.ch
+    // υ is u as part of a pair (αυ, ευ, ηυ, ου, υι) and y by itself
+    const paired = !apart && ((i > 0 && 'αεηο'.includes(letters[i - 1].ch)) || (next === 'ι' && !letters[i + 1].apart))
     if (ch === 'γ' && next && 'γκξχ'.includes(next)) out += 'n'
-    else if (ch === 'υ' && i > 0 && 'αεηο'.includes(letters[i - 1].ch)) out += 'u'
+    else if (ch === 'υ' && paired) out += 'u'
     else if (ch === 'ρ' && i === 0) out += 'rh'
     else out += BASE[ch]
   })
