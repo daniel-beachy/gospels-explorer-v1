@@ -54,6 +54,20 @@ await check('back after hovering a word keeps the page', {}, async page => {
   expect((await page.locator('h1').first().textContent()).includes('Cana'), 'Cana is not shown')
 })
 
+const slow = async page => {
+  await page.route('**/data/**', async r => { await new Promise(x => setTimeout(x, 1000)); await r.continue() })
+}
+for (const [name, prep] of [['', null], [' on a slow connection', slow]]) {
+  await check(`a link to a verse lands on it${name}`, {}, async page => {
+    if (prep) await prep(page)
+    await page.goto(`${base}#/read/mk/16?v=9`)
+    await page.waitForSelector('#v-16-9', { timeout: 15000 })
+    await page.waitForTimeout(1500)
+    const box = await page.locator('#v-16-9').boundingBox()
+    expect(box && box.y > 0 && box.y < 800, `verse 9 is at y=${Math.round(box?.y)}`)
+  })
+}
+
 await browser.close()
 stop()
 console.log(failures.length ? `${failures.length} failed` : 'all passed')
