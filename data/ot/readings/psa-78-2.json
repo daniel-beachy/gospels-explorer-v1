@@ -1,0 +1,11 @@
+{
+ "id": "psa-78-2",
+ "short": true,
+ "parts": {
+  "setting": "This is the opening of a long poem about Israel's history. The singer will tell old stories with a lesson, so that {en 78:4 the next generation} learns from them. The stories are of the exodus and the desert, and of how often the people forgot what God had done.",
+  "jewish": "Rashi (1040–1105) says that the parables are {rashi-psa-78-2| the words of Torah}. Ibn Ezra (about 1089–1167) takes the word for “dark sayings” as real riddles, and finds examples in the psalm itself. One is the {tr bread of the mighty}, which he compares to Samson's riddle in Judges [[ezra-psa-78-2]].",
+  "christian": "Matthew uses the line to explain why Jesus speaks to crowds in parables. Chrysostom (about 390) takes it as proof that {chrysostom-47| He is not making a new thing}: the prophet had announced this way of teaching. Augustine says a parable isn't meant to be read quickly, for its meaning lies deeper [[augustine-psa-78]].",
+  "disputed": "**Are these the same kind of parable?** The psalm retells history that the fathers told openly. Matthew speaks of short stories whose meaning is hidden from the crowd. The word “parable” covers both in Hebrew and Greek.",
+  "limits": "They can show that Matthew's first half is the Greek text exactly. In the second half he has “hidden things”, {mt 13:35 κεκρυμμένα}, for the Greek's “riddles”, {gr 78:2 προβλήματα}. They can't show where he got that. He says “the prophet”, though the psalm names Asaph, a singer."
+ }
+}

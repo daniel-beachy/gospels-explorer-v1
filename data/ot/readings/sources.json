@@ -1162,5 +1162,359 @@
   "when": "North Africa, about 392–418",
   "tradition": "christian",
   "url": "https://www.newadvent.org/fathers/1801069.htm"
+ },
+ "rashi-psa-78-2": {
+  "title": "Rashi on Psalm 78:2",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.78.2"
+ },
+ "ezra-psa-78-2": {
+  "title": "Ibn Ezra on Psalm 78:2",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.78.2"
+ },
+ "chrysostom-47": {
+  "title": "John Chrysostom, Homily 47 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200147.htm"
+ },
+ "augustine-psa-78": {
+  "title": "Augustine, Exposition on Psalm 78",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801078.htm"
+ },
+ "yoma-75": {
+  "title": "Babylonian Talmud, Yoma 75b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Yoma.75b.11"
+ },
+ "rashi-psa-78-25": {
+  "title": "Rashi on Psalm 78:25",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.78.25"
+ },
+ "chrysostom-jn-45": {
+  "title": "John Chrysostom, Homily 45 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240145.htm"
+ },
+ "nab-psalms-82": {
+  "title": "New American Bible, notes on Psalm 82",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/psalms/82"
+ },
+ "rashi-psa-82-6": {
+  "title": "Rashi on Psalm 82:6",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.82.6"
+ },
+ "avodah-zarah-5": {
+  "title": "Babylonian Talmud, Avodah Zarah 5a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Avodah_Zarah.5a"
+ },
+ "ezra-psa-82-1": {
+  "title": "Ibn Ezra on Psalm 82:1",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.82.1"
+ },
+ "chrysostom-jn-61": {
+  "title": "John Chrysostom, Homily 61 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240161.htm"
+ },
+ "augustine-jn-48": {
+  "title": "Augustine, Tractate 48 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701048.htm"
+ },
+ "nab-psalms-91": {
+  "title": "New American Bible, notes on Psalm 91",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/psalms/91"
+ },
+ "shevuot-15": {
+  "title": "Babylonian Talmud, Shevuot 15b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Shevuot.15b"
+ },
+ "ezra-psa-91-11": {
+  "title": "Ibn Ezra on Psalm 91:11",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.91.11"
+ },
+ "augustine-psa-91": {
+  "title": "Augustine, Exposition on Psalm 91",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801091.htm"
+ },
+ "nab-psalms-118": {
+  "title": "New American Bible, notes on Psalm 118",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/psalms/118"
+ },
+ "rashi-psa-118-22": {
+  "title": "Rashi on Psalm 118:22",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.118.22"
+ },
+ "pesachim-119": {
+  "title": "Babylonian Talmud, Pesachim 119a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Pesachim.119a.13"
+ },
+ "augustine-psa-118": {
+  "title": "Augustine, Exposition on Psalm 118",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801118.htm"
+ },
+ "mishnah-sukkah": {
+  "title": "Mishnah, Sukkah 4:5",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Sukkah.4.5"
+ },
+ "rashi-psa-118-26": {
+  "title": "Rashi on Psalm 118:26",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.118.26"
+ },
+ "chrysostom-74": {
+  "title": "John Chrysostom, Homily 74 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200174.htm"
+ },
+ "ezra-isa-6-10": {
+  "title": "Ibn Ezra on Isaiah 6:10",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah.6.10"
+ },
+ "rashi-isa-6-9": {
+  "title": "Rashi on Isaiah 6:9",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.6.9"
+ },
+ "megillah-17": {
+  "title": "Babylonian Talmud, Megillah 17b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Megillah.17b.10"
+ },
+ "chrysostom-45": {
+  "title": "John Chrysostom, Homily 45 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200145.htm"
+ },
+ "augustine-jn-53": {
+  "title": "Augustine, Tractate 53 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701053.htm"
+ },
+ "rashi-isa-9-1": {
+  "title": "Rashi on Isaiah 9:1 (English 9:2)",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.9.1"
+ },
+ "targum-isa-9-1": {
+  "title": "Targum Jonathan on Isaiah 9:1 (English 9:2)",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.9.1"
+ },
+ "chrysostom-14": {
+  "title": "John Chrysostom, Homily 14 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200114.htm"
+ },
+ "nab-isaiah-11": {
+  "title": "New American Bible, notes on Isaiah 11",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/isaiah/11"
+ },
+ "targum-isa-11-1": {
+  "title": "Targum Jonathan on Isaiah 11:1",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.11.1"
+ },
+ "rashi-isa-11-1": {
+  "title": "Rashi on Isaiah 11:1",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.11.1"
+ },
+ "ezra-isa-11-1": {
+  "title": "Ibn Ezra on Isaiah 11:1",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah.11.1"
+ },
+ "irenaeus-3-9": {
+  "title": "Irenaeus, Against Heresies 3.9",
+  "when": "Gaul, about 180",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/0103309.htm"
+ },
+ "rashi-isa-13-10": {
+  "title": "Rashi on Isaiah 13:10",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.13.10"
+ },
+ "ezra-isa-13-10": {
+  "title": "Ibn Ezra on Isaiah 13:10",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah.13.10"
+ },
+ "chrysostom-76": {
+  "title": "John Chrysostom, Homily 76 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200176.htm"
+ },
+ "rashi-isa-29-13": {
+  "title": "Rashi on Isaiah 29:13",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.29.13"
+ },
+ "targum-isa-29-13": {
+  "title": "Targum Jonathan on Isaiah 29:13",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.29.13"
+ },
+ "rashi-isa-35-5": {
+  "title": "Rashi on Isaiah 35:5",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.35.5"
+ },
+ "targum-isa-35-5": {
+  "title": "Targum Jonathan on Isaiah 35:5",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.35.5"
+ },
+ "justin-69": {
+  "title": "Justin Martyr, Dialogue with Trypho 69–88",
+  "when": "Rome, about 160",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/01286.htm"
+ },
+ "rashi-isa-40-3": {
+  "title": "Rashi on Isaiah 40:3",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.40.3"
+ },
+ "ezra-isa-40-3": {
+  "title": "Ibn Ezra on Isaiah 40:3",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah.40.3"
+ },
+ "targum-isa-40-3": {
+  "title": "Targum Jonathan on Isaiah 40:3",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.40.3"
+ },
+ "chrysostom-10": {
+  "title": "John Chrysostom, Homily 10 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200110.htm"
+ },
+ "rashi-isa-42-1": {
+  "title": "Rashi on Isaiah 42:1",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.42.1"
+ },
+ "targum-isa-42-1": {
+  "title": "Targum Jonathan on Isaiah 42:1",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.42.1"
+ },
+ "chrysostom-40": {
+  "title": "John Chrysostom, Homily 40 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200140.htm"
+ },
+ "rashi-isa-50-6": {
+  "title": "Rashi on Isaiah 50:6",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Isaiah.50.6"
+ },
+ "ezra-isa-50-6": {
+  "title": "Ibn Ezra on Isaiah 50:6",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah.50.6"
+ },
+ "chrysostom-85": {
+  "title": "John Chrysostom, Homily 85 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200185.htm"
+ },
+ "berakhot-64": {
+  "title": "Babylonian Talmud, Berakhot 64a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Berakhot.64a"
+ },
+ "targum-isa-54-13": {
+  "title": "Targum Jonathan on Isaiah 54:13",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.54.13"
+ },
+ "chrysostom-jn-46": {
+  "title": "John Chrysostom, Homily 46 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240146.htm"
+ },
+ "augustine-jn-26": {
+  "title": "Augustine, Tractate 26 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701026.htm"
  }
 }
