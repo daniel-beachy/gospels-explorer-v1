@@ -18,6 +18,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:17 UTC | done | B5 | label and hint name John for all 29 passages he shares, the three reported ones included; the theory text is unchanged. Tests failed before and pass now. Seen at 1440, 1024 and 375 px, light and dark
 2026-12-27 13:17 UTC | lock | O2
 2026-12-27 13:26 UTC | done | O2 | `scripts/build_ot.py` writes one file per passage to `public/data/ot/` (74 passages, 177 links). Same word and same root are computed; glosses for the Greek, words that stand in for others and the Hebrew line-up are AI-written in `data/ot/annot/`, checked by script and read through once by me. Tests: five passages by hand and 13 verse numbers. Not checked by anyone who reads Hebrew
+2026-12-27 13:26 UTC | lock | O3
 
 ## For the owner
 
