@@ -14,6 +14,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:15 UTC | done | B3 | `decodeMorph` reads each part of a code by its place; `npm test` covers 19 worked cases and every code in the data (failed before, passes now). Words that don't change form say so
 2026-12-27 13:15 UTC | lock | B4
 2026-12-27 13:15 UTC | done | B4 | υι is read as a pair, and a vowel with two dots stands alone (`ischyi`, `prays`). 14 words tested; `kyrios` and `hypo` unchanged
+2026-12-27 13:15 UTC | lock | B5
 
 ## For the owner
 
