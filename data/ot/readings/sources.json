@@ -538,5 +538,377 @@
   "when": "BYU Studies, 2005",
   "tradition": "scholarly",
   "url": "https://scholarsarchive.byu.edu/byusq/vol44/iss3/9"
+ },
+ "nab-genesis-1": {
+  "title": "New American Bible, notes on Genesis 1",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/genesis/1"
+ },
+ "genesis-rabbah-1": {
+  "title": "Genesis Rabbah 1:1",
+  "when": "Galilee, edited about 400–500",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Bereshit_Rabbah.1.1"
+ },
+ "rashi-gen-1-1": {
+  "title": "Rashi on Genesis 1:1",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Genesis.1.1"
+ },
+ "augustine-jn-43": {
+  "title": "Augustine, Tractate 43 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701043.htm"
+ },
+ "chrysostom-jn-2": {
+  "title": "John Chrysostom, Homily 2 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240102.htm"
+ },
+ "yevamot-63": {
+  "title": "Babylonian Talmud, Yevamot 63a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Yevamot.63a.2"
+ },
+ "rashbam-gen-1-27": {
+  "title": "Rashbam on Genesis 1:27",
+  "when": "France, about 1085–1158",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashbam_on_Genesis.1.27"
+ },
+ "chrysostom-62": {
+  "title": "John Chrysostom, Homily 62 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200162.htm"
+ },
+ "mishnah-gittin": {
+  "title": "Mishnah, Gittin 9:10",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Gittin.9.10"
+ },
+ "nab-genesis-2": {
+  "title": "New American Bible, notes on Genesis 2",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/genesis/2"
+ },
+ "rashi-gen-2-24": {
+  "title": "Rashi on Genesis 2:24",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Genesis.2.24"
+ },
+ "ramban-gen-2-24": {
+  "title": "Nachmanides on Genesis 2:24",
+  "when": "Spain, 1194–1270",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ramban_on_Genesis.2.24"
+ },
+ "nab-exodus-3": {
+  "title": "New American Bible, notes on Exodus 3",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/exodus/3"
+ },
+ "ezra-exo-3-6": {
+  "title": "Ibn Ezra on Exodus 3:6",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Exodus.3.6"
+ },
+ "sanhedrin-90": {
+  "title": "Babylonian Talmud, Sanhedrin 90b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Sanhedrin.90b.7"
+ },
+ "chrysostom-70": {
+  "title": "John Chrysostom, Homily 70 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200170.htm"
+ },
+ "irenaeus-4-5": {
+  "title": "Irenaeus, Against Heresies 4.5",
+  "when": "Gaul, about 180",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/0103405.htm"
+ },
+ "sanhedrin-90-16": {
+  "title": "Babylonian Talmud, Sanhedrin 90b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Sanhedrin.90b.16"
+ },
+ "berakhot-9": {
+  "title": "Babylonian Talmud, Berakhot 9b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Berakhot.9b.6"
+ },
+ "rashbam-exo-3-14": {
+  "title": "Rashbam on Exodus 3:14",
+  "when": "France, about 1085–1158",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashbam_on_Exodus.3.14"
+ },
+ "chrysostom-jn-55": {
+  "title": "John Chrysostom, Homily 55 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240155.htm"
+ },
+ "rashi-exo-12-46": {
+  "title": "Rashi on Exodus 12:46",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus.12.46"
+ },
+ "rashbam-exo-12-46": {
+  "title": "Rashbam on Exodus 12:46",
+  "when": "France, about 1085–1158",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashbam_on_Exodus.12.46"
+ },
+ "chrysostom-jn-85": {
+  "title": "John Chrysostom, Homily 85 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240185.htm"
+ },
+ "justin-109": {
+  "title": "Justin Martyr, Dialogue with Trypho 109–124",
+  "when": "Rome, about 160",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/01288.htm"
+ },
+ "augustine-jn-120": {
+  "title": "Augustine, Tractate 120 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701120.htm"
+ },
+ "rashi-exo-13-2": {
+  "title": "Rashi on Exodus 13:2",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus.13.2"
+ },
+ "sforno-exo-13-2": {
+  "title": "Sforno on Exodus 13:2",
+  "when": "Italy, about 1475–1550",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Sforno_on_Exodus.13.2"
+ },
+ "mishnah-bekhorot": {
+  "title": "Mishnah, Bekhorot 8:7",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Bekhorot.8.7"
+ },
+ "tertullian-flesh": {
+  "title": "Tertullian, On the Flesh of Christ",
+  "when": "Carthage, about 206",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/0315.htm"
+ },
+ "cyril-1": {
+  "title": "Cyril of Alexandria, Commentary on Luke, sermons 1–11",
+  "when": "Alexandria, about 430",
+  "tradition": "christian",
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_01_sermons_01_11.htm"
+ },
+ "kiddushin-30": {
+  "title": "Babylonian Talmud, Kiddushin 30b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Kiddushin.30b"
+ },
+ "irenaeus-4-13": {
+  "title": "Irenaeus, Against Heresies 4.13",
+  "when": "Gaul, about 180",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/0103413.htm"
+ },
+ "chrysostom-16": {
+  "title": "John Chrysostom, Homily 16 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200116.htm"
+ },
+ "rashi-exo-21-17": {
+  "title": "Rashi on Exodus 21:17",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus.21.17"
+ },
+ "mishnah-sanhedrin-7": {
+  "title": "Mishnah, Sanhedrin 7:8",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Sanhedrin.7.8"
+ },
+ "chrysostom-51": {
+  "title": "John Chrysostom, Homily 51 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200151.htm"
+ },
+ "mishnah-nedarim": {
+  "title": "Mishnah, Nedarim 9:1",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Nedarim.9.1"
+ },
+ "bava-kamma-84": {
+  "title": "Babylonian Talmud, Bava Kamma 84a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Bava_Kamma.84a.2"
+ },
+ "rashi-exo-21-24": {
+  "title": "Rashi on Exodus 21:24",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus.21.24"
+ },
+ "chrysostom-18": {
+  "title": "John Chrysostom, Homily 18 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200118.htm"
+ },
+ "sforno-exo-21-24": {
+  "title": "Sforno on Exodus 21:24",
+  "when": "Italy, about 1475–1550",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Sforno_on_Exodus.21.24"
+ },
+ "rashi-exo-23-20": {
+  "title": "Rashi on Exodus 23:20",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus.23.20"
+ },
+ "rashbam-exo-23-20": {
+  "title": "Rashbam on Exodus 23:20",
+  "when": "France, about 1085–1158",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashbam_on_Exodus.23.20"
+ },
+ "chrysostom-37": {
+  "title": "John Chrysostom, Homily 37 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200137.htm"
+ },
+ "nab-matthew-11": {
+  "title": "New American Bible, notes on Matthew 11",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/matthew/11"
+ },
+ "rashi-lev-12-8": {
+  "title": "Rashi on Leviticus 12:8",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Leviticus.12.8"
+ },
+ "mishnah-keritot": {
+  "title": "Mishnah, Keritot 1:7",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Keritot.1.7"
+ },
+ "rashi-lev-19-12": {
+  "title": "Rashi on Leviticus 19:12",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Leviticus.19.12"
+ },
+ "ezra-lev-19-12": {
+  "title": "Ibn Ezra on Leviticus 19:12",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Leviticus.19.12"
+ },
+ "chrysostom-17": {
+  "title": "John Chrysostom, Homily 17 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200117.htm"
+ },
+ "ezra-deu-6-13": {
+  "title": "Ibn Ezra on Deuteronomy 6:13",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.6.13"
+ },
+ "nab-leviticus-19": {
+  "title": "New American Bible, notes on Leviticus 19",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/leviticus/19"
+ },
+ "genesis-rabbah-24": {
+  "title": "Genesis Rabbah 24:7",
+  "when": "Galilee, edited about 400–500",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Bereshit_Rabbah.24.7"
+ },
+ "shabbat-31": {
+  "title": "Babylonian Talmud, Shabbat 31a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Shabbat.31a.6"
+ },
+ "rashbam-lev-19-18": {
+  "title": "Rashbam on Leviticus 19:18",
+  "when": "France, about 1085–1158",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashbam_on_Leviticus.19.18"
+ },
+ "chrysostom-71": {
+  "title": "John Chrysostom, Homily 71 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200171.htm"
+ },
+ "mishnah-rosh": {
+  "title": "Mishnah, Rosh Hashanah 3:8",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah.3.8"
+ },
+ "ezra-num-21-8": {
+  "title": "Ibn Ezra on Numbers 21:8",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Numbers.21.8"
+ },
+ "augustine-jn-12": {
+  "title": "Augustine, Tractate 12 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701012.htm"
+ },
+ "ezra-exo-20-13": {
+  "title": "Ibn Ezra on Exodus 20:13",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Exodus.20.13"
+ },
+ "mishnah-shevuot": {
+  "title": "Mishnah, Shevuot 3:8",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Shevuot.3.8"
  }
 }
