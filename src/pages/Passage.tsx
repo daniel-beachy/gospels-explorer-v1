@@ -31,7 +31,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
   const [cited, setCited] = useState<Set<string>>(new Set())
   const root = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { setHidden(new Set()); setPop(null); setCited(new Set()) }, [id])
+  useEffect(() => { setHidden(new Set()); setHover(null); setPop(null); setCited(new Set()) }, [id])
 
   const discovery = notes?.discoveries.find(d => d.id === hl && d.unit === id)
   const note = notes?.notes[id]
@@ -74,7 +74,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
 
   const partners = new Set<string>()
   if (hover) {
-    const al = unit.text[hover.g]!.align[hover.i]
+    const al = unit.text[hover.g]?.align[hover.i] ?? {}
     for (const [o, v] of Object.entries(al)) partners.add(`${o}:${v![0]}`)
   }
 
