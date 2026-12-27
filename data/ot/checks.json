@@ -1,0 +1,1522 @@
+{
+ "about": "Fact-check of the readings (item O7) by a run that wrote none of them. “every claim”: each sentence was checked against its source and the Bible texts by a separate AI reader, and the findings were checked again before anything was changed. That is the 13 long passages and 22 of the 61 short ones. “sources”: for the other 39, the commentaries and the lines around each quotation were read, and claims about counts of Greek words were tested, but not every statement in the last two parts. “fair” answers the question whether a Jewish and a Christian reader would both call the passage fair. It is an AI's judgment: no Jewish or Christian reader has been asked, nor anyone who reads Hebrew. “words” is a fingerprint of the text that was checked; build_readings.py names a passage whose text has changed since.",
+ "dates": [
+  "Targum Jonathan: was “edited in the first centuries CE”, which sounded older than the Gospels. Its date is uncertain and it was finished in Babylonia.",
+  "Ibn Ezra: now “From Spain”, since he wrote much of his work elsewhere.",
+  "Augustine on Psalm 110: now “about 392–418”, like his other expositions; the year 400 was too exact.",
+  "The other dates in sources.json were read through and stand."
+ ],
+ "passages": {
+  "gen-1-1": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-jn-43",
+    "chrysostom-jn-2",
+    "genesis-rabbah-1",
+    "nab-genesis-1",
+    "rashi-gen-1-1"
+   ],
+   "words": "38ce5275d9bc"
+  },
+  "gen-1-27": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-62",
+    "mishnah-gittin",
+    "nab-genesis-1",
+    "rashbam-gen-1-27",
+    "yevamot-63"
+   ],
+   "words": "56a0119d102c"
+  },
+  "gen-2-24": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-62",
+    "mishnah-gittin",
+    "nab-genesis-2",
+    "ramban-gen-2-24",
+    "rashi-gen-2-24"
+   ],
+   "words": "013b1477562d"
+  },
+  "exo-3-6": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "so {sanhedrin-90| in the future the Patriarchs will come to life}.",
+     "now": "so they must live again to receive it [[sanhedrin-90]].",
+     "why": "The quoted words are the English edition's explanation, not the Talmud's own."
+    }
+   ],
+   "sources": [
+    "chrysostom-70",
+    "ezra-exo-3-6",
+    "irenaeus-4-5",
+    "nab-exodus-3",
+    "sanhedrin-90",
+    "sanhedrin-90-16"
+   ],
+   "words": "fbc10b357436"
+  },
+  "exo-3-14": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 20,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "{berakhot-9| I was with you in this enslavement, and in this redemption}, and will be in later ones.",
+     "now": "{berakhot-9| I was with you in this enslavement}, and will be in later ones.",
+     "why": "“and in this redemption” is the English edition's explanatory addition, not the Talmud's words. Without it “later ones” also says clearly what the Talmud says: later enslavements."
+    }
+   ],
+   "sources": [
+    "augustine-jn-43",
+    "berakhot-9",
+    "chrysostom-jn-55",
+    "nab-exodus-3",
+    "rashbam-exo-3-14"
+   ],
+   "words": "4cab92e05f19"
+  },
+  "exo-12-46": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-jn-120",
+    "chrysostom-jn-85",
+    "justin-109",
+    "rashbam-exo-12-46",
+    "rashi-exo-12-46"
+   ],
+   "words": "45b032664ddb"
+  },
+  "exo-13-2": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "cyril-1",
+    "mishnah-bekhorot",
+    "rashi-exo-13-2",
+    "sforno-exo-13-2",
+    "tertullian-flesh"
+   ],
+   "words": "1ff9ef95f284"
+  },
+  "exo-20-12": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-16",
+    "ezra-exo-20-13",
+    "irenaeus-4-13",
+    "kiddushin-30"
+   ],
+   "words": "9ec569238933"
+  },
+  "exo-21-17": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "with the fifth commandment, as one argument",
+     "now": "with the commandment to honor parents, as one argument",
+     "why": "Jews and Christians number the commandments differently, so “fifth” isn't true for every reader."
+    }
+   ],
+   "sources": [
+    "chrysostom-51",
+    "mishnah-nedarim",
+    "mishnah-sanhedrin-7",
+    "rashi-exo-21-17"
+   ],
+   "words": "5c1ff2048d3a"
+  },
+  "exo-21-24": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 18,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "**Was it ever carried out literally?** The rabbis argue at length that it wasn't meant so.",
+     "now": "**Was it ever meant literally?** The Talmud argues at length for money. It keeps one saying, by Rabbi Eliezer, that a real eye is meant, and explains that as payment too [[bava-kamma-84-19]].",
+     "why": "No source is marked, and it reads as if no rabbi said otherwise. The same Talmud page reports Rabbi Eliezer saying “an actual eye”, and later sages then explain his words as another way of reckoning the payment. The heading asks whether it was ever carried out, which nothing in the part answers."
+    }
+   ],
+   "sources": [
+    "bava-kamma-84",
+    "bava-kamma-84-19",
+    "chrysostom-18",
+    "rashi-exo-21-24",
+    "sforno-exo-21-24"
+   ],
+   "words": "1da7ce113213"
+  },
+  "exo-23-20": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 17,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "unsupported",
+     "was": "Ibn Ezra lists other guesses, such as the ark.",
+     "now": "Ibn Ezra turns down guesses such as the ark, and names the angel Michael [[ezra-exo-23-20]].",
+     "why": "No source was given, and Ibn Ezra calls the guess about the ark nonsense: he names the angel Michael."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "In Matthew and Luke he goes before Jesus.",
+     "now": "In Matthew, Mark and Luke he goes before Jesus.",
+     "why": "Mark has the same “you” in both halves, spoken to Jesus. Naming only two Gospels suggests that Mark differs."
+    }
+   ],
+   "sources": [
+    "chrysostom-37",
+    "ezra-exo-23-20",
+    "nab-matthew-11",
+    "rashbam-exo-23-20",
+    "rashi-exo-23-20"
+   ],
+   "words": "4cafc3b3006e"
+  },
+  "lev-12-8": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "cyril-1",
+    "mishnah-keritot",
+    "rashi-lev-12-8"
+   ],
+   "words": "ebccbfb6203a"
+  },
+  "lev-19-12": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-17",
+    "ezra-deu-6-13",
+    "ezra-lev-19-12",
+    "mishnah-shevuot",
+    "rashi-lev-19-12"
+   ],
+   "words": "03dd60e7fe82"
+  },
+  "lev-19-18": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 19,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "minor",
+     "was": "Jesus sets it beside the love of God as the second great commandment.",
+     "now": "In Matthew and Mark Jesus sets it beside the love of God as the second great commandment. In Luke a Jewish lawyer joins the two.",
+     "why": "True of Matthew and Mark. In Luke it is the Jewish lawyer who joins the two commands, and Jesus agrees. The page counts Luke among the three Gospels but credits only Jesus with the pairing."
+    },
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "They can't show whom Matthew had in mind when he added it, since he names no source.",
+     "now": "They can't show whose saying that was: it isn't a command found in the Old Testament, and Matthew names no source.",
+     "why": "In Matthew the words are spoken by Jesus, so “he added it” decides that they are Matthew's own. Also, “isn't in this verse” leaves open that it stands elsewhere in scripture; no verse of the Old Testament commands it."
+    }
+   ],
+   "sources": [
+    "chrysostom-71",
+    "genesis-rabbah-24",
+    "nab-leviticus-19",
+    "rashbam-lev-19-18",
+    "shabbat-31"
+   ],
+   "words": "8cd313213101"
+  },
+  "num-21-8": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "unsupported",
+     "was": "how much more the crucified.",
+     "now": "how much more the crucified [[chrysostom-jn-27]].",
+     "why": "No source was given. Opened now; the summary holds."
+    },
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "and we needn't ask why it was a snake.",
+     "now": "and that it isn't for us to ask why it was a snake.",
+     "why": "Ibn Ezra is stronger: it isn't for us to look into it, because God's mind is beyond us."
+    }
+   ],
+   "sources": [
+    "augustine-jn-12",
+    "chrysostom-jn-27",
+    "ezra-num-21-8",
+    "justin-109",
+    "mishnah-rosh"
+   ],
+   "words": "645a1497bf36"
+  },
+  "deu-6-4": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "berakhot-61",
+    "chrysostom-71",
+    "rashi-deu-6-5"
+   ],
+   "words": "25098a4b4f60"
+  },
+  "deu-6-13": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-13",
+    "ezra-deu-6-13",
+    "ramban-deu-6-13"
+   ],
+   "words": "1ec291822ef5"
+  },
+  "deu-6-16": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "giving a tenth to the poor and the Temple:",
+     "now": "the tithe, a tenth of the harvest:",
+     "why": "The Talmud's page speaks of the tithe and the storeroom, not of the poor."
+    }
+   ],
+   "sources": [
+    "chrysostom-13",
+    "ramban-deu-6-16",
+    "taanit-9"
+   ],
+   "words": "e6609a0002b3"
+  },
+  "deu-8-3": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "asks what the hunger was, and thinks of the time {ezra-deu-8-3| Before the coming of the manna}.",
+     "now": "asks what the hunger was: the time {ezra-deu-8-3| Before the coming of the manna}, or a longing for other things.",
+     "why": "Ibn Ezra gives the time before the manna as one answer, and a longing for other things as another."
+    }
+   ],
+   "sources": [
+    "chrysostom-13",
+    "ezra-deu-8-3",
+    "ramban-deu-8-3"
+   ],
+   "words": "a72c676d7ff0"
+  },
+  "deu-18-15": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-jn-16",
+    "ezra-deu-18-15",
+    "nab-matthew-17",
+    "rashi-deu-18-15"
+   ],
+   "words": "c9a4455bdcb1"
+  },
+  "deu-19-15": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-jn-36",
+    "chrysostom-60",
+    "mishnah-sanhedrin-4",
+    "rashi-deu-19-15"
+   ],
+   "words": "c8a4e38949de"
+  },
+  "deu-24-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 20,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "misleading",
+     "was": "Hillel's allows it even {mishnah-gittin| because she burned or over-salted his dish}. Akiva goes further still. Rashi (1040–1105) says that a man who finds such a thing ought to divorce her [[rashi-deu-24-1]].",
+     "now": "Hillel's allows it even if she burned his dish [[mishnah-gittin]]. Akiva goes further still. The Talmud adds a warning: over a man who divorces his first wife {gittin-90| even the altar sheds tears}.",
+     "why": "“Such a thing” follows the burned dish and Akiva's “further still”, so it reads as if Rashi told men to divorce over those. He is speaking of something scandalous. He refers to Gittin 90b, which speaks of a wife's immodest conduct. The same Talmud page ends with a warning against divorce, which the part leaves out, so Jewish teaching looks harsher than it is. The words “or over-salted” in the old quotation were the English edition's, not the Mishnah's."
+    }
+   ],
+   "sources": [
+    "chrysostom-17",
+    "gittin-90",
+    "mishnah-gittin"
+   ],
+   "words": "6a434a5f37ce"
+  },
+  "deu-25-5": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-70",
+    "ramban-deu-25-6",
+    "yevamot-39"
+   ],
+   "words": "943efca4c0f7"
+  },
+  "2sa-7-12": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 19,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "minor",
+     "was": "argues that Solomon can't be all that is meant. He was",
+     "now": "argues that Solomon is only a shadow of the son who is meant. He was",
+     "why": "Augustine goes further: whoever thinks the promise was fulfilled in Solomon “greatly errs”. He sees it fulfilled only in Christ, with Solomon as a shadow of him."
+    }
+   ],
+   "sources": [
+    "augustine-city",
+    "maimonides-kings",
+    "nab-2samuel-7",
+    "targum-2sa-7-12"
+   ],
+   "words": "b4137f33533a"
+  },
+  "psa-8-2": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "who are as frail as infants.",
+     "now": "whom he likens to infants.",
+     "why": "Rashi doesn't speak of frailty. He likens priests and Levites to infants, who are raised in dirt."
+    }
+   ],
+   "sources": [
+    "augustine-psa-8",
+    "chrysostom-67",
+    "ezra-psa-8-3",
+    "rashi-psa-8-3"
+   ],
+   "words": "c3546f13c2f7"
+  },
+  "psa-16-8": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-psa-16",
+    "ezra-psa-16-10",
+    "radak-psa-16-10"
+   ],
+   "words": "2908af73d96b"
+  },
+  "psa-22": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 29,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "unsupported",
+     "was": "Augustine (about 392) asks how Christ could say that God had left him. His answer is that Christ speaks here for sinful humanity:",
+     "now": "Augustine (about 392) explains the cry of being left by God. Christ, he says, speaks here for sinful humanity:",
+     "why": "In this exposition Augustine does not ask that question; he simply states that Christ speaks in the person of “the old man”. The answer is reported correctly."
+    }
+   ],
+   "sources": [
+    "augustine-psa-22",
+    "bo-lament",
+    "ezra-psa-22",
+    "hopkin",
+    "justin-apology",
+    "megillah-15",
+    "nab-psalms-22",
+    "rashi-psa-22",
+    "rashi-psa-22-17"
+   ],
+   "words": "82d73055f936",
+   "left": "“A Dead Sea scroll adds new evidence” doesn't say which way it points. Only the article's summary opens, and it doesn't either."
+  },
+  "psa-31-5": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-psa-31",
+    "berakhot-5",
+    "nab-psalms-31",
+    "rashi-psa-31-6"
+   ],
+   "words": "d2327c6e1a69"
+  },
+  "psa-34-20": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-psa-34",
+    "ezra-psa-34-21",
+    "rashi-psa-34-21"
+   ],
+   "words": "409a041dcdb2"
+  },
+  "psa-41-9": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-psa-41",
+    "ezra-psa-41-10",
+    "rashi-psa-41-10"
+   ],
+   "words": "f18205ea23f7"
+  },
+  "psa-69": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 21,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "setting",
+     "kind": "wrong",
+     "was": "has cost him his friends",
+     "now": "has cost him his family",
+     "why": "The psalm says brothers and his mother's sons: family, not friends."
+    },
+    {
+     "part": "disputed",
+     "kind": "misleading",
+     "was": "Augustine sees the first difficulty and answers it.",
+     "now": "Augustine answers both: the confession is the Body's, and the curses are {augustine-psa-69| the prediction of one prophesying}.",
+     "why": "This says that he passes over the curses. In the same exposition he answers them too: they are prophecy, not cursing."
+    }
+   ],
+   "sources": [
+    "augustine-psa-69",
+    "ezra-psa-69-10",
+    "rashi-psa-69-1"
+   ],
+   "words": "651cbbba67aa"
+  },
+  "psa-78-2": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-psa-78",
+    "chrysostom-47",
+    "ezra-psa-78-2",
+    "rashi-psa-78-2"
+   ],
+   "words": "995fd92e2e00"
+  },
+  "psa-78-24": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-jn-45",
+    "rashi-psa-78-25",
+    "yoma-75"
+   ],
+   "words": "1e5f11eead0a"
+  },
+  "psa-82-6": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 18,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "misleading",
+     "was": "Ibn Ezra passes on a view that the “gods” are judges [[ezra-psa-82-1]].",
+     "now": "Ibn Ezra takes the court in verse 1 as angels, and passes on a view that they are judges [[ezra-psa-82-1]].",
+     "why": "True, but his own view, given first, is left out: the “gods” in the court are angels. A reader is left thinking that the heavenly reading is only the Catholic notes'."
+    },
+    {
+     "part": "disputed",
+     "kind": "unsupported",
+     "was": "fits Israel at Sinai best, and so stands close to the reading of the rabbis.",
+     "now": "can well mean Israel at Sinai, and that would stand close to the reading of the rabbis. It can also mean judges.",
+     "why": "This gives a verdict on a debated question with no source. Many interpreters take John's words of judges who had received God's commission, and the Catholic note doesn't choose."
+    },
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "Rashi on Psalm 82:6",
+     "now": "Rashi on Psalm 82:6–7",
+     "why": "He says that the promise was lost in his note on verse 7, so the source now covers both."
+    }
+   ],
+   "sources": [
+    "augustine-jn-48",
+    "avodah-zarah-5",
+    "chrysostom-jn-61",
+    "ezra-psa-82-1",
+    "nab-psalms-82",
+    "rashi-psa-82-6"
+   ],
+   "words": "c11ccde148db"
+  },
+  "psa-91-11": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-psa-91",
+    "chrysostom-13",
+    "ezra-psa-91-11",
+    "nab-psalms-91",
+    "shevuot-15"
+   ],
+   "words": "1bfdacc63be0"
+  },
+  "psa-110-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 28,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "setting",
+     "kind": "minor",
+     "was": "Someone at court passes on God's word to {tr my lord}, the king, who is told",
+     "now": "The speaker passes on God's word to {tr my lord}, who is told",
+     "why": "States as plain fact the answer that the same passage later calls disputed ('Who is speaking?'), and that Rashi, Augustine and Jesus' question don't share. It is the Catholic notes' view, quoted just below."
+    },
+    {
+     "part": "disputed",
+     "kind": "misleading",
+     "was": "Ibn Ezra, Rashi and the Catholic notes each go their own way here, and Jesus' question",
+     "now": "Ibn Ezra and the Catholic notes both think of a poet addressing the king, Rashi doesn't say, and Jesus' question",
+     "why": "On the question asked, who is speaking, Ibn Ezra and the Catholic notes agree: a poet or singer addressing the king. Rashi's comment doesn't say who speaks. They differ about who the lord is."
+    },
+    {
+     "part": "disputed",
+     "kind": "misleading",
+     "was": "Whether an older messianic reading was dropped because Christians used it is a guess that these texts can't settle.",
+     "now": "But a midrash on Psalm 18 does seat the Messiah at God's right hand, and cites this verse [[midrash-psa-18]]. How old that reading is, these texts can't settle.",
+     "why": "True of the sources quoted, but the reader will conclude that later Jewish tradition had no messianic reading of this verse. It did. Midrash Tehillim on Psalm 18 has God seat the King Messiah at his right hand and cites this very verse, and Genesis Rabbah reads the next verse, the staff from Zion, of the messianic king. 'Dropped' is therefore wrong as it stands."
+    },
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "In the Gospels Jesus asks the question and leaves it open; he doesn't say there that he means himself.",
+     "now": "When Jesus asks the question he leaves it open. Only at his trial does he speak of the Son of Man at God's right hand.",
+     "why": "Correct for that scene, but as the last word it hides that the Gospels take up the same line at the trial, where Jesus, asked whether he is the Christ, speaks of the Son of Man at God's right hand. The page's own data links those verses."
+    }
+   ],
+   "sources": [
+    "augustine-city",
+    "augustine-psa-110",
+    "ezra-psa-110",
+    "justin-31",
+    "midrash-psa-18",
+    "nab-psalms-110",
+    "nedarim-32",
+    "rashi-psa-110"
+   ],
+   "words": "47a9d36fd088"
+  },
+  "psa-118-22": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 18,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "unsupported",
+     "was": "Augustine sees a corner where two walls meet, Jews and Gentiles, {augustine-psa-118| so making peace}.",
+     "now": "Augustine explains the corner with words of Paul: Christ makes one people of Jews and Gentiles, {augustine-psa-118| so making peace}.",
+     "why": "The linked exposition has no walls, and the quoted words aren't Augustine's: he is quoting Paul (Ephesians 2:15)."
+    }
+   ],
+   "sources": [
+    "augustine-psa-118",
+    "nab-psalms-118",
+    "pesachim-119",
+    "rashi-psa-118-22"
+   ],
+   "words": "afa788bf3508"
+  },
+  "psa-118-25": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-74",
+    "mishnah-sukkah",
+    "nab-psalms-118",
+    "rashi-psa-118-26"
+   ],
+   "words": "17537a2af92a"
+  },
+  "isa-6-9": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 19,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "misleading",
+     "was": "Augustine sees the harder question and asks: {augustine-jn-53| what sin is it in man not to do what he cannot do}?",
+     "now": "Augustine takes up the harder question, {augustine-jn-53| what sin is it in man not to do what he cannot do}, and answers that they couldn't because they wouldn't.",
+     "why": "The words are an objection put to Augustine, not his own position, and he answers it at once. Left as a bare question, he seems to doubt human responsibility, the opposite of what he goes on to argue."
+    },
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "takes the order of its daily prayers from the last words",
+     "now": "takes the order of two daily blessings from the last words",
+     "why": "Only the order of two blessings rests on this verse; the passage takes the others from other verses (e.g. Isaiah 29:23-24 for holiness, then understanding)."
+    }
+   ],
+   "sources": [
+    "augustine-jn-53",
+    "chrysostom-45",
+    "ezra-isa-6-10",
+    "megillah-17",
+    "rashi-isa-6-9"
+   ],
+   "words": "1caf6b4d3bf4"
+  },
+  "isa-7-14": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 27,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "The old Greek translation has",
+     "now": "The old Greek translation, made by Jews before Jesus' time, has",
+     "why": "A reader should know that the Greek word was chosen by Jewish translators before there were Christians."
+    },
+    {
+     "part": "disputed",
+     "kind": "misleading",
+     "was": "calls the change from “young woman” {bo-virgin| only a minor translation mistake} until it is applied to a pregnancy.",
+     "now": "says the change from “young woman” is usually {bo-virgin| only a minor translation mistake}, but {bo-virgin| a serious gaffe} here, where the woman is pregnant.",
+     "why": "The quoted words are what Hoffman says of most other contexts (\"In most contexts ...\"). Of this verse he says the opposite. The sentence hints at that but quotes only the mild half, so a reader takes away “minor mistake” as his judgement on Isaiah 7:14."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "We have that from the Christian side only. Rashi and Ibn Ezra later gave up Hezekiah because the dates don't fit.",
+     "now": "We have Trypho's words from the Christian side only, but Rashi and Ibn Ezra knew the same view, and gave it up because the dates don't fit.",
+     "why": "“That” can be read as the Hezekiah reading itself, which Jewish sources do attest: Rashi and Ibn Ezra both report it, as this passage says elsewhere. Only Trypho’s words come from the Christian side alone."
+    }
+   ],
+   "sources": [
+    "bo-virgin",
+    "ezra-isa-7",
+    "irenaeus",
+    "justin-55",
+    "justin-apology",
+    "nab-isaiah-7",
+    "rashi-isa-7"
+   ],
+   "words": "7311e7c6fdde"
+  },
+  "isa-9-1": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-14",
+    "rashi-isa-9-1",
+    "targum-isa-9-1"
+   ],
+   "words": "36d992e4d84b"
+  },
+  "isa-9-6": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 28,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "They can't show which king the poet meant, since he gives no name.",
+     "now": "They can't show whether the poet meant a king of his own day or one still to come, since he gives no name.",
+     "why": "Takes for granted that he meant a king of his own time. The Targum and Christian readers think of one still to come, and that is the open question here. (The Zechariah 12 passage words the same point evenly.)"
+    }
+   ],
+   "sources": [
+    "calvin-isa-9",
+    "ezra-isa-9",
+    "justin-apology",
+    "nab-isaiah-9",
+    "rashi-isa-9",
+    "sanhedrin-94",
+    "targum-isa-9"
+   ],
+   "words": "2ae097524603"
+  },
+  "isa-11-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 17,
+   "fair": "yes",
+   "sources": [
+    "chrysostom-9",
+    "ezra-isa-11-1",
+    "irenaeus-3-9",
+    "nab-isaiah-11",
+    "rashi-isa-11-1",
+    "targum-isa-11-1"
+   ],
+   "words": "5e1bd43b0ee5"
+  },
+  "isa-13-10": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-76",
+    "ezra-isa-13-10",
+    "rashi-isa-13-10"
+   ],
+   "words": "734d82aa6196"
+  },
+  "isa-29-13": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-51",
+    "rashi-isa-29-13",
+    "targum-isa-29-13"
+   ],
+   "words": "229a55df7474"
+  },
+  "isa-35-5": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "justin-69",
+    "nab-matthew-11",
+    "rashi-isa-35-5",
+    "targum-isa-35-5"
+   ],
+   "words": "0893bb897a90"
+  },
+  "isa-40-3": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 17,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "setting",
+     "kind": "misleading",
+     "was": "After the exile a new voice speaks",
+     "now": "The exile is nearing its end, and a new voice speaks",
+     "why": "The chapter speaks to people still in exile, whose return is ahead (the setting's own last sentence has God leading them home). The usual scholarly date for chapters 40-55 is late in the exile, not after it; the traditional view puts Isaiah himself before it. Neither says 'after'."
+    }
+   ],
+   "sources": [
+    "chrysostom-10",
+    "ezra-isa-40-3",
+    "rashi-isa-40-3",
+    "targum-isa-40-3"
+   ],
+   "words": "c83169a8bcf2"
+  },
+  "isa-42-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "unsupported",
+     "was": "He himself thinks of the prophet.",
+     "now": "He himself thinks of the prophet [[ezra-isa-42-1]].",
+     "why": "No source was given. Opened now; the summary holds."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "The Targum has the Messiah. So the disagreement is older than the one between Jews and Christians, and runs through Jewish tradition itself.",
+     "now": "The Targum, finished centuries later, has the Messiah. Both translations were made by Jews. So the disagreement runs through Jewish tradition itself, and isn't only one between Jews and Christians.",
+     "why": "The Targum was finished centuries after the Gospels, so it can't show that the disagreement is older than the one between Jews and Christians."
+    }
+   ],
+   "sources": [
+    "chrysostom-40",
+    "ezra-isa-42-1",
+    "rashi-isa-42-1",
+    "targum-isa-42-1"
+   ],
+   "words": "41b8d2280db3"
+  },
+  "isa-50-6": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-85",
+    "ezra-isa-50-6",
+    "justin-apology",
+    "rashi-isa-50-6"
+   ],
+   "words": "41ec320a22c1"
+  },
+  "isa-53": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 31,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "misleading",
+     "was": "The Talmud finds the Messiah's name in 53:4: a sufferer, {sanhedrin-98b| The leper of the house of Rabbi Yehuda HaNasi}. Another page applies 53:12 to Moses, who {sotah-14| gave himself over to death on behalf of the Jewish people}. The Aramaic Targum opens with {targum-isa-52| my servant the messiah shall prosper}.",
+     "now": "The Talmud lists several names for the Messiah, and one comes from 53:4: a sufferer, {sanhedrin-98b| The leper of the house of Rabbi Yehuda HaNasi}. Another page applies 53:12 to Moses, who {sotah-14| gave himself over to death} for his people. The Aramaic Targum opens with {targum-isa-52| my servant the messiah shall prosper}, but gives most of the suffering to the people, the Temple and the nations [[targum-isa-53]].",
+     "why": "True of 52:13, but the Targum then gives most of the suffering to others: the people, the Temple, the wicked nations. Its Messiah is mainly a victor and intercessor. Set right after the Talmud’s “leper” Messiah, the line reads as if the Targum too saw a suffering Messiah. targum-isa-52.txt holds only 52:13, so the rest of the chapter was not on hand. And the leper is one of five answers on that page of the Talmud, not the only one."
+    },
+    {
+     "part": "jewish",
+     "kind": "unsupported",
+     "was": "whose pain atones for the nations.",
+     "now": "whose pain atones for the nations [[rashi-isa-53-4]].",
+     "why": "Correct, but not in the listed source, which holds Rashi on 53:3 only. It is in Rashi on 53:4."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "though we have it from an opponent.",
+     "now": "though we have it from an opponent. Ibn Ezra puts a question back: how do the lines about offspring and long life (53:10) fit Jesus [[ezra-isa-52]]?",
+     "why": "Origen's question to the Jewish reading was printed; Ibn Ezra's question to the Christian one, on a page already cited, was not."
+    },
+    {
+     "part": "limits",
+     "kind": "misleading",
+     "was": "They can't show whom the prophet meant. He never says, and each reading has verses that fit it badly.",
+     "now": "They can't show whom the prophet meant. An earlier servant poem calls the servant “Israel” (49:3), but this one gives no name. Readers on each side point to lines that fit the other reading badly.",
+     "why": "One of the servant poems does name the servant: 49:3 calls him Israel. The passage never mentions this, and the setting (“Outside these poems the servant is often Israel”) suggests that the name occurs only outside them. It is a central argument for the usual Jewish reading, and it is in the very note the passage quotes. “Each reading has verses that fit it badly” is also a verdict of the page’s own, with no source."
+    }
+   ],
+   "sources": [
+    "bo-servant",
+    "clement",
+    "ezra-isa-52",
+    "jewish-enc",
+    "nab-isaiah-52",
+    "origen",
+    "rashi-isa-53",
+    "rashi-isa-53-4",
+    "sanhedrin-98b",
+    "sotah-14",
+    "targum-isa-52",
+    "targum-isa-53"
+   ],
+   "words": "ee1d88d43bad"
+  },
+  "isa-54-13": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-jn-26",
+    "berakhot-64",
+    "chrysostom-jn-46",
+    "targum-isa-54-13"
+   ],
+   "words": "7ca2f343204e"
+  },
+  "isa-56-7": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "misleading",
+     "was": "and concludes that {chrysostom-67| this was done twice, and at different seasons}",
+     "now": "and thinks it {chrysostom-67| probable this was done twice, and at different seasons}",
+     "why": "Chrysostom says only that it is probable."
+    },
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "that the Gospels follow the Greek, and that Matthew",
+     "now": "that Matthew and Mark have the words of the Greek, which here says the same as the Hebrew, and that Matthew",
+     "why": "The words quoted say the same in Hebrew and Greek, so 'follow the Greek' shows little, and Luke doesn't have the Greek wording: he writes 'will be' where it has 'will be called'."
+    }
+   ],
+   "sources": [
+    "berakhot-7",
+    "chrysostom-67",
+    "nab-isaiah-56",
+    "rashi-isa-56-7"
+   ],
+   "words": "623f5addf90d"
+  },
+  "isa-58-6": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "cyril-12",
+    "ezra-isa-58-6",
+    "rashi-isa-58-6"
+   ],
+   "words": "e9d029add900"
+  },
+  "isa-61-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 17,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "minor",
+     "was": "the year of favor is the one",
+     "now": "the year of favor is first of all the one",
+     "why": "Cyril gives this meaning first, then adds two more (the year of our baptism into God's family, the year of the miracles)."
+    }
+   ],
+   "sources": [
+    "cyril-12",
+    "ezra-isa-61-1",
+    "irenaeus-3-9",
+    "nab-isaiah-61",
+    "rashi-isa-61-1",
+    "targum-isa-61-1"
+   ],
+   "words": "ecda3a983ded"
+  },
+  "isa-62-11": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-66",
+    "ezra-isa-62-11",
+    "targum-isa-62-11"
+   ],
+   "words": "fa8061e9ed4b"
+  },
+  "isa-66-24": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "augustine-city-21",
+    "nab-isaiah-66",
+    "rashi-isa-66-24",
+    "rosh-hashanah-17"
+   ],
+   "words": "8bf6172e78e9"
+  },
+  "jer-7-11": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-67",
+    "rashi-jer-7-11",
+    "targum-jer-7-11"
+   ],
+   "words": "15770d875724"
+  },
+  "jer-31-15": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 25,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "misleading",
+     "was": "Calvin (1557) is more careful. He says that {calvin-hos| the object of Jeremiah was another}, though nothing prevents applying his words to what Matthew relates.",
+     "now": "Calvin (1563) thinks that the grave is beside the point. Matthew, he says, {calvin-jer| knew in what sense this had been formerly said}, and wanted to show that the land had known such grief before.",
+     "why": "In this source the words belong to an answer Calvin is reporting (“They give a more suitable answer, who say ... So they understand this place”). He finds it better than others but then goes beyond it (“But I think that Matthew had more deeply considered ...”). His own treatment of the verse is elsewhere, in his Jeremiah commentary on 31:15–16. It comes to a similar view, but also rejects the appeal to Rachel’s tomb that the page has just taken from Chrysostom."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "which it identifies with Bethlehem. Ramah lies",
+     "now": "which it identifies with Bethlehem. 1 Samuel 10:2 puts her tomb in the land of Benjamin. Ramah lies",
+     "why": "The other biblical place for the tomb was missing, and without it the question makes no sense."
+    }
+   ],
+   "sources": [
+    "calvin-jer",
+    "chrysostom-9",
+    "genesis-rabbah",
+    "nab-matthew-2",
+    "rashi-jer"
+   ],
+   "words": "e7fc4eff67de"
+  },
+  "jer-31-31": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "disputed",
+     "kind": "misleading",
+     "was": "Jeremiah's own words promise it to Israel and Judah, and put God's Torah in it.",
+     "now": "Jeremiah's own words promise it to Israel and Judah, with God's Torah in it. They also say that it will {en 31:32 not be like the covenant I made with their fathers}.",
+     "why": "The part ends with only those words of Jeremiah that favor 'renewed'. The words that 'replaced' rests on, in the very next verse, are left out, although Radak himself has to explain them."
+    },
+    {
+     "part": "christian",
+     "kind": "minor",
+     "was": "insists that one God {irenaeus-4-9| produced both covenants}, the old and the new.",
+     "now": "insists on one God behind the old and the new: {irenaeus-4-9| one and the same householder produced both covenants}.",
+     "why": "The subject of the quoted verb is the Word, Christ, not simply 'one God'; the general point (one God behind both) is right."
+    }
+   ],
+   "sources": [
+    "irenaeus-4-9",
+    "justin-10",
+    "radak-jer-31-31"
+   ],
+   "words": "2555214fddd5"
+  },
+  "dan-7-13": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 27,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "{sanhedrin-98| in a miraculous manner with the clouds of heaven}",
+     "now": "{sanhedrin-98| with the clouds of heaven}",
+     "why": "“In a miraculous manner” is the English edition's explanation, not the Talmud's own words."
+    }
+   ],
+   "sources": [
+    "bo-son",
+    "jerome",
+    "justin-31",
+    "nab-daniel-7",
+    "rashi-dan-7",
+    "rashi-dan-7-14",
+    "sanhedrin-98"
+   ],
+   "words": "842d7596ae68"
+  },
+  "dan-9-24": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 29,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "and that he expects it still to come. So for him the words",
+     "now": "and that Jesus speaks of it there as still to come. So for Matthew the words",
+     "why": "In Matthew the words are spoken by Jesus. What Matthew himself expected depends on when he wrote; many date the Gospel after the Temple fell in 70."
+    },
+    {
+     "part": "limits",
+     "kind": "misleading",
+     "was": "They can show that Rashi, Africanus and the modern notes each make the numbers work only with a choice of start.",
+     "now": "They can show that Rashi and Africanus each reach 490 only by a choice of start, while the modern notes don't look for an exact sum.",
+     "why": "Untrue of the modern notes, and at odds with the christian part above. The notes don't make the numbers work: they call the figure an approximation, not to be taken literally."
+    }
+   ],
+   "sources": [
+    "africanus",
+    "bo-cyrus",
+    "bo-daniel",
+    "jerome",
+    "nab-daniel-9",
+    "rashi-dan-9",
+    "rashi-dan-9-25",
+    "rashi-dan-9-26"
+   ],
+   "words": "fe1c176463b4"
+  },
+  "hos-6-2": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 15,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "unsupported",
+     "was": "and the third will raise the people up.",
+     "now": "and with the third the people will rise [[rashi-hos-6-2]].",
+     "why": "No source was given. Opened now; the summary holds."
+    },
+    {
+     "part": "jewish",
+     "kind": "minor",
+     "was": "says that the days mean {ezra-hos-6-2| a short time}",
+     "now": "says that the two days mean {ezra-hos-6-2| a short time}",
+     "why": "He says this of the two days only; the third day he explains differently, by contrast with a broken limb, which hurts most then."
+    }
+   ],
+   "sources": [
+    "ezra-hos-6-2",
+    "nab-hosea-6",
+    "rashi-hos-6-2",
+    "targum-hos-6-2",
+    "tertullian-jews"
+   ],
+   "words": "773d32f6da52"
+  },
+  "hos-6-6": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-30",
+    "irenaeus-4-17",
+    "natan-4",
+    "targum-hos-6-6"
+   ],
+   "words": "c0ceaf7dec51"
+  },
+  "hos-10-8": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "cyril-146",
+    "ezra-hos-10-8",
+    "rashi-hos-10-8",
+    "targum-hos-10-8"
+   ],
+   "words": "873edeaf7326"
+  },
+  "hos-11-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 24,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "setting",
+     "kind": "misleading",
+     "was": "The chapter looks back; it isn't worded as a prediction.",
+     "now": "The verse looks back; it isn't worded as a prediction.",
+     "why": "True of verse 1 but not of the chapter. Verses 5–6 threaten what is coming, and verses 10–11 promise a future return, from Egypt among other places. That bears directly on Matthew’s use of the line, and the page never mentions it: its summary ends at “God’s love wins out over anger”."
+    },
+    {
+     "part": "setting",
+     "kind": "minor",
+     "was": "and then God's love wins out over anger.",
+     "now": "and then God's love wins out over anger: his children {en 11:11 will come trembling like birds from Egypt}.",
+     "why": "The end of the chapter promises a return, from Egypt among other places. That bears on Matthew's use of the line."
+    },
+    {
+     "part": "jewish",
+     "kind": "unsupported",
+     "was": "In both, what matters is a love that came first, and a child who didn't answer it.",
+     "now": "Ibn Ezra stresses the love that came first. Rashi goes on to ask how the people answered it: {rashi-hos| But what did they do?}",
+     "why": "Each source has only one half. Ibn Ezra speaks of love and says nothing here of a child who did not answer; Rashi has the failure to answer and does not mention love."
+    }
+   ],
+   "sources": [
+    "calvin-hos",
+    "chrysostom-8",
+    "ezra-hos",
+    "nab-hosea-11",
+    "nab-matthew-2",
+    "rashi-hos",
+    "targum-hos"
+   ],
+   "words": "3b8a5d2d41df"
+  },
+  "jon-1-17": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-43",
+    "ezra-jon-2-1",
+    "radak-jon-2-1"
+   ],
+   "words": "95f38a93d2ae"
+  },
+  "mic-5-2": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 28,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "setting",
+     "kind": "minor",
+     "was": "The Bible Odyssey article on Bethlehem places the promise after the fall of the kingdom, when hopes for a new David grew.",
+     "now": "The book sets Micah in the time of the Assyrian kings. The Bible Odyssey article on Bethlehem places this promise later, after the fall of the kingdom, when hopes for a new David grew.",
+     "why": "The page gives no date for Micah himself, whom the book places under kings of the Assyrian period (Micah 1:1). So the only dating the reader sees is the later one, and it clashes without explanation with the “present enemy”, Assyria, one sentence earlier."
+    }
+   ],
+   "sources": [
+    "bo-bethlehem",
+    "calvin-mic",
+    "chrysostom-7",
+    "ezra-mic",
+    "justin-apology",
+    "origen",
+    "rashi-mic",
+    "targum-mic",
+    "yerushalmi"
+   ],
+   "words": "2b813214f3e5"
+  },
+  "mic-7-6": {
+   "checked": "2026-12-27",
+   "depth": "sources",
+   "fair": "yes",
+   "sources": [
+    "chrysostom-35",
+    "mishnah-sotah",
+    "targum-mic-7-6"
+   ],
+   "words": "63ecf5509b77"
+  },
+  "zec-9-9": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 26,
+   "fair": "yes",
+   "sources": [
+    "calvin-zec-9",
+    "chrysostom-66",
+    "ezra-zec-9",
+    "justin-31",
+    "justin-apology",
+    "nab-zechariah-9",
+    "rashi-zec-9",
+    "sanhedrin-98"
+   ],
+   "words": "ab6284c41cbc"
+  },
+  "zec-11-12": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 27,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "setting",
+     "kind": "minor",
+     "was": "breaks his two staffs, and asks for his pay.",
+     "now": "breaks one of his two staffs, and asks for his pay.",
+     "why": "Order of events. He breaks the first staff, is paid, throws the money away, and only then breaks the second."
+    },
+    {
+     "part": "setting",
+     "kind": "minor",
+     "was": "The broken staffs stand for",
+     "now": "The staffs, both broken by the end, stand for",
+     "why": "The second staff is broken only after the payment."
+    },
+    {
+     "part": "christian",
+     "kind": "misleading",
+     "was": "Matthew tells the end of Judas in these words: thirty pieces of silver, thrown down in the Temple, then spent on a potter's field.",
+     "now": "Matthew says that the prophet's words were fulfilled when Judas threw thirty pieces of silver into the Temple and they bought a potter's field. Augustine (about 400) agrees: the prophecy {augustine-harmony| has received its fulfilment only in the Lord's case}.",
+     "why": "The part never says that Matthew calls this the fulfilment of a prophecy, or that Christians have read it as one. The voices left (Catholic notes, Calvin on the prophet's own scene, an editor's 'accommodation') make the Christian reading sound like a mere likeness of wording. The traditional reading is in a source already used, Augustine."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "Augustine (about 400) knew copies",
+     "now": "Augustine knew copies",
+     "why": "His date now stands at his first mention, in the Christian reading."
+    },
+    {
+     "part": "disputed",
+     "kind": "minor",
+     "was": "The Catholic notes prefer another answer: Matthew joined",
+     "now": "The Catholic notes give the usual modern answer, close to a second one of Augustine's: Matthew joined",
+     "why": "The notes report this as the usual view rather than prefer it, and it isn't simply 'another' answer: Augustine gives Jeremiah's purchase of a field as his own second reason."
+    }
+   ],
+   "sources": [
+    "augustine-harmony",
+    "calvin-zec-11",
+    "ezra-zec-11",
+    "nab-matthew-27",
+    "nab-zechariah-11",
+    "rashi-zec-11",
+    "rashi-zec-11-13"
+   ],
+   "words": "3de58b454889"
+  },
+  "zec-12-10": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 26,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "misleading",
+     "was": "Calvin (1559) reads the prophet himself in another way. In Zechariah it is God who is pierced, and {calvin-zec-12| this piercing is to be taken metaphorically for continual provocation}. The city will turn back to the God it has wounded.",
+     "now": "Calvin (1559) finds two layers. In Zechariah it is God who is pierced, and {calvin-zec-12| this piercing is to be taken metaphorically for continual provocation}. That it was fulfilled in Christ is {calvin-zec-12-lecture| most true} as well, he says: there the same God was pierced in the flesh.",
+     "why": "This gives half of Calvin's reading and sets it against John's. The downloaded page stops mid-comment (“We cannot finish today”). In the next lecture, on the same verse, he says it is 'most true' that the prophecy was fulfilled when Christ's side was pierced, because Christ is the God who spoke through the prophets. A reader would come away thinking that Calvin doesn't apply the verse to Jesus."
+    },
+    {
+     "part": "disputed",
+     "kind": "misleading",
+     "was": "The prophet himself pictures a city mourning its own dead, not a people condemned.",
+     "now": "In the prophet's own lines “they” could be the nations or the city itself, and what follows is grace and mourning, not a people condemned.",
+     "why": "A verdict in the site's own voice, and it contradicts the setting, which says that the passage doesn't tell who the victim was. The text doesn't call him one of the city's 'own dead'. 'They have pierced' can naturally be the people of Jerusalem just named; Calvin, cited just above, reads it so. The question 'Who did the piercing?' therefore loses one of its main answers. The warning about anti-Jewish use is right and should stay."
+    }
+   ],
+   "sources": [
+    "calvin-zec-12",
+    "calvin-zec-12-lecture",
+    "ezra-zec-12",
+    "justin-31",
+    "nab-zechariah-12",
+    "rashi-zec-12",
+    "sukkah-52"
+   ],
+   "words": "834517924c2a"
+  },
+  "zec-13-7": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "unsupported",
+     "was": "too thinks of a king set over the exiles.",
+     "now": "too thinks of a king set over the exiles [[rashi-zec-13-7]].",
+     "why": "No source was given. Opened now; the summary holds."
+    },
+    {
+     "part": "limits",
+     "kind": "minor",
+     "was": "that the Gospels have {en mt 26:31",
+     "now": "that Matthew and Mark have {en mt 26:31",
+     "why": "Only Matthew and Mark quote the verse; Luke and John don't."
+    }
+   ],
+   "sources": [
+    "chrysostom-82",
+    "ezra-zec-13-7",
+    "nab-zechariah-13",
+    "rashi-zec-13-7",
+    "targum-zec-13-7"
+   ],
+   "words": "2941d02f8cf5"
+  },
+  "mal-3-1": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 16,
+   "fair": "yes",
+   "changes": [
+    {
+     "part": "christian",
+     "kind": "minor",
+     "was": "The Gospels say that John the Baptist is the messenger.",
+     "now": "Matthew, Mark and Luke say that John the Baptist is the messenger.",
+     "why": "Three of them do; the fourth doesn't use this verse, and the section says 'all four' where it means four (Isaiah 40:3)."
+    }
+   ],
+   "sources": [
+    "chrysostom-37",
+    "ezra-mal-3-1",
+    "nab-matthew-11",
+    "rashi-mal-3-1"
+   ],
+   "words": "c043974fcdd3"
+  },
+  "mal-4-5": {
+   "checked": "2026-12-27",
+   "depth": "every claim",
+   "claims": 18,
+   "fair": "yes, after the changes below",
+   "changes": [
+    {
+     "part": "jewish",
+     "kind": "misleading",
+     "was": "The Talmud adds the timing: {eruvin-43| Elijah will arrive the day before the coming of the Messiah}. So one waits for him first.",
+     "now": "The Talmud adds the timing: he comes first, so the Messiah won't come today if {eruvin-43| Elijah did not come the previous day}.",
+     "why": "These words are the English edition's explanatory sentence, not the Talmud's. The Aramaic only quotes Malachi and adds that Elijah didn't come yesterday. The idea is implied there, but it shouldn't stand as a quotation."
+    }
+   ],
+   "sources": [
+    "chrysostom-57",
+    "eruvin-43",
+    "justin-48",
+    "mishnah-eduyot"
+   ],
+   "words": "60eb12e7d010"
+  }
+ }
+}

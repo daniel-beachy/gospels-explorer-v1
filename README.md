@@ -47,6 +47,6 @@ python3 -m unittest discover tests     # five passages worked by hand, and the v
 python3 scripts/build_notes.py        # compiles data/ai into public/data/notes.json, verifying every Greek citation
 ```
 
-`data/ot/readings/` holds the readings of the Old Testament passages, one file each, with their sources.
+`data/ot/readings/` holds the readings of the Old Testament passages, one file each, with their sources. `data/ot/checks.json` records their fact-check: what was checked, what was wrong and what changed.
 
 `data/pericopes.txt` is the hand-built table of parallel passages; `data/ai/` holds the AI-written notes, deep readings and discoveries.

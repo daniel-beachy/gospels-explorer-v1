@@ -10,7 +10,7 @@ In the text:
   {tr words}            our own translation of the word before it, at most 6 words
 Passages without readings yet get a file that says so.
 """
-import json, re, sys, unicodedata
+import hashlib, json, re, sys, unicodedata
 from common import OUT, ROOT
 from check_sources import words
 
@@ -150,6 +150,11 @@ def compile_all():
     return out, errors
 
 
+def fingerprint(pid):
+    parts = json.loads((HERE / f"{pid}.json").read_text(encoding="utf-8"))["parts"]
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def main():
     out, errors = compile_all()
     if errors:
@@ -159,6 +164,11 @@ def main():
     for pid, r in out.items():
         (d / f"{pid}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     done = [r for r in out.values() if r["parts"]]
+    # data/ot/checks.json records the fact-check. Say so when a text has changed since.
+    record = json.loads((ROOT / "data" / "ot" / "checks.json").read_text(encoding="utf-8"))["passages"]
+    changed = [r["id"] for r in done if record.get(r["id"], {}).get("words") != fingerprint(r["id"])]
+    if changed:
+        print("not fact-checked in this wording:", ", ".join(changed))
     print(f"readings: {len(done)} of {len(out)} passages, {sum(len(r['sources']) for r in done)} source links")
 
 

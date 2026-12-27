@@ -36,6 +36,9 @@ class Readings(unittest.TestCase):
     def test_changed_quotation(self):
         self.assertIn("not checked against rashi-isa-7", self.errors_with("jewish", "My wife will conceive this year", "My wife will conceive next year"))
 
+    def test_named_without_source(self):
+        self.assertIn("Chrysostom is named without a source", self.errors_with("christian", "Many Christians today", "Chrysostom agrees. Many Christians today"))
+
     def test_changed_verse(self):
         self.assertIn("not in Isa 7:16", self.errors_with("setting", "before the boy knows enough", "before the child knows enough"))
 

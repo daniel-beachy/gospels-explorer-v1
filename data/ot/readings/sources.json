@@ -1212,10 +1212,10 @@
   "url": "https://bible.usccb.org/bible/psalms/82"
  },
  "rashi-psa-82-6": {
-  "title": "Rashi on Psalm 82:6",
+  "title": "Rashi on Psalm 82:6–7",
   "when": "France, 1040–1105",
   "tradition": "jewish",
-  "url": "https://www.sefaria.org/Rashi_on_Psalms.82.6"
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.82.6-7"
  },
  "avodah-zarah-5": {
   "title": "Babylonian Talmud, Avodah Zarah 5a",
@@ -1840,5 +1840,41 @@
   "when": "Antioch, about 391",
   "tradition": "christian",
   "url": "https://www.newadvent.org/fathers/240127.htm"
+ },
+ "bava-kamma-84-19": {
+  "title": "Babylonian Talmud, Bava Kamma 84a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Bava_Kamma.84a.19-20"
+ },
+ "gittin-90": {
+  "title": "Babylonian Talmud, Gittin 90b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Gittin.90b"
+ },
+ "targum-isa-53": {
+  "title": "Targum Jonathan on Isaiah 53",
+  "when": "Aramaic translation, date uncertain; finished in Babylonia, perhaps 300–500",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah.53"
+ },
+ "midrash-psa-18": {
+  "title": "Midrash on the Psalms 18:29 (in Hebrew)",
+  "when": "Medieval collection of older material, date uncertain",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Midrash_Tehillim.18.29"
+ },
+ "calvin-jer": {
+  "title": "John Calvin, Commentary on Jeremiah 31:15–16",
+  "when": "Geneva, 1563",
+  "tradition": "christian",
+  "url": "https://ccel.org/ccel/calvin/calcom20/calcom20.iii.xx.html"
+ },
+ "calvin-zec-12-lecture": {
+  "title": "John Calvin, Commentary on Zechariah 12:10, continued",
+  "when": "Geneva, 1559",
+  "tradition": "christian",
+  "url": "https://ccel.org/ccel/calvin/calcom30/calcom30.iii.xiii.xv.html"
  }
 }
