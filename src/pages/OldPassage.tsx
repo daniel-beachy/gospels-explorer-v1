@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
-import type { G, OtLink, OtPassage, OtRef, OtVerse } from '../data'
-import { ABBR, NAME, OT_KIND, loadOt, loadOtIndex, loadIndex, prettyRefs } from '../data'
+import type { OtLink, OtPassage, OtRef, OtVerse } from '../data'
+import { ABBR, NAME, OT_KIND, loadOt, loadOtIndex, loadIndex, otHref, prettyRefs } from '../data'
 import { decodeMorph, translit } from '../greek'
 import { AIBadge, DataBadge, usePromise } from '../ui'
 
@@ -11,10 +11,6 @@ type Key = string
 
 const LEVEL_CLASS = { same: 'a-exact', root: 'a-lemma', changed: 'a-chg' } as const
 const at = (r: OtRef | null) => (r ? `${r[0]}.${r[1]}` : '')
-
-export function OtRefs({ p, link }: { p: { name: string }; link: { ot: string } }) {
-  return <>{p.name} {prettyRefs(link.ot)}</>
-}
 
 export default function OldPassage({ id, use }: { id: string; use: string | null }) {
   const p = usePromise(() => loadOt(id), [id])
@@ -40,7 +36,7 @@ export default function OldPassage({ id, use }: { id: string; use: string | null
       <div className="ot-uses" role="group" aria-label="Where the Gospels use it">
         <span className="muted" style={{ fontSize: 13 }}>{p.links.length === 1 ? 'Used in' : 'Choose a Gospel'}</span>
         {p.links.map((l, j) => (
-          <a key={j} href={`#/ot/${id}?in=${l.g}-${l.ref}`} aria-current={j === i ? 'true' : undefined}
+          <a key={j} href={otHref(id, l)} aria-current={j === i ? 'true' : undefined}
             className={`pill g-${l.g} ${j === i ? 'on-g' : ''}`} title={`${OT_KIND[l.kind].label}: ${NAME[l.g]} ${l.ref}`}>
             <span className="gdot" />{ABBR[l.g]} {prettyRefs(l.ref)}{p.links.some(x => x.ot !== p.links[0].ot) && <small className="muted">{prettyRefs(l.ot)}</small>}
           </a>
@@ -319,5 +315,3 @@ function Around({ p, link }: { p: OtPassage; link: OtLink }) {
     </section>
   )
 }
-
-export function otHref(id: string, g: G, ref: string) { return `#/ot/${id}?in=${g}-${ref}` }

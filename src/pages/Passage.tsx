@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Cite, G, Token, Unit } from '../data'
-import { ABBR, GOSPELS, NAME, SECTION_LABEL, gospelsOf, loadIndex, loadNotes, loadUnit, prettyRefs, traditionHint, traditionLabel } from '../data'
+import { ABBR, GOSPELS, NAME, SECTION_LABEL, gospelsOf, loadIndex, loadNotes, loadOtIndex, loadUnit, otHref, prettyRefs, traditionHint, traditionLabel } from '../data'
 import { decodeMorph, translit } from '../greek'
 import { AIBadge, DataBadge, Rich, usePromise } from '../ui'
 import { LENS_LABEL, LensPanel, type LensKind } from '../components/Lens'
@@ -21,6 +21,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
   const index = usePromise(loadIndex, [])
   const notes = usePromise(loadNotes, [])
   const unit = usePromise(() => loadUnit(id), [id])
+  const ot = usePromise(loadOtIndex, [])
   const [mode, setMode] = usePersisted<Mode>('ge-mode', 'both')
   const [lens, setLens] = usePersisted<LensKind>('ge-lens', 'none')
   const [showEn, setShowEn] = usePersisted<'1' | '0'>('ge-en', '0')
@@ -57,6 +58,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
   const visible = gs.filter(g => !hidden.has(g))
   const order = index.units.findIndex(u => u.id === id)
   const prev = index.units[order - 1], next = index.units[order + 1]
+  const older = (ot?.passages ?? []).flatMap(p => p.links.filter(l => l.unit === id).map(l => ({ p, l })))
   const sigMinors = unit.minor.filter(m => m.sig).length
 
   function showCite(c: Cite) {
@@ -187,6 +189,16 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
                 <p><Rich rt={note.note} onCite={showCite} /></p>
                 {note.deep && <div className="disclaim"><a href="#" onClick={e => { e.preventDefault(); root.current?.querySelector('.deep')?.scrollIntoView({ behavior: 'smooth' }) }}>Read the full close reading ↓</a></div>}
                 <div className="disclaim">Interpretive, written by AI. Click a Greek citation to highlight it.</div>
+              </div>
+            )}
+            {!!older.length && (
+              <div className="card panel">
+                <h3 style={{ marginTop: 0 }}>The Old Testament here</h3>
+                <div className="ot-here">
+                  {older.map(({ p, l }, i) => (
+                    <a key={i} href={otHref(p.id, l)}><span className="serif">{p.title}</span><span className={`gchip g-${l.g}`}>{ABBR[l.g]} {prettyRefs(l.ref)} ← {p.name} {prettyRefs(l.ot)}</span></a>
+                  ))}
+                </div>
               </div>
             )}
             <StatsPanel unit={unit} sigMinors={sigMinors} />

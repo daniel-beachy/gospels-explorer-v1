@@ -102,6 +102,7 @@ export default function Home() {
         <div className="explore-grid">
           <a className="card explore-card" href="#/p/baptism"><DataBadge label="Synopsis" /><h3>Side by side</h3><p>Every parallel passage in color-coded Greek, aligned word by word, with an English gloss under every word.</p></a>
           <a className="card explore-card" href="#/read/mk/1"><DataBadge label="Reader" /><h3>Read a whole Gospel</h3><p>Read straight through with the Greek one tap away, each author's signature words lit up, and every variant flagged.</p></a>
+          <a className="card explore-card" href="#/ot"><DataBadge label="Old Testament" /><h3>The older words inside</h3><p>The Hebrew scriptures the Gospels quote and echo, beside the originals, so you can judge how close they are.</p></a>
           <a className="card explore-card" href="#/fingerprints"><DataBadge label="Statistics" /><h3>Authors' fingerprints</h3><p>The words each writer reaches for, from Mark's "immediately" to John's "world", measured across all {totalWords.toLocaleString()} words.</p></a>
           <a className="card explore-card" href="#/variants"><DataBadge label="Manuscripts" /><h3>The text behind the text</h3><p>Where the Greek behind the King James Version differs from modern critical editions, and why.</p></a>
         </div>

@@ -23,8 +23,9 @@ const browser = await chromium.launch()
 const failures = []
 const only = process.argv[2]
 
-async function check(name, opts, fn) {
-  if (only && !name.includes(only)) return
+const jobs = []
+function check(name, opts, fn) { if (!only || name.includes(only)) jobs.push(() => run(name, opts, fn)) }
+async function run(name, opts, fn) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...opts })
   const page = await ctx.newPage()
   const errors = []
@@ -42,7 +43,7 @@ async function check(name, opts, fn) {
 }
 const expect = (ok, msg) => { if (!ok) throw new Error(msg) }
 
-await check('back after hovering a word keeps the page', {}, async page => {
+check('back after hovering a word keeps the page', {}, async page => {
   await page.goto(`${base}#/p/cana`)
   await page.waitForSelector('.col.g-jn .tok')
   await page.goto(`${base}#/p/baptism`)
@@ -58,7 +59,7 @@ const slow = async page => {
   await page.route('**/data/**', async r => { await new Promise(x => setTimeout(x, 1000)); await r.continue() })
 }
 for (const [name, prep] of [['', null], [' on a slow connection', slow]]) {
-  await check(`a link to a verse lands on it${name}`, {}, async page => {
+  check(`a link to a verse lands on it${name}`, {}, async page => {
     if (prep) await prep(page)
     await page.goto(`${base}#/read/mk/16?v=9`)
     await page.waitForSelector('#v-16-9', { timeout: 15000 })
@@ -70,7 +71,7 @@ for (const [name, prep] of [['', null], [' on a slow connection', slow]]) {
 
 const PHONE = { viewport: { width: 375, height: 812 } }
 for (const [name, opts] of [['', {}], [' on a phone', PHONE]]) {
-  await check(`a word shows its partner${name}`, opts, async page => {
+  check(`a word shows its partner${name}`, opts, async page => {
     await page.goto(`${base}#/ot/isa-7-14`)
     await page.click('.ot-gos .tok:has-text("virgin")')
     const card = await page.locator('.ot-card').innerText()
@@ -84,7 +85,7 @@ for (const [name, opts] of [['', {}], [' on a phone', PHONE]]) {
   })
 }
 
-await check('the keyboard walks the words, right to left in Hebrew', {}, async page => {
+check('the keyboard walks the words, right to left in Hebrew', {}, async page => {
   await page.goto(`${base}#/ot/isa-7-14`)
   await page.waitForSelector('.ot-gos .tok')
   await page.locator('.ot-gos .tok').first().focus()
@@ -97,7 +98,7 @@ await check('the keyboard walks the words, right to left in Hebrew', {}, async p
   expect(await page.evaluate(() => document.activeElement.dataset.k === 'h 7:14.1'), 'left is not the next Hebrew word')
 })
 
-await check('every Old Testament passage opens, every link in it', {}, async page => {
+check('every Old Testament passage opens, every link in it', {}, async page => {
   const { passages } = await (await fetch(`${base}data/ot/index.json`)).json()
   await page.goto(`${base}#/ot/${passages[0].id}`)
   for (const p of passages) for (const l of p.links) {
@@ -108,6 +109,62 @@ await check('every Old Testament passage opens, every link in it', {}, async pag
   }
 })
 
+check('the picture opens the passage behind a line, and Back keeps the filters', {}, async page => {
+  await page.goto(`${base}#/ot`)
+  await page.click('.ot-filters .pill:has-text("John")')
+  await page.selectOption('.ot-select select', 'Zec')
+  await page.click('.ot-filters .seg button:has-text("Quoted")')
+  expect(await page.locator('.ot-line-mark').count() === 2, 'John quotes Zechariah twice')
+  await page.evaluate(() => document.querySelector('.ot-line-mark').parentElement.dispatchEvent(new MouseEvent('click', { bubbles: true })))
+  await page.waitForSelector('.ot-gos .tok')
+  expect(page.url().includes('#/ot/zec-') && page.url().includes('in=jn-'), `went to ${page.url()}`)
+  await page.goBack()
+  await page.waitForSelector('.ot-line-mark')
+  expect(await page.locator('.ot-line-mark').count() === 2, 'the filters are gone after Back')
+})
+
+check('on a phone a tap on the picture shows what it is and a button opens it', { ...PHONE, hasTouch: true, isMobile: true }, async page => {
+  await page.goto(`${base}#/ot?book=Hos&kind=quoted&gospel=mt`)
+  await page.waitForSelector('.ot-line-mark')
+  const at = await page.evaluate(() => {
+    const line = document.querySelector('.ot-line-mark'), q = line.getPointAtLength(line.getTotalLength() / 3), m = line.getScreenCTM()
+    scrollBy(0, m.f + q.y - 400)
+    const n = line.getScreenCTM()
+    return { x: q.x * n.a + n.e, y: q.y * n.d + n.f }
+  })
+  await page.touchscreen.tap(at.x, at.y)
+  await page.click('.map-tip a:has-text("Open")')
+  await page.waitForSelector('.ot-gos .tok')
+})
+
+for (const w of [1440, 1101, 1024, 768, 375]) {
+  check(`no page scrolls sideways at ${w} px`, { viewport: { width: w, height: 900 } }, async page => {
+    for (const path of ['/', '/discoveries', '/p/temptation', '/read/mt/4', '/ot', '/ot/isa-53', '/fingerprints', '/variants', '/about']) {
+      await page.goto(`${base}#${path}`)
+      await page.waitForFunction(() => document.querySelector('h1') && !document.querySelector('.loading'))
+      const [a, b] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth])
+      expect(a <= b, `${path} is ${a} px wide`)
+    }
+  })
+}
+
+check('on a phone the Gospel headings do not cover the words', PHONE, async page => {
+  await page.goto(`${base}#/p/baptism`)
+  await page.waitForSelector('.col .tok')
+  const [head, word] = await page.evaluate(() => ['.col-head', '.col .tok'].map(q => document.querySelector(q).getBoundingClientRect()).map(r => [r.top, r.bottom]))
+  expect(head[1] <= word[0], `the heading ends at ${head[1]}, the first word starts at ${word[0]}`)
+})
+
+check('the reader and the synopsis lead to the older passages', {}, async page => {
+  await page.goto(`${base}#/read/mt/1`)
+  await page.click('.ot-flag:has-text("Isaiah 7:14")')
+  await page.waitForSelector('h1:has-text("Immanuel")')
+  await page.goto(`${base}#/p/temptation`)
+  await page.waitForSelector('.ot-here a')
+  expect(await page.locator('.ot-here a').count() === 8, 'the temptation has eight uses, four in each Gospel')
+})
+
+await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await j() }))
 await browser.close()
 stop()
 console.log(failures.length ? `${failures.length} failed` : 'all passed')

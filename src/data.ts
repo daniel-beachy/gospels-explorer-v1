@@ -172,6 +172,8 @@ export type OtRef = [string, number, OtLevel]
 export type OtGospelWord = [string, string, string, string, string, 0 | 1, OtRef | null, OtRef | null]
 export interface OtLinkMeta {
   ot: string; g: G; ref: string; unit: string; kind: OtKind; formula: boolean
+  /** words of the Gospel before this verse */
+  pos: number
   /** words in the quotation or echo; then how many are the same, the same in another form, changed */
   n: number; greek: [number, number, number]; hebrew: [number, number]
 }
@@ -196,3 +198,9 @@ export const OT_KIND: Record<OtKind, { label: string; hint: string }> = {
   alluded: { label: 'Echoed', hint: "The Gospel's own sentence takes up words or figures of the passage without citing it" },
   linked: { label: 'Linked by readers', hint: 'Later readers joined the two; the Gospel does not quote the passage' },
 }
+
+export const otHref = (id: string, l: { g: G; ref: string }) => `#/ot/${id}?in=${l.g}-${l.ref}`
+export type OtSide = 'g' | 'h'
+/** Share of the quoted or echoed words that match: the same word or root in the old Greek, the same sense in the Hebrew. */
+export const otShare = (l: OtLinkMeta, side: OtSide) => (side === 'g' ? l.greek[0] + l.greek[1] : l.hebrew[0]) / l.n
+export const otClose = (l: OtLinkMeta, side: OtSide): 0 | 1 | 2 => { const s = otShare(l, side); return s >= 0.8 ? 2 : s >= 0.5 ? 1 : 0 }

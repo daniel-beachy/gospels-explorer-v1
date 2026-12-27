@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { G, Verse } from '../data'
-import { ABBR, GOSPELS, NAME, gospelsOf, loadFingerprints, loadGospel, loadIndex, loadVariants, prettyRefs } from '../data'
+import { ABBR, GOSPELS, NAME, gospelsOf, loadFingerprints, loadGospel, loadIndex, loadOtIndex, loadVariants, otHref, prettyRefs } from '../data'
 import { translit } from '../greek'
 import { DataBadge, SchBadge, usePromise } from '../ui'
 
@@ -11,6 +11,7 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
   const verses = usePromise(() => loadGospel(g), [g])
   const index = usePromise(loadIndex, [])
   const fps = usePromise(loadFingerprints, [])
+  const ot = usePromise(loadOtIndex, [])
   const [view, setView] = useState<View>('english')
   const [sig, setSig] = useState(true)
   const [openVar, setOpenVar] = useState<Set<string>>(new Set())
@@ -31,6 +32,14 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
 
   const units = useMemo(() => Object.fromEntries((index?.units ?? []).map(u => [u.id, u])), [index])
   const signature = useMemo(() => new Set((fps?.[g] ?? []).filter(f => f.count >= 6 && f.z > 2).slice(0, 25).map(f => f.lemma)), [fps, g])
+  // Old Testament passages used in this chapter, at the verse where the words begin
+  const older = useMemo(() => {
+    const m: Record<string, { href: string; text: string; title: string }[]> = {}
+    for (const p of ot?.passages ?? []) for (const l of p.links) {
+      if (l.g === g) (m[l.ref.split('-')[0]] ??= []).push({ href: otHref(p.id, l), text: `${p.name} ${prettyRefs(l.ot)}`, title: p.title })
+    }
+    return m
+  }, [ot, g])
   if (!verses || !index) return <div className="loading">Loading {NAME[g]}…</div>
 
   const chapters = [...new Set(verses.map(x => Number(x.r.split(':')[0])))]
@@ -110,6 +119,7 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                           <div className="en" style={x.w.some(t => t[9]) ? { borderLeft: '2px dashed var(--sch)', paddingLeft: 10 } : undefined}>
                             {x.en || <span className="muted">(not in the modern critical text)</span>}
                             {x.var === 1 && <button className="var-flag" onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>}
+                            {older[vk]?.map(o => <a key={o.href} className="ot-flag" href={o.href} title={`${o.title}: compare the words`}>{o.text}</a>)}
                           </div>
                         ) : (
                           <div className="toks mode-both">
@@ -121,6 +131,7 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                             ))}
                             {x.w.length === 0 && <span className="muted" style={{ fontSize: 14 }}>(not in the modern critical text)</span>}
                             {x.var === 1 && <button className="var-flag" onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>}
+                            {older[vk]?.map(o => <a key={o.href} className="ot-flag" href={o.href} title={`${o.title}: compare the words`}>{o.text}</a>)}
                           </div>
                         )}
                         {open && variants && <VariantBox words={variants[g][vk]} mode={varMode} setMode={setVarMode} />}
