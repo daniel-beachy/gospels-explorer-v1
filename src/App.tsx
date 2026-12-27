@@ -83,7 +83,8 @@ export default function App() {
       <footer className="footer">
         <div className="wrap">
           Greek text: SBLGNT via <a href="https://github.com/Clear-Bible/macula-greek">MACULA Greek</a> (CC BY 4.0) ·
-          Variants: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAGNT</a>, Tyndale House (CC BY 4.0) ·
+          Variants and Hebrew: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAGNT and TAHOT</a>, Tyndale House (CC BY 4.0) ·
+          Old Greek: Brenton (public domain) ·
           English: Berean Standard Bible (public domain) · AI readings by Claude Opus 5.5 ·
           {' '}<a href="#/about">Method &amp; sources</a> · A project by <a href="https://daniel-beachy.github.io">Daniel Beachy</a>
         </div>

@@ -7,6 +7,7 @@ See the four Gospels the way someone reading the Greek does: where Matthew and L
 - **Map**: all four Gospels drawn to scale, with ribbons linking every parallel passage and numbered discoveries to start from.
 - **Synopsis**: 228 parallel passages side by side, aligned word by word with an English gloss under each Greek word. Minor agreements are outlined, and an optional "theory lens" shows how the Two-Source, Farrer and Griesbach hypotheses would read each passage.
 - **Reader**: each Gospel straight through, with an interlinear toggle, signature-word highlighting and manuscript variants (modern critical text vs. the KJV's Textus Receptus).
+- **Old Testament**: 74 passages that the Gospels quote, echo or are said to fulfill, beside the Hebrew and the old Greek word by word. Each has three sourced readings of equal weight (its own setting, Jewish, Christian), what is disputed, and what the texts can and can't show. It never says whether a prophecy was fulfilled.
 - **Fingerprints**: the words each author over-uses, measured statistically.
 - **Variants**: the textual variants that matter, and why.
 
@@ -17,13 +18,16 @@ Every element is labeled as one of three kinds:
 | Label | Meaning |
 |---|---|
 | **Data** | Computed by the build scripts directly from the Greek text (alignment, colors, statistics). |
-| **Scholarship** | Standard summaries of mainstream scholarship (source theories, textual variants). |
+| **Scholarship** | Standard summaries of mainstream scholarship (source theories, textual variants). In the Old Testament section: summaries of Jewish, Christian and scholarly sources, written by AI, each source linked and every quoted phrase machine-checked on its page. |
 | **AI** | Interpretation written by Claude Opus 5.5. Every quoted Greek word is machine-checked against the text at build time. |
 
 ## Sources
 
 - Greek: SBL Greek New Testament, with morphology, glosses and Louw–Nida domains from [MACULA Greek](https://github.com/Clear-Bible/macula-greek) (CC BY 4.0)
 - Variants: [STEPBible TAGNT](https://github.com/STEPBible/STEPBible-Data), Tyndale House (CC BY 4.0). Only derived data is published here.
+- Hebrew Old Testament: [STEPBible TAHOT](https://github.com/STEPBible/STEPBible-Data), Tyndale House (CC BY 4.0), the chapters the Gospels use
+- Greek Old Testament: the Septuagint as printed by Brenton, from [eBible.org](https://ebible.org/) (public domain)
+- Readings of the Old Testament passages: about 300 pages, mostly on [Sefaria](https://www.sefaria.org), [New Advent](https://www.newadvent.org/fathers/) and the [US bishops' site](https://bible.usccb.org), listed in `data/ot/readings/sources.json` and quoted in 15 words or fewer
 - English: [Berean Standard Bible](https://berean.bible) (public domain)
 
 ## Run locally
