@@ -26,6 +26,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 14:20 UTC | done | O5 | Readings for 13 passages, live: setting, Jewish, Christian, then what's disputed and what the texts can and can't show. 113 quotations from 85 sources, each found on its page by `scripts/check_sources.py`; `scripts/build_readings.py` refuses unchecked quotes, a source from the wrong tradition and lopsided lengths. That checks quotations, not every summary: O7 should check the summaries and the dates in `sources.json`. Seen at 1440, 1024 and 375 px, light and dark (six of the 13). Not read by a second person or subagent, and not by anyone who reads Hebrew. Subagents: none
 2026-12-27 15:06 UTC | lock | O6
 2026-12-27 15:30 UTC | done | O6 | Shorter readings for the other 61 passages, live, so all 74 have them. 206 new quotations, each found on its page by `scripts/check_sources.py`. A new browser check opens every passage and wants all five parts and working source numbers. O7 must be done by another run: besides quotations it should check the summaries around them, and the dates in `sources.json`. Statements in "What's disputed" without a source number (for example on Greek wording or church practice) rest on the texts or general knowledge, so look at those first. Seen at 1440, 1024 and 375 px, light and dark (six of the 61). Not read by a second person or subagent, nor by anyone who reads Hebrew. Subagents: none
+2026-12-27 16:06 UTC | lock | O7
 
 ## For the owner
 
