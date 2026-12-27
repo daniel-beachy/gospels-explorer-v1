@@ -68,6 +68,46 @@ for (const [name, prep] of [['', null], [' on a slow connection', slow]]) {
   })
 }
 
+const PHONE = { viewport: { width: 375, height: 812 } }
+for (const [name, opts] of [['', {}], [' on a phone', PHONE]]) {
+  await check(`a word shows its partner${name}`, opts, async page => {
+    await page.goto(`${base}#/ot/isa-7-14`)
+    await page.click('.ot-gos .tok:has-text("virgin")')
+    const card = await page.locator('.ot-card').innerText()
+    expect(/The same word/.test(card) && /Says something different/.test(card), `the card says: ${card}`)
+    expect(await page.locator('.ot-g .tok.partner').count() === 1, 'its Greek partner is not marked')
+    await page.click('text=Hebrew >> nth=0')
+    expect(await page.locator('.ot-h .tok.partner').first().isVisible(), 'its Hebrew partner is not marked')
+    await page.keyboard.press('Escape')
+    expect(await page.locator('.ot-card').count() === 0, 'Escape leaves the card open')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways')
+  })
+}
+
+await check('the keyboard walks the words, right to left in Hebrew', {}, async page => {
+  await page.goto(`${base}#/ot/isa-7-14`)
+  await page.waitForSelector('.ot-gos .tok')
+  await page.locator('.ot-gos .tok').first().focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  expect(await page.evaluate(() => document.activeElement.innerText.includes('virgin')), 'two steps right is not "virgin"')
+  expect((await page.locator('.ot-card').innerText()).includes('παρθένος'), 'the card does not follow')
+  await page.locator('.ot-h .tok').first().focus()
+  await page.keyboard.press('ArrowLeft')
+  expect(await page.evaluate(() => document.activeElement.dataset.k === 'h 7:14.1'), 'left is not the next Hebrew word')
+})
+
+await check('every Old Testament passage opens, every link in it', {}, async page => {
+  const { passages } = await (await fetch(`${base}data/ot/index.json`)).json()
+  await page.goto(`${base}#/ot/${passages[0].id}`)
+  for (const p of passages) for (const l of p.links) {
+    await page.evaluate(h => { location.hash = h }, `#/ot/${p.id}?in=${l.g}-${l.ref}`)
+    await page.waitForFunction(([t, r]) => document.querySelector('h1')?.textContent === t && document.querySelector('.ot-gos .r')?.textContent === r,
+      [p.title, l.ref.replace(/-/g, '–')], { timeout: 5000 })
+    expect(await page.locator('.ot-gos .tok:not(.a-rest)').count() === l.n, `${p.id} ${l.ref}: words of the quotation are missing`)
+  }
+})
+
 await browser.close()
 stop()
 console.log(failures.length ? `${failures.length} failed` : 'all passed')

@@ -214,7 +214,7 @@ def match_greek(G, span, O, fixed=None):
             for a, b in anchors.items():
                 far, slip = abs(i - a), abs((i - a) - (j - b))
                 if far <= 4 and slip <= 2 and (l == 2 or (far == 1 and slip == 0)):
-                    cost = (slip * 2 + far + (0 if l == 2 else 1.5), i, j)
+                    cost = (slip * 2 + far + (0 if l == 2 else 1.5) + (0 if a > i else 0.1), i, j)   # they lean on what follows
                     if best is None or cost < best:
                         best = cost
         if best is None:
@@ -344,6 +344,24 @@ def heb_word(w):
     return [word, sound, gloss or "–"]
 
 
+def heb_words(ref):
+    """The words to show, and where each word of the data set ended up: "Immanu-" and "-el" are shown as one."""
+    out, place = [], []
+    for w in map(heb_word, hebrew()[ref]["words"]):
+        if out and out[-1][2].endswith("-") and w[2].startswith("-"):
+            a = out[-1]
+            out[-1] = [a[0] + ("" if a[0].endswith("־") else " ") + w[0], a[1] + " " + w[1], a[2][:-1] + w[2][1:]]
+        else:
+            out.append(w)
+        place.append(len(out) - 1)
+    return out, place
+
+
+def curly(s):
+    s = re.sub(r'(^|[\s(])"', "\\1“", s)
+    return s.replace('"', "”").replace("'", "’")
+
+
 def heb_text(ref):
     out = ""
     for w in hebrew()[ref]["words"]:
@@ -390,7 +408,7 @@ def build():
                 m = b["map"].get(i, {})
                 words.append([w[0], w[1].strip(), w[3], w[2], w[4], int(i in span),
                               [split_ref(m["g"][0][0])[1:], m["g"][0][1], m["g"][1]] if "g" in m else None,
-                              [split_ref(m["h"][0][0])[1:], m["h"][0][1], m["h"][1]] if "h" in m else None])
+                              [split_ref(m["h"][0][0])[1:], heb_words(m["h"][0][0])[1][m["h"][0][1]], m["h"][1]] if "h" in m else None])
             for w in words:                              # [(chapter, verse), n, kind] -> ["c:v", n, kind]
                 for k in (6, 7):
                     if w[k]:
@@ -400,7 +418,7 @@ def build():
             n = len(span)
             count = lambda k, kind: sum(1 for i in span if b["map"].get(i, {}).get(k, [0, 0])[1] == kind)
             links.append({"ot": l["ot"].split(" ")[1], "g": GOS[g], "ref": cv, "unit": vs[0]["u"], "kind": l["kind"],
-                          "formula": l["formula"], **({"note": l["note"]} if "note" in l else {}),
+                          "formula": l["formula"], **({"note": curly(l["note"])} if "note" in l else {}),
                           "en": [[v["r"], v["en"]] for v in vs], "starts": starts(vs), "words": words,
                           "n": n, "greek": [count("g", SAME), count("g", ROOT_), count("g", CHANGED)],
                           "hebrew": [count("h", "same"), count("h", "changed")]})
@@ -408,12 +426,12 @@ def build():
         used.sort(key=lambda r: split_ref(r)[1:])
         num = lambda r: r.split(" ")[1]
         verses = [{"r": num(r), "heb": heb_ref(r), "lxx": lxx_ref(r), "en": english()[r],
-                   "h": [heb_word(w) for w in hebrew()[r]["words"]], "g": greek_verse(r, greek, known)} for r in used]
+                   "h": heb_words(r)[0], "g": greek_verse(r, greek, known)} for r in used]
         near = [{"r": num(r), "heb": heb_ref(r), "lxx": lxx_ref(r), "in": int(r in whole), "en": english()[r],
                  "h": heb_text(r), "g": re.sub(r"\s+", " ", lxx(r)).replace("ʼ", "’")} for r in around(whole)]
         book = p["ref"].split(" ")[0]
-        head = {"id": p["id"], "book": book, "name": BOOKS[book], "ref": num(p["ref"]), "title": p["title"], "kind": p["kind"]}
-        dump(folder / f"{p['id']}.json", {**head, "reason": p["reason"], **({"also": p["also"]} if "also" in p else {}),
+        head = {"id": p["id"], "book": book, "name": BOOKS[book], "ref": num(p["ref"]), "title": curly(p["title"]), "kind": p["kind"]}
+        dump(folder / f"{p['id']}.json", {**head, "reason": curly(p["reason"]), **({"also": curly(p["also"])} if "also" in p else {}),
                                           "verses": verses, "around": near, "links": links})
         index.append({**head, "links": [{k: l[k] for k in ("ot", "g", "ref", "unit", "kind", "formula", "n", "greek", "hebrew")}
                                         for l in links]})

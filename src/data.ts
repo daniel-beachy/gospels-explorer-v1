@@ -162,3 +162,37 @@ export function gospelsOf(u: { refs: Partial<Record<G, string>> }): G[] {
 export function prettyRefs(refs: string) {
   return refs.replace(/;/g, '; ').replace(/-/g, '–')
 }
+
+// ---------- the Old Testament in the Gospels ----------
+export type OtKind = 'quoted' | 'alluded' | 'linked'
+export type OtLevel = 'same' | 'root' | 'changed'
+/** Where a Gospel word points: [verse, word number, how close]. */
+export type OtRef = [string, number, OtLevel]
+/** [word, punctuation, gloss, lemma, morph, 1 if part of the quotation or echo, match in the Greek, match in the Hebrew] */
+export type OtGospelWord = [string, string, string, string, string, 0 | 1, OtRef | null, OtRef | null]
+export interface OtLinkMeta {
+  ot: string; g: G; ref: string; unit: string; kind: OtKind; formula: boolean
+  /** words in the quotation or echo; then how many are the same, the same in another form, changed */
+  n: number; greek: [number, number, number]; hebrew: [number, number]
+}
+export interface OtLink extends OtLinkMeta { note?: string; en: [string, string][]; starts: [number, string][]; words: OtGospelWord[] }
+export interface OtVerse {
+  r: string; heb: string; lxx: string; en: string
+  /** [Hebrew, transliteration, gloss] */
+  h: [string, string, string][]
+  /** [Greek, punctuation, lemma, gloss] */
+  g: [string, string, string, string][]
+}
+interface OtHead { id: string; book: string; name: string; ref: string; title: string; kind: OtKind }
+export interface OtMeta extends OtHead { links: OtLinkMeta[] }
+export interface OtPassage extends OtHead {
+  reason: string; also?: string; verses: OtVerse[]; links: OtLink[]
+  around: { r: string; heb: string; lxx: string; in: 0 | 1; en: string; h: string; g: string }[]
+}
+export const loadOtIndex = () => load<{ passages: OtMeta[] }>('ot/index.json')
+export const loadOt = (id: string) => load<OtPassage>(`ot/${id}.json`)
+export const OT_KIND: Record<OtKind, { label: string; hint: string }> = {
+  quoted: { label: 'Quoted', hint: 'The Gospel points to Scripture, or repeats a clause of it nearly whole' },
+  alluded: { label: 'Echoed', hint: "The Gospel's own sentence takes up words or figures of the passage without citing it" },
+  linked: { label: 'Linked by readers', hint: 'Later readers joined the two; the Gospel does not quote the passage' },
+}
