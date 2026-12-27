@@ -1,0 +1,1097 @@
+{
+ "_about": "Old Testament passages used in the Gospels. Checked against the texts on 2026-12-27 (scripts/check_quotations.py). References use English verse numbers. kind: quoted = the Gospel points to Scripture and gives its words or sense, or repeats a clause nearly whole; alluded = the Gospel's own sentence takes up the passage's words or figures; linked = later readers joined them. formula = the Gospel itself says it is citing (\"it is written\", a named book or speaker). seed = the rows of quotations-seed.tsv the entry covers. also = parallels that aren't entries of their own.",
+ "passages": [
+  {
+   "id": "gen-1-1",
+   "ref": "Gen 1:1",
+   "title": "In the beginning",
+   "kind": "alluded",
+   "reason": "John's first two words are the first two words of the Greek Genesis, en archē. He doesn't say he is quoting.",
+   "links": [
+    {"ot": "Gen 1:1", "at": "Jn 1:1", "kind": "alluded", "formula": false}
+   ],
+   "seed": []
+  },
+  {
+   "id": "gen-1-27",
+   "ref": "Gen 1:27",
+   "title": "Male and female",
+   "kind": "quoted",
+   "reason": "Jesus asks \"have you not read\" and gives five Greek words of Genesis exactly.",
+   "links": [
+    {"ot": "Gen 1:27", "at": "Mt 19:4", "kind": "quoted", "formula": true},
+    {"ot": "Gen 1:27", "at": "Mk 10:6", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Gen 1:27"
+   ],
+   "also": "Gen 5:2 has the same words."
+  },
+  {
+   "id": "gen-2-24",
+   "ref": "Gen 2:24",
+   "title": "One flesh",
+   "kind": "quoted",
+   "reason": "The whole verse is repeated, nearly word for word, in the Greek form (\"the two\" is in the Greek and not in the Hebrew).",
+   "links": [
+    {"ot": "Gen 2:24", "at": "Mt 19:5", "kind": "quoted", "formula": true},
+    {"ot": "Gen 2:24", "at": "Mk 10:7-8", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Gen 2:24"
+   ]
+  },
+  {
+   "id": "exo-3-6",
+   "ref": "Exo 3:6",
+   "title": "The God of Abraham, Isaac and Jacob",
+   "kind": "quoted",
+   "reason": "Cited by place: \"in the book of Moses, at the bush\".",
+   "links": [
+    {"ot": "Exo 3:6", "at": "Mt 22:32", "kind": "quoted", "formula": true},
+    {"ot": "Exo 3:6", "at": "Mk 12:26", "kind": "quoted", "formula": true},
+    {"ot": "Exo 3:6", "at": "Lk 20:37", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 3:6"
+   ]
+  },
+  {
+   "id": "exo-3-14",
+   "ref": "Exo 3:14",
+   "title": "I am",
+   "kind": "linked",
+   "reason": "John's \"I am\" shares its two Greek words with Exodus, but they are common words and John cites nothing. Readers have joined the two verses and argued about it since.",
+   "links": [
+    {"ot": "Exo 3:14", "at": "Jn 8:58", "kind": "linked", "formula": false}
+   ],
+   "seed": []
+  },
+  {
+   "id": "exo-12-46",
+   "ref": "Exo 12:46",
+   "title": "The lamb's unbroken bones",
+   "kind": "quoted",
+   "reason": "John says a scripture is fulfilled without naming it. The noun and verb are those of the Passover rule; the passive verb form is that of Psalm 34:20.",
+   "links": [
+    {"ot": "Exo 12:46", "at": "Jn 19:36", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 12:46"
+   ],
+   "also": "Num 9:12 repeats the rule."
+  },
+  {
+   "id": "exo-13-2",
+   "ref": "Exo 13:2",
+   "title": "Every firstborn male",
+   "kind": "quoted",
+   "reason": "Luke says \"it is written in the law of the Lord\". His wording blends 13:2 with 13:12 and 13:15 and matches none of them exactly.",
+   "links": [
+    {"ot": "Exo 13:2", "at": "Lk 2:23", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 13:2"
+   ],
+   "also": "Exo 13:12 and 13:15 are as close as 13:2."
+  },
+  {
+   "id": "exo-20-12",
+   "ref": "Exo 20:12-16",
+   "title": "The commandments",
+   "kind": "quoted",
+   "reason": "Cited as God's or Moses' words, or as \"the commandments\". Several commandments, in differing orders.",
+   "links": [
+    {"ot": "Exo 20:13", "at": "Mt 5:21", "kind": "quoted", "formula": true},
+    {"ot": "Exo 20:14", "at": "Mt 5:27", "kind": "quoted", "formula": true},
+    {"ot": "Exo 20:12", "at": "Mt 15:4", "kind": "quoted", "formula": true},
+    {"ot": "Exo 20:12-16", "at": "Mt 19:18-19", "kind": "quoted", "formula": true},
+    {"ot": "Exo 20:12", "at": "Mk 7:10", "kind": "quoted", "formula": true},
+    {"ot": "Exo 20:12-16", "at": "Mk 10:19", "kind": "quoted", "formula": true},
+    {"ot": "Exo 20:12-16", "at": "Lk 18:20", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 20:12-16"
+   ],
+   "also": "Deut 5:16-20 repeats the list. Printed Hebrew Bibles often count verses 13 to 16 as one, and Greek copies order murder, adultery and theft differently."
+  },
+  {
+   "id": "exo-21-17",
+   "ref": "Exo 21:17",
+   "title": "Whoever curses father or mother",
+   "kind": "quoted",
+   "reason": "Given together with \"honor your father\" as what God (Matthew) or Moses (Mark) said.",
+   "links": [
+    {"ot": "Exo 21:17", "at": "Mt 15:4", "kind": "quoted", "formula": true},
+    {"ot": "Exo 21:17", "at": "Mk 7:10", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 21:17"
+   ],
+   "also": "Lev 20:9 has the same law in other words."
+  },
+  {
+   "id": "exo-21-24",
+   "ref": "Exo 21:24",
+   "title": "Eye for eye",
+   "kind": "quoted",
+   "reason": "\"You have heard that it was said\", then the first two pairs of the law word for word.",
+   "links": [
+    {"ot": "Exo 21:24", "at": "Mt 5:38", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 21:24"
+   ],
+   "also": "Lev 24:20 and Deut 19:21 repeat it."
+  },
+  {
+   "id": "exo-23-20",
+   "ref": "Exo 23:20",
+   "title": "A messenger ahead of you",
+   "kind": "quoted",
+   "reason": "The opening words (\"I send my messenger before your face\") are those of the Greek Exodus; the road being prepared comes from Malachi 3:1. The Gospels run the two together.",
+   "links": [
+    {"ot": "Exo 23:20", "at": "Mt 11:10", "kind": "quoted", "formula": true},
+    {"ot": "Exo 23:20", "at": "Mk 1:2", "kind": "quoted", "formula": true, "note": "Mark names only Isaiah."},
+    {"ot": "Exo 23:20", "at": "Lk 7:27", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Exo 23:20"
+   ]
+  },
+  {
+   "id": "lev-12-8",
+   "ref": "Lev 12:8",
+   "title": "Two turtledoves or two pigeons",
+   "kind": "quoted",
+   "reason": "\"According to what is said in the law of the Lord\", then the poorer family's offering.",
+   "links": [
+    {"ot": "Lev 12:8", "at": "Lk 2:24", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Lev 12:8"
+   ]
+  },
+  {
+   "id": "lev-19-12",
+   "ref": "Lev 19:12",
+   "title": "Swearing falsely",
+   "kind": "quoted",
+   "reason": "\"You have heard that it was said\", but the sentence that follows is in no single verse. It sums up this law and the laws on vows.",
+   "links": [
+    {"ot": "Lev 19:12", "at": "Mt 5:33", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Lev 19:12"
+   ],
+   "also": "Num 30:2 and Deut 23:21-23 stand behind the second half."
+  },
+  {
+   "id": "lev-19-18",
+   "ref": "Lev 19:18",
+   "title": "Love your neighbor",
+   "kind": "quoted",
+   "reason": "The Greek words exactly. Matthew 5:43 leaves out \"as yourself\" and adds \"hate your enemy\", which isn't in the verse.",
+   "links": [
+    {"ot": "Lev 19:18", "at": "Mt 5:43", "kind": "quoted", "formula": true},
+    {"ot": "Lev 19:18", "at": "Mt 19:19", "kind": "quoted", "formula": true},
+    {"ot": "Lev 19:18", "at": "Mt 22:39", "kind": "quoted", "formula": true},
+    {"ot": "Lev 19:18", "at": "Mk 12:31", "kind": "quoted", "formula": true},
+    {"ot": "Lev 19:18", "at": "Lk 10:27", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Lev 19:18"
+   ]
+  },
+  {
+   "id": "num-21-8",
+   "ref": "Num 21:8-9",
+   "title": "The bronze snake",
+   "kind": "alluded",
+   "reason": "Jesus names Moses and the snake and draws the comparison himself, but no words are quoted. \"Lifted up\" is John's verb and isn't in Numbers.",
+   "links": [
+    {"ot": "Num 21:8-9", "at": "Jn 3:14", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Num 21:8-9"
+   ]
+  },
+  {
+   "id": "deu-6-4",
+   "ref": "Deu 6:4-5",
+   "title": "Hear, O Israel",
+   "kind": "quoted",
+   "reason": "Given as the first commandment. Mark alone has the opening line. All three name \"mind\" beside heart and soul, which the Hebrew doesn't.",
+   "links": [
+    {"ot": "Deu 6:5", "at": "Mt 22:37", "kind": "quoted", "formula": true},
+    {"ot": "Deu 6:4-5", "at": "Mk 12:29-30", "kind": "quoted", "formula": true},
+    {"ot": "Deu 6:5", "at": "Lk 10:27", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 6:4-5"
+   ],
+   "also": "In Mark 12:32 the scribe answers with words of Deut 4:35."
+  },
+  {
+   "id": "deu-6-13",
+   "ref": "Deu 6:13",
+   "title": "Serve him only",
+   "kind": "quoted",
+   "reason": "\"It is written\". The Gospels say \"worship\" where the Hebrew and this Greek text say \"fear\".",
+   "links": [
+    {"ot": "Deu 6:13", "at": "Mt 4:10", "kind": "quoted", "formula": true},
+    {"ot": "Deu 6:13", "at": "Lk 4:8", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 6:13"
+   ],
+   "also": "Deut 10:20 is nearly the same verse."
+  },
+  {
+   "id": "deu-6-16",
+   "ref": "Deu 6:16",
+   "title": "Do not test the Lord",
+   "kind": "quoted",
+   "reason": "\"It is written\" (Matthew), \"it is said\" (Luke), then the Greek words exactly.",
+   "links": [
+    {"ot": "Deu 6:16", "at": "Mt 4:7", "kind": "quoted", "formula": true},
+    {"ot": "Deu 6:16", "at": "Lk 4:12", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 6:16"
+   ]
+  },
+  {
+   "id": "deu-8-3",
+   "ref": "Deu 8:3",
+   "title": "Not by bread alone",
+   "kind": "quoted",
+   "reason": "\"It is written\", then the Greek words. Luke stops after \"alone\".",
+   "links": [
+    {"ot": "Deu 8:3", "at": "Mt 4:4", "kind": "quoted", "formula": true},
+    {"ot": "Deu 8:3", "at": "Lk 4:4", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 8:3"
+   ]
+  },
+  {
+   "id": "deu-18-15",
+   "ref": "Deu 18:15-18",
+   "title": "A prophet like Moses",
+   "kind": "alluded",
+   "reason": "People in John ask about \"the Prophet\" as someone expected. At the transfiguration, \"listen to him\" uses the two Greek words that end 18:15, the verb in another form. Neither is given as a quotation.",
+   "links": [
+    {"ot": "Deu 18:15", "at": "Mt 17:5", "kind": "alluded", "formula": false},
+    {"ot": "Deu 18:15", "at": "Mk 9:7", "kind": "alluded", "formula": false},
+    {"ot": "Deu 18:15", "at": "Lk 9:35", "kind": "alluded", "formula": false},
+    {"ot": "Deu 18:15-18", "at": "Jn 1:21", "kind": "alluded", "formula": false},
+    {"ot": "Deu 18:15-18", "at": "Jn 6:14", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Deu 18:15-18"
+   ]
+  },
+  {
+   "id": "deu-19-15",
+   "ref": "Deu 19:15",
+   "title": "Two or three witnesses",
+   "kind": "quoted",
+   "reason": "Matthew weaves the law's words into his sentence. John says \"it is written in your law\" and then puts it in his own words.",
+   "links": [
+    {"ot": "Deu 19:15", "at": "Mt 18:16", "kind": "quoted", "formula": false},
+    {"ot": "Deu 19:15", "at": "Jn 8:17", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 19:15"
+   ],
+   "also": "Deut 17:6 says the same for capital cases."
+  },
+  {
+   "id": "deu-24-1",
+   "ref": "Deu 24:1-4",
+   "title": "The certificate of divorce",
+   "kind": "quoted",
+   "reason": "Cited as what \"was said\" or what Moses commanded or allowed, in summary. The Greek term for the certificate is the same.",
+   "links": [
+    {"ot": "Deu 24:1", "at": "Mt 5:31", "kind": "quoted", "formula": true},
+    {"ot": "Deu 24:1", "at": "Mt 19:7", "kind": "quoted", "formula": true},
+    {"ot": "Deu 24:1", "at": "Mk 10:4", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 24:1-4"
+   ]
+  },
+  {
+   "id": "deu-25-5",
+   "ref": "Deu 25:5",
+   "title": "A brother's widow",
+   "kind": "quoted",
+   "reason": "\"Moses said\" (Matthew) or \"wrote\" (Mark, Luke), then a summary. \"Raise up offspring for his brother\" is closer to Genesis 38:8.",
+   "links": [
+    {"ot": "Deu 25:5", "at": "Mt 22:24", "kind": "quoted", "formula": true},
+    {"ot": "Deu 25:5", "at": "Mk 12:19", "kind": "quoted", "formula": true},
+    {"ot": "Deu 25:5", "at": "Lk 20:28", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Deu 25:5"
+   ],
+   "also": "Gen 38:8."
+  },
+  {
+   "id": "2sa-7-12",
+   "ref": "2Sa 7:12-16",
+   "title": "A throne for David's son",
+   "kind": "alluded",
+   "reason": "The angel's words to Mary share throne, house, kingdom, \"forever\" and God's son with Nathan's promise. No source is named.",
+   "links": [
+    {"ot": "2Sa 7:12-16", "at": "Lk 1:32-33", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "2Sa 7:12-16"
+   ],
+   "also": "Psalm 89 and 1 Chronicles 17 retell the promise."
+  },
+  {
+   "id": "psa-8-2",
+   "ref": "Psa 8:2",
+   "title": "From the mouths of children",
+   "kind": "quoted",
+   "reason": "\"Have you never read\", then the Greek words exactly. The Greek has \"praise\" where the Hebrew has \"strength\".",
+   "links": [
+    {"ot": "Psa 8:2", "at": "Mt 21:16", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 8:2"
+   ]
+  },
+  {
+   "id": "psa-16-8",
+   "ref": "Psa 16:8-11",
+   "title": "Not abandoned to Sheol",
+   "kind": "linked",
+   "reason": "No Gospel quotes it. Acts 2:25-31, by Luke's author, applies it to the resurrection, so readers hear it behind \"it is written\" in Luke 24.",
+   "links": [
+    {"ot": "Psa 16:8-11", "at": "Lk 24:44-46", "kind": "linked", "formula": false}
+   ],
+   "seed": [
+    "Psa 16:8-11"
+   ]
+  },
+  {
+   "id": "psa-22",
+   "ref": "Psa 22:1-18",
+   "title": "My God, why have you forsaken me?",
+   "kind": "quoted",
+   "reason": "The psalm's first line is Jesus' cry in Matthew and Mark. John quotes the line on the clothes as scripture. Elsewhere its words are worked into the story of the crucifixion without comment.",
+   "links": [
+    {"ot": "Psa 22:1", "at": "Mt 27:46", "kind": "quoted", "formula": false},
+    {"ot": "Psa 22:1", "at": "Mk 15:34", "kind": "quoted", "formula": false},
+    {"ot": "Psa 22:7", "at": "Mt 27:39", "kind": "alluded", "formula": false},
+    {"ot": "Psa 22:8", "at": "Mt 27:43", "kind": "alluded", "formula": false},
+    {"ot": "Psa 22:7", "at": "Mk 15:29", "kind": "alluded", "formula": false},
+    {"ot": "Psa 22:7-8", "at": "Lk 23:35", "kind": "alluded", "formula": false},
+    {"ot": "Psa 22:18", "at": "Mt 27:35", "kind": "alluded", "formula": false, "note": "Later copies, behind the King James Version, add the full quotation here."},
+    {"ot": "Psa 22:18", "at": "Mk 15:24", "kind": "alluded", "formula": false},
+    {"ot": "Psa 22:18", "at": "Lk 23:34", "kind": "alluded", "formula": false},
+    {"ot": "Psa 22:18", "at": "Jn 19:24", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 22:1",
+    "Psa 22:7-8",
+    "Psa 22:18"
+   ]
+  },
+  {
+   "id": "psa-31-5",
+   "ref": "Psa 31:5",
+   "title": "Into your hands",
+   "kind": "quoted",
+   "reason": "Jesus' last words in Luke are the psalm's line in Greek, with \"Father\" put first and a change of tense.",
+   "links": [
+    {"ot": "Psa 31:5", "at": "Lk 23:46", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Psa 31:5"
+   ]
+  },
+  {
+   "id": "psa-34-20",
+   "ref": "Psa 34:20",
+   "title": "Not one bone broken",
+   "kind": "quoted",
+   "reason": "John says a scripture is fulfilled without naming it. The verb form is the psalm's; the rest is as close to the Passover rule in Exodus 12:46.",
+   "links": [
+    {"ot": "Psa 34:20", "at": "Jn 19:36", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 34:20"
+   ]
+  },
+  {
+   "id": "psa-41-9",
+   "ref": "Psa 41:9",
+   "title": "The friend who shared my bread",
+   "kind": "quoted",
+   "reason": "\"That the scripture may be fulfilled\". John's Greek is closer to the Hebrew than to this Greek text. Mark's \"one who is eating with me\" may echo it.",
+   "links": [
+    {"ot": "Psa 41:9", "at": "Jn 13:18", "kind": "quoted", "formula": true},
+    {"ot": "Psa 41:9", "at": "Mk 14:18", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Psa 41:9"
+   ]
+  },
+  {
+   "id": "psa-69",
+   "ref": "Psa 69:4-21",
+   "title": "Zeal, hatred and vinegar",
+   "kind": "quoted",
+   "reason": "John quotes two lines of this psalm as scripture. All four Gospels mention the sour wine, in the psalm's word (oxos), and Matthew adds its gall.",
+   "links": [
+    {"ot": "Psa 69:9", "at": "Jn 2:17", "kind": "quoted", "formula": true},
+    {"ot": "Psa 69:4", "at": "Jn 15:25", "kind": "quoted", "formula": true, "note": "Psalm 35:19 has the same words."},
+    {"ot": "Psa 69:21", "at": "Mt 27:34", "kind": "alluded", "formula": false},
+    {"ot": "Psa 69:21", "at": "Mt 27:48", "kind": "alluded", "formula": false},
+    {"ot": "Psa 69:21", "at": "Mk 15:36", "kind": "alluded", "formula": false},
+    {"ot": "Psa 69:21", "at": "Lk 23:36", "kind": "alluded", "formula": false},
+    {"ot": "Psa 69:21", "at": "Jn 19:28-29", "kind": "alluded", "formula": false, "note": "John says scripture is completed and doesn't say which."}
+   ],
+   "seed": [
+    "Psa 69:9",
+    "Psa 69:4",
+    "Psa 69:21"
+   ],
+   "also": "Psalm 35:19."
+  },
+  {
+   "id": "psa-78-2",
+   "ref": "Psa 78:2",
+   "title": "I will open my mouth in parables",
+   "kind": "quoted",
+   "reason": "\"What was spoken through the prophet\". The first half is the Greek text exactly, the second half is worded differently.",
+   "links": [
+    {"ot": "Psa 78:2", "at": "Mt 13:35", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 78:2"
+   ]
+  },
+  {
+   "id": "psa-78-24",
+   "ref": "Psa 78:24",
+   "title": "Bread from heaven",
+   "kind": "quoted",
+   "reason": "\"As it is written\". The wording is closest to this psalm, with \"from\" as in Exodus 16.",
+   "links": [
+    {"ot": "Psa 78:24", "at": "Jn 6:31", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 78:24"
+   ],
+   "also": "Exo 16:4 and 16:15; Neh 9:15."
+  },
+  {
+   "id": "psa-82-6",
+   "ref": "Psa 82:6",
+   "title": "You are gods",
+   "kind": "quoted",
+   "reason": "\"Is it not written in your law\", then the Greek words exactly.",
+   "links": [
+    {"ot": "Psa 82:6", "at": "Jn 10:34", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 82:6"
+   ]
+  },
+  {
+   "id": "psa-91-11",
+   "ref": "Psa 91:11-12",
+   "title": "He will command his angels",
+   "kind": "quoted",
+   "reason": "The tempter says \"it is written\" and quotes the Greek text, leaving out \"in all your ways\".",
+   "links": [
+    {"ot": "Psa 91:11-12", "at": "Mt 4:6", "kind": "quoted", "formula": true},
+    {"ot": "Psa 91:11-12", "at": "Lk 4:10-11", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 91:11-12"
+   ]
+  },
+  {
+   "id": "psa-110-1",
+   "ref": "Psa 110:1",
+   "title": "The Lord said to my Lord",
+   "kind": "quoted",
+   "reason": "Cited as David's words. At the trial, \"seated at the right hand\" takes up the same line without citing it.",
+   "links": [
+    {"ot": "Psa 110:1", "at": "Mt 22:44", "kind": "quoted", "formula": true},
+    {"ot": "Psa 110:1", "at": "Mk 12:36", "kind": "quoted", "formula": true},
+    {"ot": "Psa 110:1", "at": "Lk 20:42-43", "kind": "quoted", "formula": true},
+    {"ot": "Psa 110:1", "at": "Mt 26:64", "kind": "alluded", "formula": false},
+    {"ot": "Psa 110:1", "at": "Mk 14:62", "kind": "alluded", "formula": false},
+    {"ot": "Psa 110:1", "at": "Lk 22:69", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Psa 110:1"
+   ]
+  },
+  {
+   "id": "psa-118-22",
+   "ref": "Psa 118:22-23",
+   "title": "The stone the builders rejected",
+   "kind": "quoted",
+   "reason": "\"Have you never read\", then the Greek words exactly. Luke gives only the first line.",
+   "links": [
+    {"ot": "Psa 118:22-23", "at": "Mt 21:42", "kind": "quoted", "formula": true},
+    {"ot": "Psa 118:22-23", "at": "Mk 12:10-11", "kind": "quoted", "formula": true},
+    {"ot": "Psa 118:22", "at": "Lk 20:17", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Psa 118:22-23"
+   ]
+  },
+  {
+   "id": "psa-118-25",
+   "ref": "Psa 118:25-26",
+   "title": "Blessed is he who comes",
+   "kind": "quoted",
+   "reason": "The crowd shouts the Greek line word for word (Luke adds \"the King\"). \"Hosanna\" goes back to the Hebrew \"save us\" of the verse before. No one says it's a quotation.",
+   "links": [
+    {"ot": "Psa 118:25-26", "at": "Mt 21:9", "kind": "quoted", "formula": false},
+    {"ot": "Psa 118:25-26", "at": "Mk 11:9", "kind": "quoted", "formula": false},
+    {"ot": "Psa 118:26", "at": "Lk 19:38", "kind": "quoted", "formula": false},
+    {"ot": "Psa 118:25-26", "at": "Jn 12:13", "kind": "quoted", "formula": false},
+    {"ot": "Psa 118:26", "at": "Mt 23:39", "kind": "quoted", "formula": false},
+    {"ot": "Psa 118:26", "at": "Lk 13:35", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Psa 118:25-26"
+   ]
+  },
+  {
+   "id": "isa-6-9",
+   "ref": "Isa 6:9-10",
+   "title": "Hearing and not understanding",
+   "kind": "quoted",
+   "reason": "Matthew names Isaiah and copies the Greek almost whole. John also names him but words it differently. Mark has a shortened form and Luke a shorter one, neither saying so.",
+   "links": [
+    {"ot": "Isa 6:9-10", "at": "Mt 13:14-15", "kind": "quoted", "formula": true},
+    {"ot": "Isa 6:9-10", "at": "Mk 4:12", "kind": "quoted", "formula": false},
+    {"ot": "Isa 6:9", "at": "Lk 8:10", "kind": "alluded", "formula": false},
+    {"ot": "Isa 6:10", "at": "Jn 12:40", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 6:9-10"
+   ]
+  },
+  {
+   "id": "isa-7-14",
+   "ref": "Isa 7:14",
+   "title": "Immanuel",
+   "kind": "quoted",
+   "reason": "\"What was spoken by the Lord through the prophet\", then the Greek text with two verbs changed.",
+   "links": [
+    {"ot": "Isa 7:14", "at": "Mt 1:23", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 7:14"
+   ],
+   "also": "Luke 1:31 has similar words, but birth announcements often do (Gen 16:11, Judg 13:3)."
+  },
+  {
+   "id": "isa-9-1",
+   "ref": "Isa 9:1-2",
+   "title": "A great light in Galilee",
+   "kind": "quoted",
+   "reason": "Matthew names Isaiah. His Greek follows neither the Hebrew nor this Greek text closely.",
+   "links": [
+    {"ot": "Isa 9:1-2", "at": "Mt 4:15-16", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 9:1-2"
+   ]
+  },
+  {
+   "id": "isa-9-6",
+   "ref": "Isa 9:6-7",
+   "title": "To us a child is born",
+   "kind": "linked",
+   "reason": "No Gospel quotes it. Luke 1:32-33 shares the throne of David and a kingdom without end, which 2 Samuel 7 has too.",
+   "links": [
+    {"ot": "Isa 9:6-7", "at": "Lk 1:32-33", "kind": "linked", "formula": false}
+   ],
+   "seed": [
+    "Isa 9:6-7"
+   ]
+  },
+  {
+   "id": "isa-11-1",
+   "ref": "Isa 11:1-10",
+   "title": "A branch from Jesse",
+   "kind": "linked",
+   "reason": "Matthew cites \"the prophets\" for \"he will be called a Nazarene\", which is in no Old Testament verse. One old suggestion is a play on netser, the Hebrew for \"branch\" here.",
+   "links": [
+    {"ot": "Isa 11:1", "at": "Mt 2:23", "kind": "linked", "formula": true}
+   ],
+   "seed": [
+    "Isa 11:1-10"
+   ],
+   "also": "Judg 13:5-7 (nazirite) is the other common suggestion."
+  },
+  {
+   "id": "isa-13-10",
+   "ref": "Isa 13:10",
+   "title": "The sun will be darkened",
+   "kind": "quoted",
+   "reason": "The line on the moon is Isaiah's but for one Greek word, and the line on the sun is close. No source is named. The falling stars and shaken powers recall Isaiah 34:4.",
+   "links": [
+    {"ot": "Isa 13:10", "at": "Mt 24:29", "kind": "quoted", "formula": false},
+    {"ot": "Isa 13:10", "at": "Mk 13:24", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Isa 13:10"
+   ],
+   "also": "Isa 34:4; Joel 2:10."
+  },
+  {
+   "id": "isa-29-13",
+   "ref": "Isa 29:13",
+   "title": "Honor with their lips",
+   "kind": "quoted",
+   "reason": "Both name Isaiah and quote the Greek text, which differs from the Hebrew in the last line.",
+   "links": [
+    {"ot": "Isa 29:13", "at": "Mt 15:8-9", "kind": "quoted", "formula": true},
+    {"ot": "Isa 29:13", "at": "Mk 7:6-7", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 29:13"
+   ]
+  },
+  {
+   "id": "isa-35-5",
+   "ref": "Isa 35:5-6",
+   "title": "The blind see, the lame walk",
+   "kind": "alluded",
+   "reason": "Jesus' list to John the Baptist shares the blind, the deaf and the lame with Isaiah, but he doesn't say he is quoting, and lepers and the dead aren't in the passage.",
+   "links": [
+    {"ot": "Isa 35:5-6", "at": "Mt 11:5", "kind": "alluded", "formula": false},
+    {"ot": "Isa 35:5-6", "at": "Lk 7:22", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Isa 35:5-6"
+   ],
+   "also": "Isa 29:18-19 and 61:1."
+  },
+  {
+   "id": "isa-40-3",
+   "ref": "Isa 40:3-5",
+   "title": "A voice in the wilderness",
+   "kind": "quoted",
+   "reason": "All four name Isaiah. Luke quotes the most, down to \"all flesh will see God's salvation\", which is the Greek wording.",
+   "links": [
+    {"ot": "Isa 40:3", "at": "Mt 3:3", "kind": "quoted", "formula": true},
+    {"ot": "Isa 40:3", "at": "Mk 1:3", "kind": "quoted", "formula": true},
+    {"ot": "Isa 40:3-5", "at": "Lk 3:4-6", "kind": "quoted", "formula": true},
+    {"ot": "Isa 40:3", "at": "Jn 1:23", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 40:3-5"
+   ]
+  },
+  {
+   "id": "isa-42-1",
+   "ref": "Isa 42:1-4",
+   "title": "My servant, whom I have chosen",
+   "kind": "quoted",
+   "reason": "Matthew names Isaiah and quotes four verses, in Greek that is mostly not this Greek text's. The voice at the baptism may echo the first line.",
+   "links": [
+    {"ot": "Isa 42:1-4", "at": "Mt 12:18-21", "kind": "quoted", "formula": true},
+    {"ot": "Isa 42:1", "at": "Mt 3:17", "kind": "alluded", "formula": false},
+    {"ot": "Isa 42:1", "at": "Mk 1:11", "kind": "alluded", "formula": false},
+    {"ot": "Isa 42:1", "at": "Lk 3:22", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Isa 42:1-4"
+   ],
+   "also": "Psalm 2:7 and Gen 22:2 are also heard at the baptism."
+  },
+  {
+   "id": "isa-50-6",
+   "ref": "Isa 50:6",
+   "title": "Spitting and blows",
+   "kind": "alluded",
+   "reason": "The spitting, the slaps and the face are Isaiah's words, told as events. Neither Gospel points to him.",
+   "links": [
+    {"ot": "Isa 50:6", "at": "Mt 26:67", "kind": "alluded", "formula": false},
+    {"ot": "Isa 50:6", "at": "Mk 14:65", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Isa 50:6"
+   ]
+  },
+  {
+   "id": "isa-53",
+   "ref": "Isa 52:13-53:12",
+   "title": "The suffering servant",
+   "kind": "quoted",
+   "reason": "Three verses are quoted as Isaiah's or as scripture, one each by Matthew, Luke and John. The silence at the trial, the rich man's tomb and \"lifted up\" are links readers have drawn.",
+   "links": [
+    {"ot": "Isa 52:13", "at": "Jn 12:32", "kind": "alluded", "formula": false, "note": "John uses the same Greek verb, hypsoō."},
+    {"ot": "Isa 53:1", "at": "Jn 12:38", "kind": "quoted", "formula": true},
+    {"ot": "Isa 53:4", "at": "Mt 8:17", "kind": "quoted", "formula": true},
+    {"ot": "Isa 53:7", "at": "Mt 26:63", "kind": "linked", "formula": false},
+    {"ot": "Isa 53:7", "at": "Mk 14:61", "kind": "linked", "formula": false},
+    {"ot": "Isa 53:9", "at": "Mt 27:57", "kind": "linked", "formula": false},
+    {"ot": "Isa 53:12", "at": "Lk 22:37", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 53:4",
+    "Isa 53:12",
+    "Isa 53:1",
+    "Isa 52:13-15",
+    "Isa 53:5-12"
+   ],
+   "also": "Mark 15:28, in later copies only, quotes 53:12."
+  },
+  {
+   "id": "isa-54-13",
+   "ref": "Isa 54:13",
+   "title": "All taught by God",
+   "kind": "quoted",
+   "reason": "\"It is written in the prophets\". Shortened, and without \"your sons\".",
+   "links": [
+    {"ot": "Isa 54:13", "at": "Jn 6:45", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 54:13"
+   ]
+  },
+  {
+   "id": "isa-56-7",
+   "ref": "Isa 56:7",
+   "title": "A house of prayer",
+   "kind": "quoted",
+   "reason": "\"It is written\". Only Mark keeps \"for all the nations\".",
+   "links": [
+    {"ot": "Isa 56:7", "at": "Mt 21:13", "kind": "quoted", "formula": true},
+    {"ot": "Isa 56:7", "at": "Mk 11:17", "kind": "quoted", "formula": true},
+    {"ot": "Isa 56:7", "at": "Lk 19:46", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 56:7"
+   ]
+  },
+  {
+   "id": "isa-58-6",
+   "ref": "Isa 58:6",
+   "title": "Release the oppressed",
+   "kind": "quoted",
+   "reason": "Four Greek words of this verse, one in another form, stand inside the reading from Isaiah 61 that Luke gives Jesus.",
+   "links": [
+    {"ot": "Isa 58:6", "at": "Lk 4:18", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 58:6"
+   ]
+  },
+  {
+   "id": "isa-61-1",
+   "ref": "Isa 61:1-2",
+   "title": "Good news to the poor",
+   "kind": "quoted",
+   "reason": "Jesus reads it from the scroll of Isaiah and stops before \"the day of vengeance\". The reply to John the Baptist ends with its \"good news to the poor\".",
+   "links": [
+    {"ot": "Isa 61:1-2", "at": "Lk 4:18-19", "kind": "quoted", "formula": true},
+    {"ot": "Isa 61:1", "at": "Mt 11:5", "kind": "alluded", "formula": false},
+    {"ot": "Isa 61:1", "at": "Lk 7:22", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Isa 61:1-2"
+   ]
+  },
+  {
+   "id": "isa-62-11",
+   "ref": "Isa 62:11",
+   "title": "Say to Daughter Zion",
+   "kind": "quoted",
+   "reason": "Matthew's quotation of Zechariah opens with four Greek words from here. He doesn't say it's a blend.",
+   "links": [
+    {"ot": "Isa 62:11", "at": "Mt 21:5", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Isa 62:11"
+   ]
+  },
+  {
+   "id": "isa-66-24",
+   "ref": "Isa 66:24",
+   "title": "The undying worm",
+   "kind": "quoted",
+   "reason": "The words are Isaiah's with the tense changed. Mark doesn't say so.",
+   "links": [
+    {"ot": "Isa 66:24", "at": "Mk 9:48", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Isa 66:24"
+   ]
+  },
+  {
+   "id": "jer-7-11",
+   "ref": "Jer 7:11",
+   "title": "A den of robbers",
+   "kind": "quoted",
+   "reason": "Two Greek words of Jeremiah, joined to the line from Isaiah 56. \"It is written\" stands before the Isaiah line.",
+   "links": [
+    {"ot": "Jer 7:11", "at": "Mt 21:13", "kind": "quoted", "formula": true},
+    {"ot": "Jer 7:11", "at": "Mk 11:17", "kind": "quoted", "formula": true},
+    {"ot": "Jer 7:11", "at": "Lk 19:46", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Jer 7:11"
+   ]
+  },
+  {
+   "id": "jer-31-15",
+   "ref": "Jer 31:15",
+   "title": "Rachel weeping",
+   "kind": "quoted",
+   "reason": "Matthew names Jeremiah. His Greek is his own, between the Hebrew and this Greek text.",
+   "links": [
+    {"ot": "Jer 31:15", "at": "Mt 2:18", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Jer 31:15"
+   ]
+  },
+  {
+   "id": "jer-31-31",
+   "ref": "Jer 31:31",
+   "title": "A new covenant",
+   "kind": "alluded",
+   "reason": "\"New covenant\" occurs in the Old Testament only here. Luke uses the phrase over the cup without citing Jeremiah.",
+   "links": [
+    {"ot": "Jer 31:31", "at": "Lk 22:20", "kind": "alluded", "formula": false, "note": "A few early witnesses leave out Luke 22:19b-20."}
+   ],
+   "seed": []
+  },
+  {
+   "id": "dan-7-13",
+   "ref": "Dan 7:13",
+   "title": "One like a son of man",
+   "kind": "alluded",
+   "reason": "\"The Son of Man coming with the clouds of heaven\" repeats Daniel's phrase. No Gospel says it's a quotation.",
+   "links": [
+    {"ot": "Dan 7:13", "at": "Mt 24:30", "kind": "alluded", "formula": false},
+    {"ot": "Dan 7:13", "at": "Mk 13:26", "kind": "alluded", "formula": false},
+    {"ot": "Dan 7:13", "at": "Lk 21:27", "kind": "alluded", "formula": false},
+    {"ot": "Dan 7:13", "at": "Mt 26:64", "kind": "alluded", "formula": false},
+    {"ot": "Dan 7:13", "at": "Mk 14:62", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Dan 7:13"
+   ]
+  },
+  {
+   "id": "dan-9-24",
+   "ref": "Dan 9:24-27",
+   "title": "Seventy weeks",
+   "kind": "quoted",
+   "reason": "Matthew names Daniel for \"the abomination of desolation\"; Mark uses the phrase without a name. No Gospel mentions the seventy weeks. Later readers counted them out.",
+   "links": [
+    {"ot": "Dan 9:27", "at": "Mt 24:15", "kind": "quoted", "formula": true},
+    {"ot": "Dan 9:27", "at": "Mk 13:14", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Dan 9:27",
+    "Dan 9:24-26"
+   ],
+   "also": "The phrase is closer still in Dan 12:11, and Dan 11:31 has it too."
+  },
+  {
+   "id": "hos-6-2",
+   "ref": "Hos 6:2",
+   "title": "On the third day",
+   "kind": "linked",
+   "reason": "No Gospel cites it. Luke 24:46 says rising on the third day \"is written\" and gives no verse, so readers have proposed this one.",
+   "links": [
+    {"ot": "Hos 6:2", "at": "Lk 24:46", "kind": "linked", "formula": true}
+   ],
+   "seed": [],
+   "also": "Jon 1:17 is the other common suggestion."
+  },
+  {
+   "id": "hos-6-6",
+   "ref": "Hos 6:6",
+   "title": "Mercy, not sacrifice",
+   "kind": "quoted",
+   "reason": "Jesus twice gives the line, with \"and not\" for \"rather than\", and tells his critics to learn what it means.",
+   "links": [
+    {"ot": "Hos 6:6", "at": "Mt 9:13", "kind": "quoted", "formula": true},
+    {"ot": "Hos 6:6", "at": "Mt 12:7", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Hos 6:6"
+   ]
+  },
+  {
+   "id": "hos-10-8",
+   "ref": "Hos 10:8",
+   "title": "Fall on us",
+   "kind": "quoted",
+   "reason": "Jesus' words on the road to the cross repeat Hosea's, with the mountains and the hills changing places. No source is named.",
+   "links": [
+    {"ot": "Hos 10:8", "at": "Lk 23:30", "kind": "quoted", "formula": false}
+   ],
+   "seed": [
+    "Hos 10:8"
+   ]
+  },
+  {
+   "id": "hos-11-1",
+   "ref": "Hos 11:1",
+   "title": "Out of Egypt",
+   "kind": "quoted",
+   "reason": "\"What was spoken by the Lord through the prophet\". \"My son\" is the Hebrew; this Greek text has \"his children\".",
+   "links": [
+    {"ot": "Hos 11:1", "at": "Mt 2:15", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Hos 11:1"
+   ]
+  },
+  {
+   "id": "jon-1-17",
+   "ref": "Jon 1:17",
+   "title": "Three days in the fish",
+   "kind": "quoted",
+   "reason": "Jesus names Jonah, and twelve words in a row are those of the Greek text.",
+   "links": [
+    {"ot": "Jon 1:17", "at": "Mt 12:40", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Jon 1:17"
+   ],
+   "also": "Luke 11:30 has the sign of Jonah without the three days."
+  },
+  {
+   "id": "mic-5-2",
+   "ref": "Mic 5:2",
+   "title": "But you, Bethlehem",
+   "kind": "quoted",
+   "reason": "In Matthew the priests and scribes cite \"the prophet\", in words unlike either text. In John the crowd says \"the scripture\" and gives only the sense.",
+   "links": [
+    {"ot": "Mic 5:2", "at": "Mt 2:6", "kind": "quoted", "formula": true},
+    {"ot": "Mic 5:2", "at": "Jn 7:42", "kind": "alluded", "formula": true}
+   ],
+   "seed": [
+    "Mic 5:2"
+   ],
+   "also": "Matthew's last line comes from 2 Sam 5:2."
+  },
+  {
+   "id": "mic-7-6",
+   "ref": "Mic 7:6",
+   "title": "Enemies in the household",
+   "kind": "quoted",
+   "reason": "Matthew follows Micah's list of pairs and ends with his closing line. Luke turns each pair both ways. Neither names him.",
+   "links": [
+    {"ot": "Mic 7:6", "at": "Mt 10:35-36", "kind": "quoted", "formula": false},
+    {"ot": "Mic 7:6", "at": "Lk 12:53", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Mic 7:6"
+   ]
+  },
+  {
+   "id": "zec-9-9",
+   "ref": "Zec 9:9",
+   "title": "Your king comes on a donkey",
+   "kind": "quoted",
+   "reason": "Matthew cites \"the prophet\" and John \"it is written\". Both shorten it, in different ways.",
+   "links": [
+    {"ot": "Zec 9:9", "at": "Mt 21:5", "kind": "quoted", "formula": true},
+    {"ot": "Zec 9:9", "at": "Jn 12:15", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Zec 9:9"
+   ],
+   "also": "John's \"do not be afraid\" isn't in Zechariah; compare Isa 40:9 and Zeph 3:16."
+  },
+  {
+   "id": "zec-11-12",
+   "ref": "Zec 11:12-13",
+   "title": "Thirty pieces of silver",
+   "kind": "quoted",
+   "reason": "Matthew says \"Jeremiah\", but the silver, the price and the potter are Zechariah's. The field isn't. Matthew also tells the payment and the throwing down of the money in words like Zechariah's.",
+   "links": [
+    {"ot": "Zec 11:12-13", "at": "Mt 27:9-10", "kind": "quoted", "formula": true},
+    {"ot": "Zec 11:12", "at": "Mt 26:15", "kind": "alluded", "formula": false},
+    {"ot": "Zec 11:13", "at": "Mt 27:5", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Zec 11:12-13"
+   ],
+   "also": "Jer 18:2-3, 19:1-13 and 32:6-9 have a potter and the buying of a field."
+  },
+  {
+   "id": "zec-12-10",
+   "ref": "Zec 12:10-12",
+   "title": "The one they have pierced",
+   "kind": "quoted",
+   "reason": "\"Another scripture says\". \"Pierced\" is the Hebrew; this Greek text has a word for \"danced over\" or \"mocked\". In Matthew the mourning tribes echo the next lines.",
+   "links": [
+    {"ot": "Zec 12:10", "at": "Jn 19:37", "kind": "quoted", "formula": true},
+    {"ot": "Zec 12:10-12", "at": "Mt 24:30", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Zec 12:10"
+   ]
+  },
+  {
+   "id": "zec-13-7",
+   "ref": "Zec 13:7",
+   "title": "Strike the shepherd",
+   "kind": "quoted",
+   "reason": "\"It is written\". The Gospels have \"I will strike\"; both texts have a command.",
+   "links": [
+    {"ot": "Zec 13:7", "at": "Mt 26:31", "kind": "quoted", "formula": true},
+    {"ot": "Zec 13:7", "at": "Mk 14:27", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Zec 13:7"
+   ]
+  },
+  {
+   "id": "mal-3-1",
+   "ref": "Mal 3:1",
+   "title": "My messenger prepares the way",
+   "kind": "quoted",
+   "reason": "\"It is written\". The road being prepared is Malachi's, in Greek closer to the Hebrew than to this Greek text; the opening words are those of Exodus 23:20.",
+   "links": [
+    {"ot": "Mal 3:1", "at": "Mt 11:10", "kind": "quoted", "formula": true},
+    {"ot": "Mal 3:1", "at": "Mk 1:2", "kind": "quoted", "formula": true, "note": "Mark names only Isaiah."},
+    {"ot": "Mal 3:1", "at": "Lk 7:27", "kind": "quoted", "formula": true}
+   ],
+   "seed": [
+    "Mal 3:1"
+   ]
+  },
+  {
+   "id": "mal-4-5",
+   "ref": "Mal 4:5-6",
+   "title": "Elijah will come",
+   "kind": "alluded",
+   "reason": "The scribes' belief that Elijah must come first rests on this passage, and Luke 1:17 uses its line on fathers and children. No Gospel quotes it as scripture.",
+   "links": [
+    {"ot": "Mal 4:5", "at": "Mt 11:14", "kind": "alluded", "formula": false},
+    {"ot": "Mal 4:5-6", "at": "Mt 17:10-13", "kind": "alluded", "formula": false},
+    {"ot": "Mal 4:5-6", "at": "Mk 9:11-13", "kind": "alluded", "formula": false},
+    {"ot": "Mal 4:6", "at": "Lk 1:17", "kind": "alluded", "formula": false}
+   ],
+   "seed": [
+    "Mal 4:5-6"
+   ]
+  }
+ ]
+}
