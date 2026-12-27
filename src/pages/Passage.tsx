@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Cite, G, Token, Unit } from '../data'
-import { ABBR, GOSPELS, NAME, SECTION_LABEL, TRADITION_HINT, TRADITION_LABEL, gospelsOf, loadIndex, loadNotes, loadUnit, prettyRefs } from '../data'
+import { ABBR, GOSPELS, NAME, SECTION_LABEL, gospelsOf, loadIndex, loadNotes, loadUnit, prettyRefs, traditionHint, traditionLabel } from '../data'
 import { decodeMorph, translit } from '../greek'
 import { AIBadge, DataBadge, Rich, usePromise } from '../ui'
 import { LENS_LABEL, LensPanel, type LensKind } from '../components/Lens'
@@ -88,7 +88,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
         <h1>{unit.title}</h1>
         <div className="ref-row">
           {gs.map(g => <span key={g} className={`gchip g-${g}`}><span className="gdot" />{NAME[g]} {prettyRefs(unit.refs[g]!)}</span>)}
-          <span className="trad-tag" style={{ color: unit.tradition === 'double' ? 'var(--t-double)' : 'var(--ink-2)' }} title={TRADITION_HINT[unit.tradition]}>{TRADITION_LABEL[unit.tradition]}</span>
+          <span className="trad-tag" style={{ color: unit.tradition === 'double' ? 'var(--t-double)' : 'var(--ink-2)' }} title={traditionHint(unit)}>{traditionLabel(unit)}</span>
         </div>
       </div>
 
@@ -263,7 +263,7 @@ function StatsPanel({ unit, sigMinors }: { unit: Unit; sigMinors: number }) {
       <div className="card panel">
         <DataBadge />
         <h3>Found only in {NAME[g]}</h3>
-        <p className="muted" style={{ fontSize: 14, margin: 0 }}>{TRADITION_HINT[unit.tradition]}. {unit.text[g]!.tokens.length} Greek words.</p>
+        <p className="muted" style={{ fontSize: 14, margin: 0 }}>{traditionHint(unit)}. {unit.text[g]!.tokens.length} Greek words.</p>
       </div>
     )
   }

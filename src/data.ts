@@ -103,7 +103,7 @@ export const loadVariants = () => load<Variants>('variants.json')
 export const loadFingerprints = () => load<Record<G, Fingerprint[]>>('fingerprints.json')
 export const loadNotes = () => load<NotesFile>('notes.json')
 
-export const TRADITION_LABEL: Record<Tradition, string> = {
+const TRADITION_LABEL: Record<Tradition, string> = {
   triple: 'Triple tradition',
   double: 'Double tradition',
   'mt-mk': 'Matthew & Mark',
@@ -113,7 +113,7 @@ export const TRADITION_LABEL: Record<Tradition, string> = {
   'lk-only': 'Only in Luke',
   'jn-only': 'Only in John',
 }
-export const TRADITION_HINT: Record<Tradition, string> = {
+const TRADITION_HINT: Record<Tradition, string> = {
   triple: 'Told by Matthew, Mark and Luke',
   double: 'Shared by Matthew and Luke but absent from Mark: the so-called "Q" material',
   'mt-mk': 'Shared by Matthew and Mark only',
@@ -123,6 +123,17 @@ export const TRADITION_HINT: Record<Tradition, string> = {
   'lk-only': 'Material found only in Luke (scholars call it "L")',
   'jn-only': 'Material found only in John',
 }
+
+/** The same groups when John has the passage too. The theories about sources still count only the first three. */
+const WITH_JOHN: Partial<Record<Tradition, { label: string; hint: string }>> = {
+  triple: { label: 'All four Gospels', hint: 'Told by Matthew, Mark, Luke and John' },
+  double: { label: 'Double tradition & John', hint: 'Shared by Matthew and Luke but absent from Mark (the so-called "Q" material); John has it too' },
+  'mt-mk': { label: 'Matthew, Mark & John', hint: 'Shared by Matthew, Mark and John; Luke doesn\'t have it' },
+  'mk-lk': { label: 'Mark, Luke & John', hint: 'Shared by Mark, Luke and John; Matthew doesn\'t have it' },
+}
+type Told = { tradition: Tradition; refs: Partial<Record<G, string>> }
+export const traditionLabel = (u: Told) => (u.refs.jn && WITH_JOHN[u.tradition]?.label) || TRADITION_LABEL[u.tradition]
+export const traditionHint = (u: Told) => (u.refs.jn && WITH_JOHN[u.tradition]?.hint) || TRADITION_HINT[u.tradition]
 
 export const SECTION_LABEL: Record<string, string> = {
   beginnings: 'Beginnings',
