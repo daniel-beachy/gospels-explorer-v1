@@ -19,6 +19,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:17 UTC | lock | O2
 2026-12-27 13:26 UTC | done | O2 | `scripts/build_ot.py` writes one file per passage to `public/data/ot/` (74 passages, 177 links). Same word and same root are computed; glosses for the Greek, words that stand in for others and the Hebrew line-up are AI-written in `data/ot/annot/`, checked by script and read through once by me. Tests: five passages by hand and 13 verse numbers. Not checked by anyone who reads Hebrew
 2026-12-27 13:26 UTC | lock | O3
+2026-12-27 13:28 UTC | done | O3 | `#/ot/<passage>`: Gospel, old Greek translation and Hebrew side by side with English under each word, stacked on phones; a card for any word names its partner; verses around it one tap away; arrow keys walk the words. Browser checks open all 177 links. Seen at 1440, 1024 and 375 px, light and dark, on Isa 7:14, 42:1-4, 53, Psa 22, Zec 12, Dan 7. No menu entry until O4; the readings say they aren't written yet
 
 ## For the owner
 
