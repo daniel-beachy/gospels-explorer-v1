@@ -8,6 +8,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:13 UTC | done | O1 | `data/ot/quotations.json`: 74 passages, 177 links, each with its kind and reason. All 79 seed rows read against the Hebrew, Greek and English, and compared with Swete's tables (1914) and Kalvesmaki's list. Added Gen 1:1, Exo 3:14, Jer 31:31 and Hos 6:2; merged Isa 52-53, Psa 22, Psa 69 and Dan 9. `scripts/ot_texts.py` maps the verse numbers, `scripts/check_quotations.py` checks the list. Not read by a second person or subagent
 2026-12-27 13:13 UTC | lock | B1
 2026-12-27 13:14 UTC | done | B1 | `hover` is cleared when the passage changes and a missing Gospel is allowed for. New `npm run check:site` (headless Chromium) follows the reported steps: failed before, passes now
+2026-12-27 13:14 UTC | lock | B2
 
 ## For the owner
 
