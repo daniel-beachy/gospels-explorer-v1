@@ -24,6 +24,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:32 UTC | done | O4 | `#/ot`: 74 passages joined by 177 lines to the four Gospels, colored by how much of the wording is shared (old Greek or Hebrew), filters by Gospel, book and kind kept in the address, and a full list below. New menu entry, a card on the home page, a panel on Passage and flags in Reader. Also fixed on the old pages: headings covering the first words of the synopsis on phones, and Discoveries scrolling sideways at 375 px. Menu button now from 1100 px. Seen at 1440, 1024 and 375 px, light and dark. Not tried on a real phone, Safari or Firefox
 2026-12-27 14:06 UTC | lock | O5
 2026-12-27 14:20 UTC | done | O5 | Readings for 13 passages, live: setting, Jewish, Christian, then what's disputed and what the texts can and can't show. 113 quotations from 85 sources, each found on its page by `scripts/check_sources.py`; `scripts/build_readings.py` refuses unchecked quotes, a source from the wrong tradition and lopsided lengths. That checks quotations, not every summary: O7 should check the summaries and the dates in `sources.json`. Seen at 1440, 1024 and 375 px, light and dark (six of the 13). Not read by a second person or subagent, and not by anyone who reads Hebrew. Subagents: none
+2026-12-27 15:06 UTC | lock | O6
 
 ## For the owner
 
