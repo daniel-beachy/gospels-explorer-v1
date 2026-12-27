@@ -8,7 +8,8 @@
   "url": "https://www.newadvent.org/fathers/120117.htm",
   "opened": "2026-12-27",
   "quotes": [
-   "is believed , not seen"
+   "is believed , not seen",
+   "not before David's death, as he was, but after it"
   ]
  },
  "augustine-harmony": {
@@ -30,6 +31,14 @@
   "opened": "2026-12-27",
   "quotes": []
  },
+ "augustine-jn-36": {
+  "url": "https://www.newadvent.org/fathers/1701036.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "even two witnesses lie",
+   "it may be that even two witnesses lie"
+  ]
+ },
  "augustine-jn-43": {
   "url": "https://www.newadvent.org/fathers/1701043.htm",
   "opened": "2026-12-27",
@@ -44,6 +53,13 @@
    "surely and openly prophesying our Lord and Saviour Jesus Christ"
   ]
  },
+ "augustine-psa-16": {
+  "url": "https://www.newadvent.org/fathers/1801016.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "sleep in hope of the resurrection"
+  ]
+ },
  "augustine-psa-22": {
   "url": "https://www.newadvent.org/fathers/1801022.htm",
   "opened": "2026-12-27",
@@ -51,11 +67,56 @@
    "our old man was nailed together with Him to the Cross"
   ]
  },
+ "augustine-psa-31": {
+  "url": "https://www.newadvent.org/fathers/1801031.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "soon to receive It back"
+  ]
+ },
+ "augustine-psa-34": {
+  "url": "https://www.newadvent.org/fathers/1801034.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Bones are the firm supports of the faithful"
+  ]
+ },
+ "augustine-psa-41": {
+  "url": "https://www.newadvent.org/fathers/1801041.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Who is this man of His peace? Judas"
+  ]
+ },
+ "augustine-psa-69": {
+  "url": "https://www.newadvent.org/fathers/1801069.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "out of the mouth of the Body"
+  ]
+ },
+ "augustine-psa-8": {
+  "url": "https://www.newadvent.org/fathers/1801008.htm",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
  "bava-kamma-84": {
   "url": "https://www.sefaria.org/Bava_Kamma.84a.2",
   "opened": "2026-12-27",
   "quotes": [
    "referring to monetary restitution"
+  ]
+ },
+ "berakhot-5": {
+  "url": "https://www.sefaria.org/Berakhot.5a.1",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
+ "berakhot-61": {
+  "url": "https://www.sefaria.org/Berakhot.61b.9",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Even if God takes your soul"
   ]
  },
  "berakhot-9": {
@@ -164,6 +225,15 @@
    "not as of a king unknown"
   ]
  },
+ "chrysostom-13": {
+  "url": "https://www.newadvent.org/fathers/200113.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "God is able even by a word to nourish the hungry man",
+   "endeavoring to make himself out to be God",
+   "not by miracles, but by forbearance and long-suffering"
+  ]
+ },
  "chrysostom-16": {
   "url": "https://www.newadvent.org/fathers/200116.htm",
   "opened": "2026-12-27",
@@ -176,6 +246,7 @@
   "opened": "2026-12-27",
   "quotes": [
    "farther away from swearing by God",
+   "no small mitigation",
    "you shall be true in swearing"
   ]
  },
@@ -200,6 +271,13 @@
    "trampling on the law could not be justly entitled to blame men"
   ]
  },
+ "chrysostom-60": {
+  "url": "https://www.newadvent.org/fathers/200160.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "the two are sufficient to convict him that has sinned"
+  ]
+ },
  "chrysostom-62": {
   "url": "https://www.newadvent.org/fathers/200162.htm",
   "opened": "2026-12-27",
@@ -215,6 +293,13 @@
    "not driving chariots, like the rest of the kings"
   ]
  },
+ "chrysostom-67": {
+  "url": "https://www.newadvent.org/fathers/200167.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "not of their understanding, but of His power"
+  ]
+ },
  "chrysostom-7": {
   "url": "https://www.newadvent.org/fathers/200107.htm",
   "opened": "2026-12-27",
@@ -226,13 +311,16 @@
   "url": "https://www.newadvent.org/fathers/200170.htm",
   "opened": "2026-12-27",
   "quotes": [
-   "For He said not, I was, but, I am"
+   "For He said not, I was, but, I am",
+   "it was a fiction, in my judgment at least"
   ]
  },
  "chrysostom-71": {
   "url": "https://www.newadvent.org/fathers/200171.htm",
   "opened": "2026-12-27",
-  "quotes": []
+  "quotes": [
+   "makes the way for that, and by it is again established"
+  ]
  },
  "chrysostom-8": {
   "url": "https://www.newadvent.org/fathers/200108.htm",
@@ -246,6 +334,13 @@
   "opened": "2026-12-27",
   "quotes": [
    "both knew it, and foretold it"
+  ]
+ },
+ "chrysostom-jn-16": {
+  "url": "https://www.newadvent.org/fathers/240116.htm",
+  "opened": "2026-12-27",
+  "quotes": [
+   "that Prophet who was foretold by Moses"
   ]
  },
  "chrysostom-jn-2": {
@@ -285,11 +380,26 @@
    "the truth and the types"
   ]
  },
+ "ezra-deu-18-15": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.18.15",
+  "opened": "2026-12-27",
+  "quotes": [
+   "a prophet of God and not an enchanter"
+  ]
+ },
  "ezra-deu-6-13": {
   "url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.6.13",
   "opened": "2026-12-27",
   "quotes": [
+   "By observing the positive commandments",
    "You shall swear only the truth"
+  ]
+ },
+ "ezra-deu-8-3": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.8.3",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Before the coming of the manna"
   ]
  },
  "ezra-exo-20-13": {
@@ -362,10 +472,45 @@
    "one of the poets composed this psalm about David"
   ]
  },
+ "ezra-psa-16-10": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.16.10",
+  "opened": "2026-12-27",
+  "quotes": [
+   "will not die or be destroyed"
+  ]
+ },
  "ezra-psa-22": {
   "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.22.17",
   "opened": "2026-12-27",
   "quotes": []
+ },
+ "ezra-psa-34-21": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.34.21",
+  "opened": "2026-12-27",
+  "quotes": [
+   "No great harm will befall even his limbs"
+  ]
+ },
+ "ezra-psa-41-10": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.41.10",
+  "opened": "2026-12-27",
+  "quotes": [
+   "he did not come to visit me"
+  ]
+ },
+ "ezra-psa-69-10": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.69.10",
+  "opened": "2026-12-27",
+  "quotes": [
+   "The proof is 'and He will build the cities of Judah.'"
+  ]
+ },
+ "ezra-psa-8-3": {
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.8.3",
+  "opened": "2026-12-27",
+  "quotes": [
+   "attest to Your kindness, because You sustain them"
+  ]
  },
  "ezra-zec-11": {
   "url": "https://www.sefaria.org/Ibn_Ezra_on_Zechariah.11.12",
@@ -491,6 +636,13 @@
   "opened": "2026-12-27",
   "quotes": []
  },
+ "maimonides-kings": {
+  "url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars.11.1",
+  "opened": "2026-12-27",
+  "quotes": [
+   "the Messianic king will arise and renew the Davidic dynasty"
+  ]
+ },
  "megillah-15": {
   "url": "https://www.sefaria.org/Megillah.15b.7",
   "opened": "2026-12-27",
@@ -506,7 +658,9 @@
  "mishnah-gittin": {
   "url": "https://www.sefaria.org/Mishnah_Gittin.9.10",
   "opened": "2026-12-27",
-  "quotes": []
+  "quotes": [
+   "because she burned or over-salted his dish"
+  ]
  },
  "mishnah-keritot": {
   "url": "https://www.sefaria.org/Mishnah_Keritot.1.7",
@@ -527,6 +681,13 @@
    "Did the serpent kill, or did the serpent preserve life?"
   ]
  },
+ "mishnah-sanhedrin-4": {
+  "url": "https://www.sefaria.org/Mishnah_Sanhedrin.4.5",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Perhaps what you say in your testimony is based on conjecture"
+  ]
+ },
  "mishnah-sanhedrin-7": {
   "url": "https://www.sefaria.org/Mishnah_Sanhedrin.7.8",
   "opened": "2026-12-27",
@@ -538,6 +699,13 @@
   "url": "https://www.sefaria.org/Mishnah_Shevuot.3.8",
   "opened": "2026-12-27",
   "quotes": []
+ },
+ "nab-2samuel-7": {
+  "url": "https://bible.usccb.org/bible/2samuel/7",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Solomon, in the event"
+  ]
  },
  "nab-daniel-7": {
   "url": "https://bible.usccb.org/bible/daniel/7",
@@ -626,6 +794,11 @@
    "significant change"
   ]
  },
+ "nab-matthew-17": {
+  "url": "https://bible.usccb.org/bible/matthew/17",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
  "nab-matthew-2": {
   "url": "https://bible.usccb.org/bible/matthew/2",
   "opened": "2026-12-27",
@@ -657,6 +830,14 @@
   "quotes": [
    "a universal chorus of praise",
    "unusual in structure and in intensity of feeling"
+  ]
+ },
+ "nab-psalms-31": {
+  "url": "https://bible.usccb.org/bible/psalms/31",
+  "opened": "2026-12-27",
+  "quotes": [
+   "the last prayer of the day",
+   "with a strong emphasis on trust"
   ]
  },
  "nab-zechariah-11": {
@@ -696,6 +877,40 @@
   "opened": "2026-12-27",
   "quotes": [
    "the whole people, regarded as one individual"
+  ]
+ },
+ "radak-psa-16-10": {
+  "url": "https://www.sefaria.org/Radak_on_Psalms.16.10",
+  "opened": "2026-12-27",
+  "quotes": [
+   "go down to Sheol with the body",
+   "to go down to Sheol with the body"
+  ]
+ },
+ "ramban-deu-25-6": {
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.25.6",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
+ "ramban-deu-6-13": {
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.6.13",
+  "opened": "2026-12-27",
+  "quotes": [
+   "so that he not sin and be punished"
+  ]
+ },
+ "ramban-deu-6-16": {
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.6.16",
+  "opened": "2026-12-27",
+  "quotes": [
+   "If the Eternal is among us to perform miracles on our behalf"
+  ]
+ },
+ "ramban-deu-8-3": {
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.8.3",
+  "opened": "2026-12-27",
+  "quotes": [
+   "that you could live by it for many years"
   ]
  },
  "ramban-gen-2-24": {
@@ -769,6 +984,28 @@
    "is purely an expression of a prince and a dignitary",
    "the king of Judea, who was ruling at the time of the destruction"
   ]
+ },
+ "rashi-deu-18-15": {
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.18.15",
+  "opened": "2026-12-27",
+  "quotes": [
+   "and so likewise from prophet to prophet throughout all ages"
+  ]
+ },
+ "rashi-deu-19-15": {
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.19.15",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
+ "rashi-deu-24-1": {
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.24.1",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
+ "rashi-deu-6-5": {
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.6.5",
+  "opened": "2026-12-27",
+  "quotes": []
  },
  "rashi-exo-12-46": {
   "url": "https://www.sefaria.org/Rashi_on_Exodus.12.46",
@@ -890,6 +1127,39 @@
    "As though they are crushed in a lion’s mouth"
   ]
  },
+ "rashi-psa-31-6": {
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.31.6",
+  "opened": "2026-12-27",
+  "quotes": [
+   "I always entrust my spirit because You redeemed me from trouble"
+  ]
+ },
+ "rashi-psa-34-21": {
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.34.21",
+  "opened": "2026-12-27",
+  "quotes": [
+   "The Holy One, blessed be He"
+  ]
+ },
+ "rashi-psa-41-10": {
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.41.10",
+  "opened": "2026-12-27",
+  "quotes": []
+ },
+ "rashi-psa-69-1": {
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.69.1",
+  "opened": "2026-12-27",
+  "quotes": [
+   "Concerning Israel, who are like a rose"
+  ]
+ },
+ "rashi-psa-8-3": {
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.8.3",
+  "opened": "2026-12-27",
+  "quotes": [
+   "from the mouth of the Levites and the priests"
+  ]
+ },
  "rashi-zec-11": {
   "url": "https://www.sefaria.org/Rashi_on_Zechariah.11.12",
   "opened": "2026-12-27",
@@ -985,6 +1255,20 @@
    "for Messiah ben Yosef who was killed"
   ]
  },
+ "taanit-9": {
+  "url": "https://www.sefaria.org/Taanit.9a.3",
+  "opened": "2026-12-27",
+  "quotes": [
+   "except in this case of tithes"
+  ]
+ },
+ "targum-2sa-7-12": {
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_II_Samuel.7.12",
+  "opened": "2026-12-27",
+  "quotes": [
+   "whom you will beget"
+  ]
+ },
  "targum-hos": {
   "url": "https://www.sefaria.org/Targum_Jonathan_on_Hosea.11.1",
   "opened": "2026-12-27",
@@ -1025,6 +1309,13 @@
   "opened": "2026-12-27",
   "quotes": [
    "At the king’s palace in Bethlehem in Judea"
+  ]
+ },
+ "yevamot-39": {
+  "url": "https://www.sefaria.org/Yevamot.39b.8",
+  "opened": "2026-12-27",
+  "quotes": [
+   "for the sake of fulfilling the mitzva"
   ]
  },
  "yevamot-63": {

@@ -1,0 +1,11 @@
+{
+ "id": "deu-19-15",
+ "short": true,
+ "parts": {
+  "setting": "This is a rule for courts. One witness isn't enough to convict anyone; there must be {en 19:15 two or three witnesses}. The next verses deal with a witness who lies: he gets the penalty that the accused would have had.",
+  "jewish": "Rashi (1040–1105) says that no one may be punished in body or purse on one person's word, though it can oblige him to take an oath [[rashi-deu-19-15]]. In the Mishnah (edited about 200) judges warn witnesses in capital cases: {mishnah-sanhedrin-4| Perhaps what you say in your testimony is based on conjecture}.",
+  "christian": "In Matthew the rule guides a quarrel between believers: take one or two others along. Chrysostom (about 390) says that {chrysostom-60| the two are sufficient to convict him that has sinned}. In John, Jesus counts himself and the Father as two. Augustine (about 410) notes that {augustine-jn-36| it may be that even two witnesses lie}, and sees the Trinity here.",
+  "disputed": "**Does the argument in John work as law?** The rule asks for other people as witnesses. Jesus names himself as one of the two, and in 8:13 his opponents have already objected to that. John lets the claim about the Father carry the weight.",
+  "limits": "They can show that Matthew keeps the law's wording and that John gives only its sense. They can't show how a first-century court would have used it. Neither Gospel passage describes a trial."
+ }
+}

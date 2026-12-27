@@ -910,5 +910,257 @@
   "when": "Galilee, edited about 200",
   "tradition": "jewish",
   "url": "https://www.sefaria.org/Mishnah_Shevuot.3.8"
+ },
+ "rashi-deu-6-5": {
+  "title": "Rashi on Deuteronomy 6:5",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.6.5"
+ },
+ "berakhot-61": {
+  "title": "Babylonian Talmud, Berakhot 61b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Berakhot.61b.9"
+ },
+ "ramban-deu-6-13": {
+  "title": "Nachmanides on Deuteronomy 6:13",
+  "when": "Spain, 1194–1270",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.6.13"
+ },
+ "chrysostom-13": {
+  "title": "John Chrysostom, Homily 13 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200113.htm"
+ },
+ "ramban-deu-6-16": {
+  "title": "Nachmanides on Deuteronomy 6:16",
+  "when": "Spain, 1194–1270",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.6.16"
+ },
+ "taanit-9": {
+  "title": "Babylonian Talmud, Taanit 9a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Taanit.9a.3"
+ },
+ "ramban-deu-8-3": {
+  "title": "Nachmanides on Deuteronomy 8:3",
+  "when": "Spain, 1194–1270",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.8.3"
+ },
+ "ezra-deu-8-3": {
+  "title": "Ibn Ezra on Deuteronomy 8:3",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.8.3"
+ },
+ "rashi-deu-18-15": {
+  "title": "Rashi on Deuteronomy 18:15",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.18.15"
+ },
+ "ezra-deu-18-15": {
+  "title": "Ibn Ezra on Deuteronomy 18:15",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy.18.15"
+ },
+ "chrysostom-jn-16": {
+  "title": "John Chrysostom, Homily 16 on John",
+  "when": "Antioch, about 391",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/240116.htm"
+ },
+ "nab-matthew-17": {
+  "title": "New American Bible, notes on Matthew 17",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/matthew/17"
+ },
+ "rashi-deu-19-15": {
+  "title": "Rashi on Deuteronomy 19:15",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.19.15"
+ },
+ "mishnah-sanhedrin-4": {
+  "title": "Mishnah, Sanhedrin 4:5",
+  "when": "Galilee, edited about 200",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishnah_Sanhedrin.4.5"
+ },
+ "chrysostom-60": {
+  "title": "John Chrysostom, Homily 60 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200160.htm"
+ },
+ "augustine-jn-36": {
+  "title": "Augustine, Tractate 36 on John",
+  "when": "North Africa, about 406–420",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1701036.htm"
+ },
+ "rashi-deu-24-1": {
+  "title": "Rashi on Deuteronomy 24:1",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Deuteronomy.24.1"
+ },
+ "ramban-deu-25-6": {
+  "title": "Nachmanides on Deuteronomy 25:6",
+  "when": "Spain, 1194–1270",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ramban_on_Deuteronomy.25.6"
+ },
+ "yevamot-39": {
+  "title": "Babylonian Talmud, Yevamot 39b",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Yevamot.39b.8"
+ },
+ "nab-2samuel-7": {
+  "title": "New American Bible, notes on 2 Samuel 7",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/2samuel/7"
+ },
+ "targum-2sa-7-12": {
+  "title": "Targum Jonathan on 2 Samuel 7:12",
+  "when": "Aramaic translation, edited in the first centuries CE",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Targum_Jonathan_on_II_Samuel.7.12"
+ },
+ "maimonides-kings": {
+  "title": "Maimonides, Mishneh Torah, Kings and Wars 11:1",
+  "when": "Egypt, about 1180",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars.11.1"
+ },
+ "rashi-psa-8-3": {
+  "title": "Rashi on Psalm 8:3 (English 8:2)",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.8.3"
+ },
+ "ezra-psa-8-3": {
+  "title": "Ibn Ezra on Psalm 8:3 (English 8:2)",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.8.3"
+ },
+ "chrysostom-67": {
+  "title": "John Chrysostom, Homily 67 on Matthew",
+  "when": "Antioch, about 390",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/200167.htm"
+ },
+ "augustine-psa-8": {
+  "title": "Augustine, Exposition on Psalm 8",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801008.htm"
+ },
+ "radak-psa-16-10": {
+  "title": "David Kimhi (Radak) on Psalm 16:10",
+  "when": "Provence, about 1160–1235",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Radak_on_Psalms.16.10"
+ },
+ "ezra-psa-16-10": {
+  "title": "Ibn Ezra on Psalm 16:10",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.16.10"
+ },
+ "augustine-psa-16": {
+  "title": "Augustine, Exposition on Psalm 16",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801016.htm"
+ },
+ "nab-psalms-31": {
+  "title": "New American Bible, notes on Psalm 31",
+  "when": "US Catholic bishops’ website, undated",
+  "tradition": "christian",
+  "url": "https://bible.usccb.org/bible/psalms/31"
+ },
+ "rashi-psa-31-6": {
+  "title": "Rashi on Psalm 31:6 (English 31:5)",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.31.6"
+ },
+ "berakhot-5": {
+  "title": "Babylonian Talmud, Berakhot 5a",
+  "when": "Babylonia, edited about 500–600",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Berakhot.5a.1"
+ },
+ "augustine-psa-31": {
+  "title": "Augustine, Exposition on Psalm 31",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801031.htm"
+ },
+ "rashi-psa-34-21": {
+  "title": "Rashi on Psalm 34:21 (English 34:20)",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.34.21"
+ },
+ "ezra-psa-34-21": {
+  "title": "Ibn Ezra on Psalm 34:21 (English 34:20)",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.34.21"
+ },
+ "augustine-psa-34": {
+  "title": "Augustine, Exposition on Psalm 34",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801034.htm"
+ },
+ "ezra-psa-41-10": {
+  "title": "Ibn Ezra on Psalm 41:10 (English 41:9)",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.41.10"
+ },
+ "rashi-psa-41-10": {
+  "title": "Rashi on Psalm 41:10 (English 41:9)",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.41.10"
+ },
+ "augustine-psa-41": {
+  "title": "Augustine, Exposition on Psalm 41",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801041.htm"
+ },
+ "rashi-psa-69-1": {
+  "title": "Rashi on Psalm 69:1",
+  "when": "France, 1040–1105",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Rashi_on_Psalms.69.1"
+ },
+ "ezra-psa-69-10": {
+  "title": "Ibn Ezra on Psalm 69:10 (English 69:9)",
+  "when": "Spain, about 1089–1167",
+  "tradition": "jewish",
+  "url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms.69.10"
+ },
+ "augustine-psa-69": {
+  "title": "Augustine, Exposition on Psalm 69",
+  "when": "North Africa, about 392–418",
+  "tradition": "christian",
+  "url": "https://www.newadvent.org/fathers/1801069.htm"
  }
 }
