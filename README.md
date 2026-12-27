@@ -41,8 +41,12 @@ python3 scripts/check_pericopes.py    # validates the parallel table
 python3 scripts/build_data.py         # alignment, statistics, variants -> public/data
 python3 scripts/check_quotations.py    # the list of Old Testament passages against the texts and two published lists
 python3 scripts/build_ot.py            # lines up each Gospel use with the Greek and Hebrew -> public/data/ot
+python3 scripts/check_sources.py       # opens the sources quoted in data/ot/readings and checks every quotation (needs the network)
+python3 scripts/build_readings.py      # the readings of each passage -> public/data/ot/readings, refusing anything unchecked
 python3 -m unittest discover tests     # five passages worked by hand, and the verse numbers
 python3 scripts/build_notes.py        # compiles data/ai into public/data/notes.json, verifying every Greek citation
 ```
+
+`data/ot/readings/` holds the readings of the Old Testament passages, one file each, with their sources.
 
 `data/pericopes.txt` is the hand-built table of parallel passages; `data/ai/` holds the AI-written notes, deep readings and discoveries.

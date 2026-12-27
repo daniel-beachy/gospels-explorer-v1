@@ -137,6 +137,20 @@ check('on a phone a tap on the picture shows what it is and a button opens it', 
   await page.waitForSelector('.ot-gos .tok')
 })
 
+check('the readings stand side by side, same order, with working sources', { viewport: { width: 1440, height: 900 } }, async page => {
+  await page.goto(`${base}#/ot/isa-53`)
+  await page.waitForSelector('.rd-three')
+  const cols = await page.locator('.rd-three .rd').evaluateAll(e => e.map(x => [x.dataset.part, Math.round(x.getBoundingClientRect().top), Math.round(x.getBoundingClientRect().width)]))
+  expect(cols.map(c => c[0]).join() === 'setting,jewish,christian', `the order is ${cols.map(c => c[0])}`)
+  expect(new Set(cols.map(c => c[1])).size === 1 && Math.max(...cols.map(c => c[2])) - Math.min(...cols.map(c => c[2])) <= 1, 'the three columns are not alike')
+  const n = await page.locator('.rd-sources li').count()
+  const marks = await page.locator('.rd sup a').evaluateAll(e => e.map(x => [+x.textContent, x.href]))
+  const list = await page.locator('.rd-sources li a').evaluateAll(e => e.map(x => x.href))
+  expect(n > 3 && marks.length >= n && marks.every(([i, h]) => list[i - 1] === h), 'a number does not lead to its source')
+  await page.evaluate(() => { location.hash = '#/ot/gen-1-1' })
+  await page.waitForSelector('.ot-readings:has-text("written yet")')
+})
+
 for (const w of [1440, 1101, 1024, 768, 375]) {
   check(`no page scrolls sideways at ${w} px`, { viewport: { width: w, height: 900 } }, async page => {
     for (const path of ['/', '/discoveries', '/p/temptation', '/read/mt/4', '/ot', '/ot/isa-53', '/fingerprints', '/variants', '/about']) {

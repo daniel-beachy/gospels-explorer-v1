@@ -122,6 +122,8 @@ def compile_all():
                 for m in MARK.finditer(para):
                     if m.start() > at:
                         segs.append(para[at:m.start()])
+                    if m[1] and segs and isinstance(segs[-1], str):
+                        segs[-1] = segs[-1].rstrip()  # a source number belongs to the word before it
                     segs.append(segment(part, m)); at = m.end()
                 if at < len(para):
                     segs.append(para[at:])
