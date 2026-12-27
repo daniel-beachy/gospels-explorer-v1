@@ -5,5 +5,9 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 ## Log
 
 2026-12-27 13:06 UTC | lock | O1
+2026-12-27 13:13 UTC | done | O1 | `data/ot/quotations.json`: 74 passages, 177 links, each with its kind and reason. All 79 seed rows read against the Hebrew, Greek and English, and compared with Swete's tables (1914) and Kalvesmaki's list. Added Gen 1:1, Exo 3:14, Jer 31:31 and Hos 6:2; merged Isa 52-53, Psa 22, Psa 69 and Dan 9. `scripts/ot_texts.py` maps the verse numbers, `scripts/check_quotations.py` checks the list. Not read by a second person or subagent
 
 ## For the owner
+
+- 2026-12-27, all items: merged `claude/wip-` branches can't be deleted from here (the git server answers 403). An item logged `done` is finished even if its branch still exists. They can be deleted on GitHub's branches page.
+- 2026-12-27, O1: "quoted" is kept for places where the Gospel points to Scripture or repeats a clause nearly whole, so Daniel 7:13 ("Son of Man ... with the clouds") is "alluded". To change one, edit its `kind` in `data/ot/quotations.json` and run `python3 scripts/check_quotations.py`.
