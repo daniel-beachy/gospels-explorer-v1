@@ -16,6 +16,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 13:15 UTC | done | B4 | υι is read as a pair, and a vowel with two dots stands alone (`ischyi`, `prays`). 14 words tested; `kyrios` and `hypo` unchanged
 2026-12-27 13:15 UTC | lock | B5
 2026-12-27 13:17 UTC | done | B5 | label and hint name John for all 29 passages he shares, the three reported ones included; the theory text is unchanged. Tests failed before and pass now. Seen at 1440, 1024 and 375 px, light and dark
+2026-12-27 13:17 UTC | lock | O2
 
 ## For the owner
 
