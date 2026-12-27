@@ -297,8 +297,120 @@ def check(only):
     print("\n".join(sorted(set(errors))))
 
 
+
+# ---------- output ----------
+def heb_word(w):
+    """[Hebrew, transliteration, English] without the data set's division marks."""
+    word = w[0].split("\\")[0].replace("/", "")
+    sound = re.sub(r"[./\\-]", "", w[1]).lower()
+    gloss = re.sub(r"<obj\.>", "", w[2])
+    gloss = re.sub(r"<[^>]*>", "", gloss)                # words English doesn't need
+    gloss = re.sub(r"[\[\]/]", "", gloss).replace("Yahweh", "the LORD")
+    gloss = re.sub(r"\s+", " ", gloss).strip().replace("the the LORD", "the LORD")
+    return [word, sound, gloss or "–"]
+
+
+def heb_text(ref):
+    out = ""
+    for w in hebrew()[ref]["words"]:
+        out += w[0].split("\\")[0].replace("/", "") + ("־" if "\\־" in w[0] else " ")
+    return out.strip()
+
+
+def chapter_verses(ref):
+    b, c, _ = split_ref(ref)
+    return [k for k in hebrew() if k.startswith(f"{b} {c}:") and not k.endswith(":0")]
+
+
+def around(refs, reach=4):
+    """The passage and up to four verses on each side, in the same chapter."""
+    first, last = chapter_verses(refs[0]), chapter_verses(refs[-1])
+    a, b = first.index(refs[0]), last.index(refs[-1])
+    return first[max(0, a - reach):a] + refs + last[b + 1:b + 1 + reach]
+
+
+def build():
+    from ot_texts import BOOKS
+    books = gospel()
+    known = lemma_table(books)
+    greek, notes = load_annotations()
+    folder = OUT / "ot"
+    folder.mkdir(exist_ok=True)
+    index = []
+    wanted = set()
+    for p in load_passages():
+        used, links = [], []
+        for l in p["links"]:
+            key = f"{l['ot']} > {l['at']}"
+            wanted.add(key)
+            if key not in notes:
+                errors.append(f"{key}: not written")
+                continue
+            b = build_link(l, notes[key], books, greek, known)
+            if not b:
+                continue
+            used += [r for r in b["refs"] if r not in used]
+            span = set(b["span"])
+            words = []
+            for i, w in enumerate(b["G"]):
+                m = b["map"].get(i, {})
+                words.append([w[0], w[1].strip(), w[3], w[2], w[4], int(i in span),
+                              [split_ref(m["g"][0][0])[1:], m["g"][0][1], m["g"][1]] if "g" in m else None,
+                              [split_ref(m["h"][0][0])[1:], m["h"][0][1], m["h"][1]] if "h" in m else None])
+            for w in words:                              # [(chapter, verse), n, kind] -> ["c:v", n, kind]
+                for k in (6, 7):
+                    if w[k]:
+                        w[k][0] = "{}:{}".format(*w[k][0])
+            vs = verses_of(l["at"], books)
+            g, cv = l["at"].split(" ")
+            n = len(span)
+            count = lambda k, kind: sum(1 for i in span if b["map"].get(i, {}).get(k, [0, 0])[1] == kind)
+            links.append({"ot": l["ot"].split(" ")[1], "g": GOS[g], "ref": cv, "unit": vs[0]["u"], "kind": l["kind"],
+                          "formula": l["formula"], **({"note": l["note"]} if "note" in l else {}),
+                          "en": [[v["r"], v["en"]] for v in vs], "starts": starts(vs), "words": words,
+                          "n": n, "greek": [count("g", SAME), count("g", ROOT_), count("g", CHANGED)],
+                          "hebrew": [count("h", "same"), count("h", "changed")]})
+        whole = expand(p["ref"])
+        used.sort(key=lambda r: split_ref(r)[1:])
+        num = lambda r: r.split(" ")[1]
+        verses = [{"r": num(r), "heb": heb_ref(r), "lxx": lxx_ref(r), "en": english()[r],
+                   "h": [heb_word(w) for w in hebrew()[r]["words"]], "g": greek_verse(r, greek, known)} for r in used]
+        near = [{"r": num(r), "heb": heb_ref(r), "lxx": lxx_ref(r), "in": int(r in whole), "en": english()[r],
+                 "h": heb_text(r), "g": re.sub(r"\s+", " ", lxx(r)).replace("ʼ", "’")} for r in around(whole)]
+        book = p["ref"].split(" ")[0]
+        head = {"id": p["id"], "book": book, "name": BOOKS[book], "ref": num(p["ref"]), "title": p["title"], "kind": p["kind"]}
+        dump(folder / f"{p['id']}.json", {**head, "reason": p["reason"], **({"also": p["also"]} if "also" in p else {}),
+                                          "verses": verses, "around": near, "links": links})
+        index.append({**head, "links": [{k: l[k] for k in ("ot", "g", "ref", "unit", "kind", "formula", "n", "greek", "hebrew")}
+                                        for l in links]})
+    errors.extend(f"{k}: a line-up with no link in quotations.json" for k in notes if k not in wanted)
+    if errors:
+        print("\n".join(sorted(set(errors))))
+        sys.exit(1)
+    dump(folder / "index.json", {"passages": index})
+    for f in folder.glob("*.json"):
+        if f.stem != "index" and f.stem not in {p["id"] for p in index}:
+            f.unlink()
+    print(f"{len(index)} passages, {sum(len(p['links']) for p in index)} links")
+
+
+def starts(vs):
+    """Where each verse begins in the run of words."""
+    out, n = [], 0
+    for v in vs:
+        out.append([n, v["r"]])
+        n += len(v["w"])
+    return out
+
+
+def dump(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--packet"]:
         packet(gospel(), set(sys.argv[2:]) or None)
     elif sys.argv[1:2] == ["--check"]:
         check(set(sys.argv[2:]))
+    else:
+        build()
