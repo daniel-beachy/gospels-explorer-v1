@@ -147,8 +147,23 @@ check('the readings stand side by side, same order, with working sources', { vie
   const marks = await page.locator('.rd sup a').evaluateAll(e => e.map(x => [+x.textContent, x.href]))
   const list = await page.locator('.rd-sources li a').evaluateAll(e => e.map(x => x.href))
   expect(n > 3 && marks.length >= n && marks.every(([i, h]) => list[i - 1] === h), 'a number does not lead to its source')
-  await page.evaluate(() => { location.hash = '#/ot/gen-1-1' })
-  await page.waitForSelector('.ot-readings:has-text("written yet")')
+})
+
+check('every older passage has its five parts and its sources', {}, async page => {
+  await page.goto(`${base}#/ot`)
+  const { passages } = await (await fetch(`${base}data/ot/index.json`)).json()
+  expect(passages.length > 50, `only ${passages.length} passages`)
+  for (const p of passages) {
+    await page.evaluate(id => { location.hash = `#/ot/${id}` }, p.id)
+    await page.waitForFunction(t => document.querySelector('h1')?.textContent.includes(t) && document.querySelector('.ot-readings'), p.title)
+    const [parts, dead] = await page.evaluate(() => {
+      const list = [...document.querySelectorAll('.rd-sources li a')].map(a => a.href)
+      return [[...document.querySelectorAll('.rd')].filter(e => e.querySelector('p')?.textContent.length > 60).map(e => e.dataset.part).join(),
+        [...document.querySelectorAll('.rd sup a')].filter(a => list[+a.textContent - 1] !== a.href).length + (list.length < 2 ? 1 : 0)]
+    })
+    expect(parts === 'setting,jewish,christian,disputed,limits', `${p.id} has only: ${parts}`)
+    expect(dead === 0, `${p.id}: a number does not lead to its source`)
+  }
 })
 
 for (const w of [1440, 1101, 1024, 768, 375]) {
