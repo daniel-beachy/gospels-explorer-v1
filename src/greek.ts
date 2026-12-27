@@ -40,8 +40,15 @@ const POS: Record<string, string> = {
   N: 'noun', V: 'verb', T: 'article', CONJ: 'conjunction', P: 'personal pronoun', PREP: 'preposition',
   A: 'adjective', ADV: 'adverb', PRT: 'particle', D: 'demonstrative pronoun', R: 'relative pronoun',
   COND: 'conditional', I: 'interrogative pronoun', X: 'indefinite pronoun', F: 'reflexive pronoun',
-  HEB: 'Hebrew word', ARAM: 'Aramaic word', S: 'possessive pronoun', K: 'correlative pronoun',
-  INJ: 'interjection', C: 'reciprocal pronoun', Q: 'correlative pronoun', ARAM_: '',
+  HEB: 'Hebrew word', ARAM: 'Aramaic word', S: 'possessive adjective', K: 'correlative pronoun',
+  INJ: 'interjection', C: 'reciprocal pronoun', Q: 'correlative pronoun',
+}
+/** Whole codes for words that don't change their form. */
+const FIXED: Record<string, string> = {
+  'N-PRI': 'proper noun · does not change form',
+  'N-OI': 'noun · does not change form',
+  'N-LI': 'name of a letter · does not change form',
+  'A-NUI': 'numeral · does not change form',
 }
 const TENSE: Record<string, string> = { P: 'present', I: 'imperfect', F: 'future', A: 'aorist', R: 'perfect', L: 'pluperfect' }
 const VOICE: Record<string, string> = {
@@ -55,34 +62,51 @@ const CASE: Record<string, string> = { N: 'nominative', G: 'genitive', D: 'dativ
 const NUM: Record<string, string> = { S: 'singular', P: 'plural' }
 const GEN: Record<string, string> = { M: 'masculine', F: 'feminine', N: 'neuter' }
 const PERSON: Record<string, string> = { '1': '1st person', '2': '2nd person', '3': '3rd person' }
-
-function cng(s: string) {
-  const out: string[] = []
-  for (const ch of s) {
-    if (PERSON[ch]) out.push(PERSON[ch])
-    else if (CASE[ch] && out.length === 0) out.push(CASE[ch])
-    else if (NUM[ch]) out.push(NUM[ch])
-    else if (GEN[ch]) out.push(GEN[ch])
-    else if (CASE[ch]) out.push(CASE[ch])
-  }
-  return out
+/** The last part of a code, after the case and so on (or straight after ADV, PRT, CONJ, COND). */
+const SUFFIX: Record<string, string> = {
+  N: 'negative', I: 'interrogative', S: 'superlative', C: 'comparative', K: 'joined with "and"', ATT: 'Attic form',
 }
 
-/** Decode a Robinson-style morphology code, e.g. V-AAI-3S → "verb · aorist active indicative · 3rd person singular". */
+/** Case, number and gender by position: "NSM", "GP" (no gender), "AS-" (gender not marked). */
+function declension(s: string): string | undefined {
+  const m = /^([NGDAV])([SP])([MFN-])?$/.exec(s)
+  return m ? [CASE[m[1]], NUM[m[2]], GEN[m[3] ?? '']].filter(Boolean).join(' ') : undefined
+}
+
+/** The middle part of a code, which reads differently for each part of speech. Undefined if it isn't one. */
+function inflection(pos: string, s: string): string | undefined {
+  let m: RegExpExecArray | null
+  if (pos === 'V') {
+    if ((m = /^([123])([SP])$/.exec(s))) return `${PERSON[m[1]]} ${NUM[m[2]]}`
+    return declension(s)
+  }
+  // possessives name the owner first: S-1SNSM is "my", nominative singular masculine
+  if (pos === 'S') {
+    if (!(m = /^([12])([SP])(.+)$/.exec(s))) return undefined
+    const d = declension(m[3])
+    return d && `${PERSON[m[1]]} ${NUM[m[2]]} owner · ${d}`
+  }
+  if ((pos === 'P' || pos === 'F') && (m = /^([123])(.+)$/.exec(s))) {
+    const d = declension(m[2])
+    return d && `${PERSON[m[1]]} · ${d}`
+  }
+  return declension(s)
+}
+
+/** Decode a Robinson-style morphology code, e.g. V-AAI-3S → "verb · aorist active indicative · 3rd person singular".
+ *  Letters mean different things in different places (N is nominative, neuter or negative), so each part is read by
+ *  its position. A part it doesn't know is shown as it is. */
 export function decodeMorph(code: string): string {
   if (!code) return ''
-  const parts = code.split('-')
-  const pos = POS[parts[0]] ?? parts[0]
-  if (parts[0] === 'V' && parts[1]) {
-    let tvm = parts[1]
-    let second = ''
-    if (tvm.startsWith('2')) { second = '2nd '; tvm = tvm.slice(1) }
-    const t = TENSE[tvm[0]] ?? ''
-    const v = VOICE[tvm[1]] ?? ''
-    const m = MOOD[tvm[2]] ?? ''
-    const rest = parts[2] ? cng(parts[2]).join(' ') : ''
-    return ['verb', `${second}${t} ${v} ${m}`.trim(), rest].filter(Boolean).join(' · ')
+  if (FIXED[code]) return FIXED[code]
+  const [head, ...rest] = code.replace(/-$/, '~').split('-').map(p => p.replace('~', '-'))
+  const out = [POS[head] ?? head]
+  if (head === 'V' && rest.length) {
+    const m = /^(2?)([PIFARL])([AMPEDONQX])([ISOMNP])$/.exec(rest[0])
+    out.push(m ? `${m[1] ? '2nd ' : ''}${TENSE[m[2]]} ${VOICE[m[3]]} ${MOOD[m[4]]}` : rest[0])
+    rest.shift()
   }
-  const rest = parts.slice(1).map(p => cng(p).join(' ')).filter(Boolean)
-  return [pos, ...rest].join(' · ')
+  const inflects = !['ADV', 'PRT', 'CONJ', 'COND', 'PREP', 'INJ', 'HEB', 'ARAM'].includes(head)
+  rest.forEach((p, i) => out.push((i === 0 && inflects ? inflection(head, p) : undefined) ?? SUFFIX[p] ?? p))
+  return out.join(' · ')
 }
