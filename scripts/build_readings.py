@@ -19,6 +19,11 @@ PARTS = ("setting", "jewish", "christian", "disputed", "limits")
 ALLOWED = {"jewish": {"jewish"}, "christian": {"christian"}}
 MARK = re.compile(r"\[\[([a-z0-9-]+)\]\]|\{([^}]+)\}")
 # The section never says that a prophecy did or didn't come true, and never declares a winner.
+# Whoever is named in the Jewish or the Christian reading needs a source in that reading: name -> start of the source's key.
+NAMED = {"Rashi": "rashi-", "Ibn Ezra": "ezra-", "Rashbam": "rashbam-", "Nachmanides": "ramban-", "Radak": "radak-", "Sforno": "sforno-",
+         "Maimonides": "maimonides-", "Targum": "targum-", "Mishnah": "mishnah-", "Genesis Rabbah": "genesis-rabbah", "Chrysostom": "chrysostom-",
+         "Augustine": "augustine-", "Calvin": "calvin-", "Justin": "justin-", "Irenaeus": "irenaeus", "Jerome": "jerome", "Origen": "origen",
+         "Cyril": "cyril-", "Tertullian": "tertullian-"}
 BANNED = re.compile(r"came true|come true|proves|disproves|debunk|obviously|clearly|of course", re.I)
 
 
@@ -116,6 +121,11 @@ def compile_all():
                     err(part, f"quotation without a source: “{q}”")
             if BANNED.search(loose):
                 err(part, f"says too much: {BANNED.search(loose)[0]}")
+            if part in ALLOWED:
+                keys = [a or b for a, b in re.findall(r"\[\[([a-z0-9-]+)\]\]|\{([a-z0-9-]+)\|", text)]
+                for name, start in NAMED.items():
+                    if re.search(rf"\b{name}\b", loose) and not any(k.startswith(start) for k in keys):
+                        err(part, f"{name} is named without a source")
             paras = []
             for para in text.split("\n\n"):
                 segs, at = [], 0
