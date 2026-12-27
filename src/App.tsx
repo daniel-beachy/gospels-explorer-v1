@@ -6,6 +6,7 @@ import Reader from './pages/Reader'
 import Fingerprints from './pages/Fingerprints'
 import VariantsPage from './pages/Variants'
 import Discoveries from './pages/Discoveries'
+import OldPassage from './pages/OldPassage'
 import About from './pages/About'
 import type { G } from './data'
 
@@ -47,6 +48,7 @@ export default function App() {
     case 'fingerprints': page = <Fingerprints />; break
     case 'variants': page = <VariantsPage />; break
     case 'discoveries': page = <Discoveries />; break
+    case 'ot': page = <OldPassage id={parts[1] ?? 'isa-7-14'} use={query.get('in')} />; break
     case 'about': page = <About />; break
     default: page = <Home />
   }

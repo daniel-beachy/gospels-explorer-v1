@@ -53,7 +53,8 @@ class ByHand(unittest.TestCase):
             Ἐμμανουήλ = same Ἐμμανουήλ""")
         # Hebrew almah is "young woman"; the verb is "she will call"
         self.hebrew("isa-7-14", "mt", "1:23", {"παρθένος": "changed the young woman", "τέξεται": "same and will bear",
-                                               "υἱόν": "same a son", "καλέσουσιν": "changed and she will call"})
+                                               "υἱόν": "same a son", "καλέσουσιν": "changed and she will call",
+                                               "Ἐμμανουήλ": "same Immanuel"})
 
     def test_isaiah_40_3(self):
         want = """Φωνὴ = same Φωνὴ
