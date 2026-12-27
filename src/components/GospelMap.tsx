@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Discovery, G, Index, UnitMeta } from '../data'
-import { ABBR, GOSPELS, NAME, TRADITION_HINT, gospelsOf, prettyRefs } from '../data'
+import { ABBR, GOSPELS, NAME, gospelsOf, prettyRefs, traditionHint } from '../data'
 
 type Filter = 'all' | 'synoptic' | 'double' | 'john'
 
@@ -182,7 +182,7 @@ function MapTip({ u, x, y, width }: { u: UnitMeta; x: number; y: number; width: 
   return (
     <div className="map-tip" style={{ left, top: y + 18 }}>
       <h4>{u.title}</h4>
-      <div className="muted" style={{ fontSize: 12 }}>{TRADITION_HINT[u.tradition]}{u.jn && u.tradition !== 'jn-only' ? '; also in John' : ''}</div>
+      <div className="muted" style={{ fontSize: 12 }}>{traditionHint(u)}</div>
       <div className="refs">
         {gs.map(g => <span key={g} className={`gchip g-${g}`}><span className="gdot" />{NAME[g]} {prettyRefs(u.refs[g]!)}</span>)}
       </div>
