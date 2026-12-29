@@ -6,6 +6,9 @@ Inputs (data/raw, see scripts/fetch_data.sh):
   bsb.txt             Berean Standard Bible (public domain)
   ../pericopes.txt    parallel-passage table
 
+Without data/raw it starts from the words, verses and editions already in public/data
+(everything the later steps use is there), so a rule can be changed without the downloads.
+
 Outputs (public/data):
   gospels/{g}.json    every verse: Greek tokens + BSB English
   units/{id}.json     one synopsis unit: tokens per Gospel with word-level alignment
@@ -31,7 +34,61 @@ def clean_gloss(g):
 
 
 # ---------------------------------------------------------------- text
+HAVE_RAW = (RAW / "macula-sblgnt.tsv").exists()
+
+
+def published(path):
+    return json.loads((OUT / path).read_text(encoding="utf-8"))
+
+
+def fix_lemma(lemma, strong, morph, surface):
+    """Dictionary forms the source has wrong, or has two of for one word. -> (lemma, strong)"""
+    lemma = unicodedata.normalize("NFC", lemma)  # one story spells its accents with other code points
+    form = strip_accents(surface)
+    # "them", "her": the plain pronoun, filed under the reflexive's number (the real reflexives are 1438 or coded F-)
+    if strong == "848" and morph.startswith("P-"):
+        return "αὐτός", "846"
+    # one word, two entries
+    if lemma == "ἱερός" and morph.startswith("N-"):
+        return "ἱερόν", "2411"
+    if lemma == "ἀλάβαστρος":
+        return "ἀλάβαστρον", strong
+    if lemma == "θαρρέω" and form.startswith("θαρσ"):
+        return "θαρσέω", "2293"
+    if lemma == "Ἐλαιῶν" and morph == "N-GPF":
+        return "ἐλαία", "1636"
+    # another word altogether
+    if lemma == "ἄρχω" and morph.startswith("V-INI") and form.startswith("ηρχ"):
+        return "ἔρχομαι", "2064"
+    if lemma == "ἀπολείπω" and form.startswith("απολελυ"):
+        return "ἀπολύω", "630"
+    if lemma == "ὁράω" and form.startswith("ειδ") and morph.startswith("V-RA"):
+        return "οἶδα", "1492"
+    if lemma == "σύ" and morph.startswith("S-"):
+        return "σός", "4674"
+    return lemma, strong
+
+
 def load_tokens():
+    by_g = raw_tokens() if HAVE_RAW else published_tokens()
+    for ts in by_g.values():
+        for t in ts:
+            t["l"], t["s"] = fix_lemma(t["l"], t["s"], t["m"], t["t"])
+    return by_g
+
+
+def published_tokens():
+    out = {g: [] for g in GOSPELS}
+    for g in GOSPELS:
+        for verse in published(f"gospels/{g}.json"):
+            c, v = map(int, verse["r"].split(":"))
+            for w, p in enumerate(verse["w"], 1):
+                out[g].append({"c": c, "v": v, "w": w, "t": p[0], "a": p[1], "l": p[2], "n": strip_accents(p[0]),
+                               "g": p[3], "m": p[4], "k": p[5], "s": p[6], "ln": p[7], "d": p[9]})
+    return out
+
+
+def raw_tokens():
     by_g = {g: [] for g in GOSPELS}
     for r in load_macula():
         ln = (r["ln"] or "").split(" ")[0]
@@ -47,6 +104,8 @@ def load_tokens():
 
 
 def load_bsb():
+    if not HAVE_RAW:
+        return {g: {v["r"]: v["en"] for v in published(f"gospels/{g}.json")} for g in GOSPELS}
     out = {g: {} for g in GOSPELS}
     for line in (RAW / "bsb.txt").read_text(encoding="utf-8-sig").splitlines():
         m = re.match(r"^(Matthew|Mark|Luke|John) (\d+):(\d+)\t(.*)$", line)
@@ -197,7 +256,8 @@ def main():
     (OUT / "gospels").mkdir(exist_ok=True)
     toks = load_tokens()
     bsb = load_bsb()
-    variants, doubtful = build_variants()
+    variants, doubtful = build_variants() if HAVE_RAW else (published("variants.json"), {g: {} for g in GOSPELS})
+    spell_out_readings(variants)
 
     verse_max = {g: defaultdict(int) for g in GOSPELS}
     verse_toks = {g: defaultdict(list) for g in GOSPELS}
@@ -311,17 +371,12 @@ def main():
                 prev = f"{c}:{v}"
         segs[g] = out
 
-    # How much of Mark reappears in Matthew and Luke, across all shared units
+    # How much of Matthew and of Luke lines up with Mark: a share of their own words, all of them,
+    # the same word or another form of it (not synonyms)
     mark_reuse = {}
-    for other in ("mt", "lk"):
-        hit = tot = 0
-        for u in units:
-            if "mk" in u["refs"] and other in u["refs"]:
-                d = json.loads((OUT / "units" / f"{u['id']}.json").read_text())
-                for al in d["text"]["mk"]["align"]:
-                    tot += 1
-                    hit += 1 if other in al else 0
-        mark_reuse[other] = round(100 * hit / tot, 1) if tot else 0
+    for g in ("mt", "lk"):
+        hit = totals[f"{g}-mk" if g == "mt" else f"mk-{g}"]
+        mark_reuse[g] = round(100 * (hit["exact"] + hit["lemma"]) / len(toks[g]), 1)
     mk_total = len(toks["mk"])
     mk_in_either = 0
     for u in units:
@@ -420,6 +475,51 @@ def build_variants():
         for key, ws in doubtful[g].items():
             doubtful[g][key] = {"all": len(ws) == len(sbl_words[g][key]), "words": ws}
     return out, doubtful
+
+
+READING = re.compile(r"^(?P<word>.+?) \([A-Za-z]=.*?\) (?P<gloss>.+?) +- G\S+=.* in: (?P<eds>\S+)$")
+
+
+def readings(note):
+    """'υἱός (T=huios) son - G5207=N-NSM in: Tyn+TR+Byz ¦ ...' -> [(word, gloss, {editions})]"""
+    out = []
+    for part in note.split(" ¦ ") if note else []:
+        m = READING.match(part.strip())
+        if not m:
+            raise ValueError(f"cannot read the note: {part}")
+        # "TR»2": the TR has the word, two places further on
+        out.append((m["word"], m["gloss"], {re.split("[»«]", e)[0] for e in m["eds"].split("+")}))
+    return out
+
+
+# The TR of the notes (Stephanus) has "they found"; the KJV and Scrivener's text of it have "they saw", like the modern text.
+KJV_AGREES = {("mt", "2:11")}
+
+
+def spell_out_readings(variants):
+    """TAGNT keeps one word per line and names the other edition's form of it in a note. Where that
+    edition is one of the two compared here, its form becomes a word of its own, beside the main one.
+    Running it twice changes nothing."""
+    for g in GOSPELS:
+        for key, ws in list(variants[g].items()):
+            out = []
+            for i, w in enumerate(ws):
+                rs = readings(w[6])
+                na = next((r for r in rs if "NA28" in r[2]), None) if w[3] and not w[2] else None
+                tr = next((r for r in rs if "TR" in r[2]), None) if w[2] and (g, key) not in KJV_AGREES else None
+                if tr is None and w[2] and not w[3]:
+                    tr = next((r for r in rs if "KJV" in r[2]), None)
+                na = na and [na[0], na[1], 1, 0, w[4], w[5], ""]
+                tr = tr and [tr[0], tr[1], 0, 1, w[4], w[5], ""]
+                if na and ws[i - 1:i] != [na]:
+                    out.append(na)
+                out.append(w[:3] + [0] + w[4:] if tr else w)
+                if tr and ws[i + 1:i + 2] != [tr]:
+                    out.append(tr)
+            variants[g][key] = out
+            # nothing to show: both texts have every word, no note, no brackets
+            if all(w[2] and w[3] and not w[4] and not w[6] for w in out):
+                del variants[g][key]
 
 
 def mark_doubtful(verse_toks, doubtful):

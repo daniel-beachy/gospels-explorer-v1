@@ -1,36 +1,22 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Index } from '../data'
-import type { G } from '../data'
 import { ABBR, gospelsOf } from '../data'
+import { findUnits } from '../search'
 import { Icon } from '../ui'
-
-const ALIASES: [RegExp, G][] = [
-  [/^(mt|mat|matt|matthew)$/, 'mt'], [/^(mk|mr|mar|mark)$/, 'mk'], [/^(lk|lu|luk|luke)$/, 'lk'], [/^(jn|jhn|joh|john)$/, 'jn'],
-]
 
 /** Find a passage by title or reference ("Mk 4:3", "prodigal", "Lord's prayer"). */
 export default function UnitSearch({ index }: { index: Index }) {
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)
-  const results = useMemo(() => {
-    const s = q.trim().toLowerCase()
-    if (!s) return []
-    const ref = s.match(/^([a-z]+)\.?\s*(\d+)(?::(\d+))?/)
-    if (ref) {
-      const g = ALIASES.find(([re]) => re.test(ref[1]))?.[1]
-      const ch = Number(ref[2]), v = Number(ref[3] || 1)
-      if (g) {
-        return index.units.filter(u => u.refs[g]?.split(';').some(r => {
-          const [a, b] = r.split('-')
-          const [c1, v1] = a.split(':').map(Number)
-          const [c2, v2] = b ? (b.includes(':') ? b.split(':').map(Number) : [c1, Number(b)]) : [c1, v1]
-          const x = ch * 1000 + v
-          return x >= c1 * 1000 + v1 && x <= c2 * 1000 + v2
-        })).slice(0, 8)
-      }
-    }
-    return index.units.filter(u => u.title.toLowerCase().includes(s) || u.id.includes(s.replace(/\s+/g, '-'))).slice(0, 10)
-  }, [q, index])
+  const results = useMemo(() => findUnits(index.units, q), [q, index])
+  // Keep the chosen line in view inside the list; the page itself stays where it is.
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = list.current, line = box?.children[sel] as HTMLElement | undefined
+    if (!box || !line) return
+    if (line.offsetTop < box.scrollTop) box.scrollTop = line.offsetTop - 6
+    else if (line.offsetTop + line.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = line.offsetTop + line.offsetHeight - box.clientHeight + 6
+  }, [sel])
   const go = (id: string) => { setQ(''); window.location.hash = `#/p/${id}` }
   return (
     <div className="search">
@@ -44,7 +30,7 @@ export default function UnitSearch({ index }: { index: Index }) {
           if (e.key === 'Escape') setQ('')
         }} />
       {results.length > 0 && (
-        <div className="card search-results">
+        <div className="card search-results" ref={list}>
           {results.map((u, i) => (
             <a key={u.id} href={`#/p/${u.id}`} className={i === sel ? 'sel' : ''} onClick={() => setQ('')}>
               <span>{u.title}</span>
@@ -53,6 +39,7 @@ export default function UnitSearch({ index }: { index: Index }) {
           ))}
         </div>
       )}
+      {q.trim() !== '' && !results.length && <div className="card search-results none" role="status">No passage found. Try a word from its title, or a verse such as Lk 15:11.</div>}
     </div>
   )
 }

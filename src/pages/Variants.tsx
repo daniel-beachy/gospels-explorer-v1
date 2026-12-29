@@ -65,7 +65,8 @@ export default function VariantsPage() {
       </div>
       <p className="muted" style={{ maxWidth: 720, marginTop: -6 }}>
         These summaries follow mainstream text-critical scholarship (e.g. Metzger's <i>Textual Commentary</i> and the NA28 apparatus).
-        Open any one in the reader to compare both Greek texts word by word.{omitted ? ` The data also contains ${omitted} verses that modern editions omit or double-bracket.` : ''}
+        Open any one in the reader to compare both Greek texts word by word. In Mark 1:1 and 1:41 the two agree on the words in question,
+        and it is the Greek printed on this site that differs; the reader says so.{omitted ? ` The data also contains ${omitted} verses that modern editions omit or double-bracket.` : ''}
       </p>
       <div style={{ display: 'grid', gap: 14 }}>
         {ITEMS.map(it => (

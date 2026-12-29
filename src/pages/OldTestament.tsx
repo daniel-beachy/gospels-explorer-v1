@@ -1,14 +1,14 @@
 import OtMap, { CLOSE_LABEL } from '../components/OtMap'
 import type { G, OtKind, OtLinkMeta, OtMeta, OtSide } from '../data'
 import { ABBR, GOSPELS, NAME, OT_KIND, loadIndex, loadOtIndex, otClose, otHref, prettyRefs } from '../data'
-import { AIBadge, DataBadge, usePromise } from '../ui'
+import { AIBadge, DataBadge, Loading, usePromise } from '../ui'
 
 const KINDS: OtKind[] = ['quoted', 'alluded', 'linked']
 
 export default function OldTestament({ query }: { query: URLSearchParams }) {
   const index = usePromise(loadIndex, [])
   const ot = usePromise(loadOtIndex, [])
-  if (!index || !ot) return <div className="loading">Loading the passages…</div>
+  if (!index || !ot) return <Loading>Loading the passages…</Loading>
 
   // The choices live in the address, so Back and shared links keep them.
   const g = GOSPELS.find(x => x === query.get('gospel')), kind = KINDS.find(k => k === query.get('kind'))
@@ -16,7 +16,8 @@ export default function OldTestament({ query }: { query: URLSearchParams }) {
   const book = books.find(([b]) => b === query.get('book'))?.[0]
   const side: OtSide = query.get('with') === 'hebrew' ? 'h' : 'g'
   const set = (key: string, value?: string) => {
-    const q = new URLSearchParams(query)
+    // from the address itself: `query` is a moment behind it, and a quick second choice would undo the first
+    const q = new URLSearchParams(window.location.hash.split('?')[1])
     if (value) q.set(key, value); else q.delete(key)
     window.location.replace(`#/ot${q.size ? `?${q}` : ''}`)
   }

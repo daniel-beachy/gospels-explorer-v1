@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import type { OtLink, OtPassage, OtRef, OtVerse } from '../data'
-import { ABBR, NAME, OT_KIND, loadOt, loadOtIndex, loadIndex, otHref, prettyRefs } from '../data'
+import { ABBR, NAME, OT_KIND, findOt, loadOtIndex, loadIndex, otHref, prettyRefs } from '../data'
 import Readings from '../components/Readings'
 import { decodeMorph, translit } from '../greek'
-import { AIBadge, DataBadge, usePromise } from '../ui'
+import { AIBadge, DataBadge, Loading, NotFound, usePromise } from '../ui'
 
 /** Which original the Gospel is held against: the old Greek translation or the Hebrew. */
 type Side = 'g' | 'h'
@@ -14,10 +14,11 @@ const LEVEL_CLASS = { same: 'a-exact', root: 'a-lemma', changed: 'a-chg' } as co
 const at = (r: OtRef | null) => (r ? `${r[0]}.${r[1]}` : '')
 
 export default function OldPassage({ id, use }: { id: string; use: string | null }) {
-  const p = usePromise(() => loadOt(id), [id])
+  const p = usePromise(() => findOt(id), [id])
   const all = usePromise(loadOtIndex, [])
   const units = usePromise(loadIndex, [])
-  if (!p || !all || !units || p.id !== id) return <div className="loading">Loading passage…</div>
+  if (p === null) return <NotFound what="No Old Testament passage has this address." href="#/ot" link="See every passage" />
+  if (!p || !all || !units || p.id !== id) return <Loading>Loading passage…</Loading>
   const i = Math.max(0, p.links.findIndex(l => `${l.g}-${l.ref}` === use))
   const n = all.passages.findIndex(x => x.id === id)
   const prev = all.passages[n - 1], next = all.passages[n + 1]
@@ -252,13 +253,13 @@ function WordCard({ p, link, k, back, left, onClose }: { p: OtPassage; link: OtL
   const say = { g: { same: 'The same word', root: 'The same root in another form', changed: 'A different word stands here' }, h: { same: 'Says the same', root: '', changed: 'Says something different' } }
   let head: ReactNode, body: ReactNode
   if (s === 'gos') {
-    const w = link.words[+r]
+    const w = link.words[+r], outside = link.kind === 'quoted' ? 'Not part of the quotation' : 'Not echoed'
     head = <><span className="w">{w[0]}</span> <span className="tr">{translit(w[0])} · “{w[2]}”</span></>
     body = (
       <dl>
         <dt>In {NAME[link.g]}</dt><dd><span className="greek">{w[3]}</span>, {decodeMorph(w[4])}</dd>
-        <dt>Old Greek</dt><dd>{w[6] ? <>{gk(w[6])}<br /><span className="muted">{say.g[w[6][2]]}</span></> : w[5] ? 'Not there' : 'Not part of the quotation'}</dd>
-        <dt>Hebrew</dt><dd>{w[7] ? <>{he(w[7])}<br /><span className="muted">{say.h[w[7][2]]}</span></> : w[5] ? 'Nothing answers to it' : 'Not part of the quotation'}</dd>
+        <dt>Old Greek</dt><dd>{w[6] ? <>{gk(w[6])}<br /><span className="muted">{say.g[w[6][2]]}</span></> : w[5] ? 'Not there' : outside}</dd>
+        <dt>Hebrew</dt><dd>{w[7] ? <>{he(w[7])}<br /><span className="muted">{say.h[w[7][2]]}</span></> : w[5] ? 'Nothing answers to it' : outside}</dd>
       </dl>
     )
   } else {

@@ -1,5 +1,6 @@
 import type { G, Unit } from '../data'
 import { NAME } from '../data'
+import { doubleText, minorText } from '../lens'
 import { SchBadge } from '../ui'
 
 export type LensKind = 'none' | 'two-source' | 'farrer' | 'griesbach'
@@ -58,16 +59,15 @@ export function LensPanel({ lens, unit, minors }: { lens: LensKind; unit: Unit; 
   const has = (g: G) => !!unit.refs[g]
   const syn = (['mt', 'mk', 'lk'] as G[]).filter(has)
   const other = (g: G) => NAME[g]
-  const dbl = unit.pairs['mt-lk']
   const active = new Set<string>()
   let text = ''
   if (lens === 'two-source') {
     if (t === 'triple') {
       ['Mk>Mt', 'Mk>Lk'].forEach(a => active.add(a))
-      text = `Mark wrote first, and Matthew and Luke each copied this passage from Mark without knowing each other. Wording they share with Mark is inherited; where they differ, they were editing. The ${minors} dashed words are "minor agreements" in which Matthew and Luke make the same change to Mark. These are the theory's chief puzzle. Proposed explanations include coincidence, overlap with Q or oral tradition, and later scribes harmonizing the Gospels.`
+      text = `Mark wrote first, and Matthew and Luke each copied this passage from Mark without knowing each other. Wording they share with Mark is inherited; where they differ, they were editing. ${minorText('two-source', minors)}`
     } else if (t === 'double') {
-      ['Q>Mt', 'Q>Lk'].forEach(a => active.add(a))
-      text = `Mark lacks this, so Matthew and Luke must have had a second shared source: "Q", a lost collection of Jesus' sayings. Here ${dbl?.pctA ?? 0}% of Matthew's words align with Luke's. High verbatim agreement like this is the main argument that Q was a written Greek document and not just oral memory.`
+      if (unit.id !== 'genealogy') ['Q>Mt', 'Q>Lk'].forEach(a => active.add(a))
+      text = doubleText('two-source', unit)
     } else if (t === 'mt-mk' || t === 'mk-lk') {
       const taker = t === 'mt-mk' ? 'mt' : 'lk'
       active.add(`Mk>${taker === 'mt' ? 'Mt' : 'Lk'}`)
@@ -80,10 +80,10 @@ export function LensPanel({ lens, unit, minors }: { lens: LensKind; unit: Unit; 
   } else if (lens === 'farrer') {
     if (t === 'triple') {
       ['Mk>Mt', 'Mk>Lk', 'Mt>Lk'].forEach(a => active.add(a))
-      text = `Mark wrote first. Matthew rewrote Mark, and Luke then used both. The ${minors} dashed "minor agreements" need no special explanation: they are places where Luke followed Matthew's wording instead of Mark's.`
+      text = `Mark wrote first. Matthew rewrote Mark, and Luke then used both. ${minorText('farrer', minors)}`
     } else if (t === 'double') {
       active.add('Mt>Lk')
-      text = `No Q is needed. Luke took this material directly from Matthew, editing and rearranging it. The ${dbl?.pctA ?? 0}% word agreement reflects Luke copying Matthew. The theory's challenge is explaining why Luke often places these sayings in very different settings from Matthew's.`
+      text = doubleText('farrer', unit)
     } else if (t === 'mt-mk' || t === 'mk-lk') {
       const taker = t === 'mt-mk' ? 'Mt' : 'Lk'
       active.add(`Mk>${taker}`)
