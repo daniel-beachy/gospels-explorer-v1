@@ -32,6 +32,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-27 16:22 UTC | done | O8 | Published (workflow green). About page and README cover the Old Testament section: sources, licences, STEPBible TAHOT with a link, what is computed, what is AI, and what nobody has reviewed. Every kind of page seen at 1440, 1024 and 375 px, light and dark; no console errors, on the live site either. Ten old pages compared with a build from before this work: nothing gone but the reported label on `walking-water`, only links to the new section added. Every item above the extra round is done. Not tried on a real phone, Safari or Firefox. Subagents: none
 2026-12-28 23:06 UTC | lock | Z1
 2026-12-28 23:22 UTC | done | Z1 | `docs/bugs-found.md`: 21 bugs, worst first, each reproduced in the browser or counted in the published data; nothing fixed yet. Worst: Fingerprints says 44.5% of Matthew lines up with Mark (it is 26%), "KJV's Greek" lacks 1,564 of its words, "them" and "her" are listed as "himself", the Gospel names are hidden while scrolling the synopsis, and a failed download says "Loading" for ever. A fresh subagent tried to disprove the list: none fell, 10 were corrected, one was added. Not checked: Safari, Firefox, a real phone, the original source files (not in the repo), and the wording of the 74 readings again. Z2 must be done by another run. Subagents: 1 Opus (the doubter)
+2026-12-29 00:06 UTC | lock | Z2
 
 ## For the owner
 
