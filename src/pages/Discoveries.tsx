@@ -1,9 +1,9 @@
 import { NAME, loadNotes } from '../data'
-import { AIBadge, Icon, Rich, usePromise } from '../ui'
+import { AIBadge, Icon, Loading, Rich, usePromise } from '../ui'
 
 export default function Discoveries() {
   const notes = usePromise(loadNotes, [])
-  if (!notes) return <div className="loading">Loading…</div>
+  if (!notes) return <Loading>Loading…</Loading>
   return (
     <div className="wrap" style={{ paddingBottom: 60 }}>
       <section className="hero" style={{ paddingBottom: 20 }}>

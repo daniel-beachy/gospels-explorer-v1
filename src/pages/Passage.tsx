@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Cite, G, Token, Unit } from '../data'
-import { ABBR, GOSPELS, NAME, SECTION_LABEL, gospelsOf, loadIndex, loadNotes, loadOtIndex, loadUnit, otHref, prettyRefs, traditionHint, traditionLabel } from '../data'
+import { ABBR, GOSPELS, NAME, SECTION_LABEL, gospelsOf, findUnit, loadIndex, loadNotes, loadOtIndex, otHref, prettyRefs, traditionHint, traditionLabel } from '../data'
 import { decodeMorph, translit } from '../greek'
-import { AIBadge, DataBadge, Rich, usePromise } from '../ui'
+import { AIBadge, DataBadge, Loading, NotFound, Rich, usePromise } from '../ui'
 import { LENS_LABEL, LensPanel, type LensKind } from '../components/Lens'
 import UnitSearch from '../components/UnitSearch'
 
@@ -20,7 +20,7 @@ function usePersisted<T extends string>(key: string, init: T): [T, (v: T) => voi
 export default function Passage({ id, hl }: { id: string; hl: string | null }) {
   const index = usePromise(loadIndex, [])
   const notes = usePromise(loadNotes, [])
-  const unit = usePromise(() => loadUnit(id), [id])
+  const unit = usePromise(() => findUnit(id), [id])
   const ot = usePromise(loadOtIndex, [])
   const [mode, setMode] = usePersisted<Mode>('ge-mode', 'both')
   const [lens, setLens] = usePersisted<LensKind>('ge-lens', 'none')
@@ -28,9 +28,24 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
   const [dim, setDim] = usePersisted<'1' | '0'>('ge-dim', '0')
   const [hidden, setHidden] = useState<Set<G>>(new Set())
   const [hover, setHover] = useState<{ g: G; i: number } | null>(null)
-  const [pop, setPop] = useState<{ g: G; i: number; x: number; y: number } | null>(null)
+  const [pop, setPop] = useState<{ g: G; i: number; at: HTMLElement } | null>(null)
   const [cited, setCited] = useState<Set<string>>(new Set())
   const root = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const timers = useRef<number[]>([])
+  const later = (f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)) }
+
+  // What was about to happen on the last passage must not happen on this one.
+  useEffect(() => () => { timers.current.forEach(clearTimeout); timers.current = [] }, [id])
+
+  // The bar of controls takes one row or more; what sticks below it has to know where it ends.
+  const shown = !!(unit && index && notes)
+  useLayoutEffect(() => {
+    if (!bar.current) return
+    const ro = new ResizeObserver(() => { if (bar.current) root.current?.style.setProperty('--bar', `${bar.current.offsetHeight}px`) })
+    ro.observe(bar.current)
+    return () => ro.disconnect()
+  }, [shown])
 
   useEffect(() => { setHidden(new Set()); setHover(null); setPop(null); setCited(new Set()) }, [id])
 
@@ -39,9 +54,9 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
 
   // When arriving from a discovery, highlight its cited words.
   useEffect(() => {
-    if (discovery && unit) {
+    if (discovery && unit?.id === id) {
       const first = discovery.body.cites.find(c => c.tokens.length && unit.text[c.g])
-      if (first) setTimeout(() => showCite(first), 300)
+      if (first) later(() => showCite(first), 300)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [discovery?.id, unit?.id])
@@ -52,7 +67,8 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
     return s
   }, [unit])
 
-  if (!unit || !index || !notes) return <div className="loading">Loading passage…</div>
+  if (unit === null) return <NotFound what="No passage has this address." href="#/" link="Find a passage on the map" />
+  if (!unit || !index || !notes) return <Loading>Loading passage…</Loading>
 
   const gs = gospelsOf(unit)
   const visible = gs.filter(g => !hidden.has(g))
@@ -68,9 +84,15 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
     }
     setHidden(h => { const n = new Set(h); n.delete(c.g); return n })
     setCited(new Set(c.tokens.map(i => `${c.g}:${i}`)))
-    setTimeout(() => {
+    later(() => {
       const el = root.current?.querySelector(`[data-k="${c.g}:${c.tokens[0]}"]`)
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      if (!el) return
+      // On a phone the columns scroll sideways on their own: bring the right one in first, then the word.
+      const col = el.closest('.col')!, box = col.parentElement!
+      const edge = parseFloat(getComputedStyle(box).paddingLeft)
+      box.scrollTo({ left: box.scrollLeft + col.getBoundingClientRect().left - box.getBoundingClientRect().left - edge, behavior: 'instant' })
+      const r = el.getBoundingClientRect()
+      window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: 'smooth' })
     }, 60)
   }
 
@@ -94,7 +116,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
         </div>
       </div>
 
-      <div className="controls">
+      <div className="controls" ref={bar}>
         <div className="wrap">
           <div className="ctrl-group">
             <label className="sm">Show</label>
@@ -144,7 +166,7 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
               {visible.map(g => (
                 <Column key={g} g={g} unit={unit} visible={visible} showEn={showEn === '1'} hover={hover} partners={partners}
                   cited={cited} minorSet={visible.includes('mk') ? minorSet : new Set()}
-                  onHover={setHover} onPick={(i, x, y) => setPop({ g, i, x, y })} />
+                  onHover={setHover} onPick={(i, at) => setPop({ g, i, at })} />
               ))}
             </div>
             {note?.deep && (
@@ -206,14 +228,14 @@ export default function Passage({ id, hl }: { id: string; hl: string | null }) {
           </aside>
         </div>
       </div>
-      {pop && <WordPop unit={unit} {...pop} onClose={() => setPop(null)} />}
+      {pop && unit.text[pop.g]?.tokens[pop.i] && <WordPop key={`${pop.g}:${pop.i}`} unit={unit} {...pop} onClose={() => setPop(null)} />}
     </div>
   )
 }
 
 function Column({ g, unit, visible, showEn, hover, partners, cited, minorSet, onHover, onPick }: {
   g: G; unit: Unit; visible: G[]; showEn: boolean; hover: { g: G; i: number } | null; partners: Set<string>; cited: Set<string>; minorSet: Set<string>
-  onHover: (h: { g: G; i: number } | null) => void; onPick: (i: number, x: number, y: number) => void
+  onHover: (h: { g: G; i: number } | null) => void; onPick: (i: number, at: HTMLElement) => void
 }) {
   const tx = unit.text[g]!
   // group tokens by verse
@@ -247,7 +269,7 @@ function Column({ g, unit, visible, showEn, hover, partners, cited, minorSet, on
               return (
                 <button key={i} data-k={k} className={cls} style={{ ['--hc' as string]: hc, ...(t[9] ? { outline: '1.5px dashed var(--sch)', outlineOffset: -1 } : {}) }}
                   onMouseEnter={() => onHover({ g, i })} onMouseLeave={() => onHover(null)}
-                  onClick={e => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); onPick(i, r.left, r.bottom) }}
+                  onClick={e => onPick(i, e.currentTarget)}
                   aria-label={`${t[0]}, ${t[3]}`}>
                   <span className="gl">{t[3] || '—'}</span>
                   <span className="gk">{t[0]}<span className="p">{t[1].trim()}</span></span>
@@ -308,14 +330,32 @@ function StatsPanel({ unit, sigMinors }: { unit: Unit; sigMinors: number }) {
   )
 }
 
-function WordPop({ unit, g, i, x, y, onClose }: { unit: Unit; g: G; i: number; x: number; y: number; onClose: () => void }) {
+function WordPop({ unit, g, i, at, onClose }: { unit: Unit; g: G; i: number; at: HTMLElement; onClose: () => void }) {
   const t: Token = unit.text[g]!.tokens[i]
   const al = unit.text[g]!.align[i]
-  const left = Math.min(Math.max(12, x - 20), window.innerWidth - 352)
-  const top = Math.min(y + 8, window.innerHeight - 340)
+  const box = useRef<HTMLDivElement>(null)
+  const [place, setPlace] = useState<{ left: number; top: number }>()
+  // Below the word, or above it if there's no room, and always whole on the screen.
+  useLayoutEffect(() => {
+    const el = box.current!, r = at.getBoundingClientRect(), edge = 12
+    const top = r.bottom + 8 + el.offsetHeight <= window.innerHeight - edge ? r.bottom + 8 : r.top - 8 - el.offsetHeight
+    setPlace({
+      left: Math.max(edge, Math.min(r.left - 20, window.innerWidth - edge - el.offsetWidth)),
+      top: Math.max(edge, Math.min(top, window.innerHeight - edge - el.offsetHeight)),
+    })
+    el.focus({ preventScroll: true })
+  }, [at])
+  // Closing it by key or button leads back to the word.
+  const close = useRef(() => {})
+  close.current = () => { onClose(); at.focus({ preventScroll: true }) }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   return (
-    <div className="word-pop" style={{ left, top }} role="dialog">
-      <button className="close" onClick={onClose} aria-label="Close">×</button>
+    <div className="word-pop" style={place ?? { left: 0, top: 0 }} role="dialog" aria-label={`About the word ${t[0]}`} tabIndex={-1} ref={box}>
+      <button className="close" onClick={() => close.current()} aria-label="Close">×</button>
       <div className="w">{t[0]}</div>
       <div className="tr">{translit(t[0])} · “{t[3]}”</div>
       <dl>

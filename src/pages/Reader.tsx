@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { G, Verse } from '../data'
 import { ABBR, GOSPELS, NAME, gospelsOf, loadFingerprints, loadGospel, loadIndex, loadOtIndex, loadVariants, otHref, prettyRefs } from '../data'
+import { SBL_ONLY, ownReadings } from '../variants'
 import { translit } from '../greek'
-import { DataBadge, SchBadge, usePromise } from '../ui'
+import { DataBadge, Loading, NotFound, SchBadge, usePromise } from '../ui'
 
 type View = 'english' | 'interlinear'
 type VarMode = 'both' | 'na' | 'tr'
@@ -40,9 +41,10 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
     }
     return m
   }, [ot, g])
-  if (!verses || !index) return <div className="loading">Loading {NAME[g]}…</div>
+  if (!verses || !index) return <Loading>Loading {NAME[g]}…</Loading>
 
   const chapters = [...new Set(verses.map(x => Number(x.r.split(':')[0])))]
+  if (!chapters.includes(ch)) return <NotFound what={`${NAME[g]} has ${chapters.length} chapters.`} href={`#/read/${g}/1`} link={`Read ${NAME[g]} from the start`} />
   const these = verses.filter(x => Number(x.r.split(':')[0]) === ch)
 
   // break verses into passage groups
@@ -111,6 +113,8 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                   const [c, vn] = x.r.split(':')
                   const vk = x.r
                   const open = openVar.has(vk)
+                  const sblOnly = SBL_ONLY[`${g} ${vk}`]
+                  const flag = (x.var === 1 || sblOnly) && <button className="var-flag" aria-expanded={open} onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>
                   return (
                     <div className="rverse" key={x.r} id={`v-${c}-${vn}`}>
                       <div className="n">{vn}</div>
@@ -118,7 +122,7 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                         {view === 'english' ? (
                           <div className="en" style={x.w.some(t => t[9]) ? { borderLeft: '2px dashed var(--sch)', paddingLeft: 10 } : undefined}>
                             {x.en || <span className="muted">(not in the modern critical text)</span>}
-                            {x.var === 1 && <button className="var-flag" onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>}
+                            {flag}
                             {older[vk]?.map(o => <a key={o.href} className="ot-flag" href={o.href} title={`${o.title}: compare the words`}>{o.text}</a>)}
                           </div>
                         ) : (
@@ -130,11 +134,12 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                               </span>
                             ))}
                             {x.w.length === 0 && <span className="muted" style={{ fontSize: 14 }}>(not in the modern critical text)</span>}
-                            {x.var === 1 && <button className="var-flag" onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>}
+                            {flag}
                             {older[vk]?.map(o => <a key={o.href} className="ot-flag" href={o.href} title={`${o.title}: compare the words`}>{o.text}</a>)}
                           </div>
                         )}
-                        {open && variants && <VariantBox words={variants[g][vk]} mode={varMode} setMode={setVarMode} />}
+                        {open && sblOnly && <p className="var-own">{sblOnly}</p>}
+                        {open && variants && <VariantBox words={variants[g][vk]} printed={x.w.map(t => t[0])} mode={varMode} setMode={setVarMode} />}
                       </div>
                     </div>
                   )
@@ -156,10 +161,16 @@ function toggle(set: (f: (s: Set<string>) => Set<string>) => void, k: string) {
   set(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n })
 }
 
-function VariantBox({ words, mode, setMode }: { words?: import('../data').VarWord[]; mode: VarMode; setMode: (m: VarMode) => void }) {
+function VariantBox({ words, printed, mode, setMode }: { words?: import('../data').VarWord[]; printed: string[]; mode: VarMode; setMode: (m: VarMode) => void }) {
   if (!words) return null
   const notes = [...new Set(words.map(w => w[6]).filter(Boolean))]
-  const anyBracket = words.some(w => w[4])
+  const anyBracket = words.some(w => w[4] && (w[2] || w[3]))
+  const differ = words.some(w => w[2] !== w[3])
+  // words that neither of the two has
+  const elsewhere = words.filter(w => !w[2] && !w[3])
+  // where the Greek this site prints goes its own way
+  const own = ownReadings(words, printed)
+  const moved = words.some(w => /TR[»«]/.test(w[6]))
   return (
     <div style={{ marginTop: 8 }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -181,13 +192,19 @@ function VariantBox({ words, mode, setMode }: { words?: import('../data').VarWor
           )
         })}
       </div>
-      <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 6, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-        <span><span className="vw tr-only" style={{ padding: '0 6px' }}>green</span> only in the Greek behind the KJV</span>
-        <span><span className="vw na-only" style={{ padding: '0 6px' }}><span className="gl" style={{ fontSize: 12.5 }}>struck</span></span> only in modern editions</span>
+      <div style={{ fontSize: 12.5, color: 'var(--ink-2)', marginTop: 6, display: 'flex', gap: '4px 14px', flexWrap: 'wrap' }}>
+        {!differ && <span>These two texts have the same words here{notes.length || elsewhere.length ? '; the difference is in other editions or manuscripts' : ''}.</span>}
+        {differ && <span><span className="vw tr-only" style={{ padding: '0 6px' }}>green</span> only in the Greek behind the KJV</span>}
+        {differ && <span><span className="vw na-only" style={{ padding: '0 6px' }}><span className="gl" style={{ fontSize: 12.5 }}>struck</span></span> only in modern editions</span>}
         {anyBracket && <span><span className="vw bracket" style={{ padding: '0 6px' }}>dashed</span> double-bracketed: judged not original</span>}
       </div>
+      {moved && <p className="var-own">Words stand in the order of the modern text. The KJV's Greek has some of them in another place.</p>}
+      {own.map((r, i) => <p key={i} className="var-own">The Greek printed on this site (SBLGNT) has <Gk w={r.word} gl={r.gloss} /> in place of <span className="greek">{bare(r.main)}</span>.</p>)}
+      {elsewhere.length > 0 && (
+        <p className="var-own">In neither of the two, but in other editions or manuscripts: {elsewhere.map((w, i) => <span key={i}>{i > 0 && ', '}<Gk w={w[0]} gl={w[1]} /></span>)}.</p>
+      )}
       {notes.length > 0 && (
-        <details style={{ marginTop: 6, fontSize: 13 }}>
+        <details style={{ marginTop: 6, fontSize: 13 }} open={!differ || undefined}>
           <summary className="muted" style={{ cursor: 'pointer' }}>Manuscript notes from TAGNT <SchBadge label="Tyndale House data" /></summary>
           {notes.map((n, i) => <p key={i} style={{ margin: '6px 0', color: 'var(--ink-2)' }} dangerouslySetInnerHTML={{ __html: sanitize(n) }} />)}
         </details>
@@ -195,6 +212,9 @@ function VariantBox({ words, mode, setMode }: { words?: import('../data').VarWor
     </div>
   )
 }
+
+const bare = (s: string) => s.replace(/[.,;·:]+$/, '')
+const Gk = ({ w, gl }: { w: string; gl: string }) => <><span className="greek">{bare(w)}</span> “{bare(gl)}”</>
 
 /** TAGNT notes contain a few <i> tags; keep those, escape everything else. */
 function sanitize(s: string) {

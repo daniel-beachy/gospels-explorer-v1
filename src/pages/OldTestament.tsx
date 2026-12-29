@@ -1,14 +1,14 @@
 import OtMap, { CLOSE_LABEL } from '../components/OtMap'
 import type { G, OtKind, OtLinkMeta, OtMeta, OtSide } from '../data'
 import { ABBR, GOSPELS, NAME, OT_KIND, loadIndex, loadOtIndex, otClose, otHref, prettyRefs } from '../data'
-import { AIBadge, DataBadge, usePromise } from '../ui'
+import { AIBadge, DataBadge, Loading, usePromise } from '../ui'
 
 const KINDS: OtKind[] = ['quoted', 'alluded', 'linked']
 
 export default function OldTestament({ query }: { query: URLSearchParams }) {
   const index = usePromise(loadIndex, [])
   const ot = usePromise(loadOtIndex, [])
-  if (!index || !ot) return <div className="loading">Loading the passages…</div>
+  if (!index || !ot) return <Loading>Loading the passages…</Loading>
 
   // The choices live in the address, so Back and shared links keep them.
   const g = GOSPELS.find(x => x === query.get('gospel')), kind = KINDS.find(k => k === query.get('kind'))

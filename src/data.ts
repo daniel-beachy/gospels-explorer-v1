@@ -88,16 +88,24 @@ export interface NotesFile { notes: Record<string, Note>; discoveries: Discovery
 const cache = new Map<string, Promise<unknown>>()
 function load<T>(path: string): Promise<T> {
   if (!cache.has(path)) {
-    cache.set(path, fetch(`./data/${path}`).then(r => {
+    const answer = fetch(`./data/${path}`).then(r => {
       if (!r.ok) throw new Error(`Failed to load ${path}`)
       return r.json()
-    }))
+    })
+    cache.set(path, answer)
+    // Don't hand out a failed answer again: the next one who asks tries anew.
+    answer.catch(() => cache.delete(path))
   }
   return cache.get(path) as Promise<T>
 }
 
 export const loadIndex = () => load<Index>('index.json')
 export const loadUnit = (id: string) => load<Unit>(`units/${id}.json`)
+/** The same, but null when there is no passage of that name. */
+export const findUnit = (id: string) => loadUnit(id).catch(async e => {
+  if ((await loadIndex()).units.some(u => u.id === id)) throw e
+  return null
+})
 export const loadGospel = (g: G) => load<Verse[]>(`gospels/${g}.json`)
 export const loadVariants = () => load<Variants>('variants.json')
 export const loadFingerprints = () => load<Record<G, Fingerprint[]>>('fingerprints.json')
@@ -193,6 +201,10 @@ export interface OtPassage extends OtHead {
 }
 export const loadOtIndex = () => load<{ passages: OtMeta[] }>('ot/index.json')
 export const loadOt = (id: string) => load<OtPassage>(`ot/${id}.json`)
+export const findOt = (id: string) => loadOt(id).catch(async e => {
+  if ((await loadOtIndex()).passages.some(p => p.id === id)) throw e
+  return null
+})
 
 /** A piece of a reading: text, a source number, words quoted from a source or a verse, or a Hebrew or Greek word. */
 export type ReadingBit = string | { n: number } | { q: string; n?: number; r?: string; g?: G } | { w: string; l: 'he' | 'gr' }

@@ -80,6 +80,8 @@ export default function OtMap({ index, passages, side, show }: {
     })
   }).sort((a, b) => otClose(a.l, side) - otClose(b.l, side))
 
+  // A filter can take away the line that was tapped.
+  if (touched && !lines.some(x => x.p.id === touched.p.id && (!touched.l || x.l === touched.l))) setTouched(null)
   const now = hover ?? touched
   const lit = (x: Line) => !now || (x.p.id === now.p.id && (!now.l || now.l === x.l))
   const spot = (e: { clientX: number; clientY: number }) => {

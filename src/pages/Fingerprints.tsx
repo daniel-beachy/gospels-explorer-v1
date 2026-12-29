@@ -1,7 +1,7 @@
 import { GOSPELS, NAME, loadFingerprints, loadIndex, loadNotes } from '../data'
 import type { G } from '../data'
 import { translit } from '../greek'
-import { AIBadge, DataBadge, Rich, usePromise } from '../ui'
+import { AIBadge, DataBadge, Loading, Rich, usePromise } from '../ui'
 
 const SHARE: Record<G, [string, string, string][]> = {
   mt: [['triple', 'With Mark & Luke', 'var(--t-triple)'], ['mt-mk', 'With Mark', 'var(--t-two)'], ['double', 'With Luke ("Q")', 'var(--t-double)'], ['mt-only', 'Only Matthew', 'var(--mt)']],
@@ -14,7 +14,7 @@ export default function Fingerprints() {
   const fps = usePromise(loadFingerprints, [])
   const index = usePromise(loadIndex, [])
   const notes = usePromise(loadNotes, [])
-  if (!fps || !index || !notes) return <div className="loading">Counting words…</div>
+  if (!fps || !index || !notes) return <Loading>Counting words…</Loading>
   const s = index.stats
 
   return (
@@ -51,7 +51,7 @@ export default function Fingerprints() {
           )
         })}
         <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-          About {s.markReuse.mt}% of Matthew's wording and {s.markReuse.lk}% of Luke's lines up word-for-word or by root with Mark. Hover a segment for exact figures.
+          About {s.markReuse.mt}% of all of Matthew's words and {s.markReuse.lk}% of Luke's line up with the same word in Mark, in the same or another form. Hover a segment for exact figures.
         </p>
       </div>
 

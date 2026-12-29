@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import GospelMap from '../components/GospelMap'
 import { loadIndex, loadNotes, NAME } from '../data'
-import { AIBadge, DataBadge, Icon, Rich, usePromise } from '../ui'
+import { AIBadge, DataBadge, Icon, Loading, Rich, usePromise } from '../ui'
 
 type Filter = 'all' | 'synoptic' | 'double' | 'john'
 
@@ -9,7 +9,7 @@ export default function Home() {
   const index = usePromise(loadIndex, [])
   const notes = usePromise(loadNotes, [])
   const [filter, setFilter] = useState<Filter>('all')
-  if (!index || !notes) return <div className="loading">Loading the Gospels…</div>
+  if (!index || !notes) return <Loading>Loading the Gospels…</Loading>
   const s = index.stats
   const triple = index.units.filter(u => u.tradition === 'triple').length
   const dbl = index.units.filter(u => u.tradition === 'double').length

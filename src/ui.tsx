@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { Cite, G, RichText } from './data'
 import { ABBR } from './data'
 
@@ -14,16 +14,59 @@ export function useRoute() {
   return { parts: path.split('/').filter(Boolean), query: new URLSearchParams(query) }
 }
 
+// ---------- loading ----------
+/** What is on the page but didn't load, each with a way to try again. */
+const failed = new Map<object, () => void>()
+const watchers = new Set<() => void>()
+const tell = () => watchers.forEach(f => f())
+const watch = (f: () => void) => { watchers.add(f); return () => { watchers.delete(f) } }
+const useFailed = () => useSyncExternalStore(watch, () => failed.size > 0)
+const retry = () => { const again = [...failed.values()]; failed.clear(); tell(); again.forEach(f => f()) }
+
 export function usePromise<T>(fn: () => Promise<T>, deps: unknown[]): T | undefined {
   const [v, setV] = useState<T>()
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     let live = true
+    const me = {}
     setV(undefined)
-    fn().then(x => { if (live) setV(x) }).catch(e => console.error(e))
-    return () => { live = false }
+    fn().then(x => { if (live) setV(() => x) }).catch(e => {
+      console.error(e)
+      if (live) { failed.set(me, () => setTries(n => n + 1)); tell() }
+    })
+    return () => { live = false; if (failed.delete(me)) tell() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps)
+  }, [...deps, tries])
   return v
+}
+
+/** Stands in for a page until its data is there. */
+export function Loading({ children }: { children: ReactNode }) {
+  return <div className="loading">{useFailed() ? "This page couldn't load." : children}</div>
+}
+
+/** Says so when something on the page didn't load, and tries again: on request, or when the connection is back. */
+export function LoadProblem() {
+  const bad = useFailed()
+  useEffect(() => {
+    window.addEventListener('online', retry)
+    return () => window.removeEventListener('online', retry)
+  }, [])
+  return (
+    <div className="load-problem" role="alert">
+      {bad && <div className="card">Something on this page didn't load. Check your connection. <button className="btn" onClick={retry}>Try again</button></div>}
+    </div>
+  )
+}
+
+export function NotFound({ what, href, link }: { what: string; href: string; link: string }) {
+  return (
+    <div className="wrap not-found">
+      <h1>There's no such page</h1>
+      <p>{what}</p>
+      <a className="btn" href={href}>{link}</a>
+    </div>
+  )
 }
 
 // ---------- icons ----------
