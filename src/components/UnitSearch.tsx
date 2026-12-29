@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Index } from '../data'
 import { ABBR, gospelsOf } from '../data'
 import { findUnits } from '../search'
@@ -9,6 +9,14 @@ export default function UnitSearch({ index }: { index: Index }) {
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)
   const results = useMemo(() => findUnits(index.units, q), [q, index])
+  // Keep the chosen line in view inside the list; the page itself stays where it is.
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = list.current, line = box?.children[sel] as HTMLElement | undefined
+    if (!box || !line) return
+    if (line.offsetTop < box.scrollTop) box.scrollTop = line.offsetTop - 6
+    else if (line.offsetTop + line.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = line.offsetTop + line.offsetHeight - box.clientHeight + 6
+  }, [sel])
   const go = (id: string) => { setQ(''); window.location.hash = `#/p/${id}` }
   return (
     <div className="search">
@@ -22,9 +30,9 @@ export default function UnitSearch({ index }: { index: Index }) {
           if (e.key === 'Escape') setQ('')
         }} />
       {results.length > 0 && (
-        <div className="card search-results">
+        <div className="card search-results" ref={list}>
           {results.map((u, i) => (
-            <a key={u.id} href={`#/p/${u.id}`} className={i === sel ? 'sel' : ''} ref={i === sel ? el => el?.scrollIntoView({ block: 'nearest' }) : undefined} onClick={() => setQ('')}>
+            <a key={u.id} href={`#/p/${u.id}`} className={i === sel ? 'sel' : ''} onClick={() => setQ('')}>
               <span>{u.title}</span>
               <span className="muted" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{gospelsOf(u).map(g => ABBR[g]).join(' · ')}</span>
             </a>

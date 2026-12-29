@@ -8,8 +8,9 @@ export function noteReadings(note: string): { word: string; gloss: string; editi
   })
 }
 
-/** Verses where the two texts compared agree and only the Greek printed on this site differs. */
-export const SBL_ONLY: Record<string, string> = {
+/** Verses where the two texts compared agree, and what the variant is about needs saying. */
+export const VERSE_NOTE: Record<string, string> = {
+  'mt 2:11': 'The printed editions behind the KJV differ here. Stephanus (1550) has εὗρον, “they found”, which is the form in the note below; the KJV itself says “they saw”, like the modern text.',
   'mk 1:1': 'Both texts this site compares, the modern critical text and the KJV\'s Greek, have “Son of God” here. The Greek printed on this site (SBLGNT) leaves the words out and ends at “Christ”. The English is translated from an edition that has them.',
 }
 

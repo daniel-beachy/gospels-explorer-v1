@@ -201,7 +201,7 @@ export interface OtPassage extends OtHead {
 }
 export const loadOtIndex = () => load<{ passages: OtMeta[] }>('ot/index.json')
 export const loadOt = (id: string) => load<OtPassage>(`ot/${id}.json`)
-export const findOt = (id: string) => loadOt(id).catch(async e => {
+export const findOt = (id: string) => loadOt(id).then(p => (p.id === id ? p : null)).catch(async e => {
   if ((await loadOtIndex()).passages.some(p => p.id === id)) throw e
   return null
 })

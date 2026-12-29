@@ -17,6 +17,7 @@ export function useRoute() {
 // ---------- loading ----------
 /** What is on the page but didn't load, each with a way to try again. */
 const failed = new Map<object, () => void>()
+const pending = new Set<object>()
 const watchers = new Set<() => void>()
 const tell = () => watchers.forEach(f => f())
 const watch = (f: () => void) => { watchers.add(f); return () => { watchers.delete(f) } }
@@ -30,11 +31,12 @@ export function usePromise<T>(fn: () => Promise<T>, deps: unknown[]): T | undefi
     let live = true
     const me = {}
     setV(undefined)
-    fn().then(x => { if (live) setV(() => x) }).catch(e => {
+    pending.add(me); tell()
+    fn().then(x => { if (live) { setV(() => x); pending.delete(me); tell() } }).catch(e => {
       console.error(e)
-      if (live) { failed.set(me, () => setTries(n => n + 1)); tell() }
+      if (live) { pending.delete(me); failed.set(me, () => setTries(n => n + 1)); tell() }
     })
-    return () => { live = false; if (failed.delete(me)) tell() }
+    return () => { live = false; pending.delete(me); failed.delete(me); tell() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, tries])
   return v
@@ -42,7 +44,9 @@ export function usePromise<T>(fn: () => Promise<T>, deps: unknown[]): T | undefi
 
 /** Stands in for a page until its data is there. */
 export function Loading({ children }: { children: ReactNode }) {
-  return <div className="loading">{useFailed() ? "This page couldn't load." : children}</div>
+  // Only when nothing is on its way any more: what failed may be a small part of the page.
+  const stuck = useSyncExternalStore(watch, () => failed.size > 0 && pending.size === 0)
+  return <div className="loading">{stuck ? "This page couldn't load." : children}</div>
 }
 
 /** Says so when something on the page didn't load, and tries again: on request, or when the connection is back. */

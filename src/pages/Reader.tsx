@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { G, Verse } from '../data'
 import { ABBR, GOSPELS, NAME, gospelsOf, loadFingerprints, loadGospel, loadIndex, loadOtIndex, loadVariants, otHref, prettyRefs } from '../data'
-import { SBL_ONLY, ownReadings } from '../variants'
+import { VERSE_NOTE, ownReadings } from '../variants'
 import { translit } from '../greek'
 import { DataBadge, Loading, NotFound, SchBadge, usePromise } from '../ui'
 
@@ -113,8 +113,8 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                   const [c, vn] = x.r.split(':')
                   const vk = x.r
                   const open = openVar.has(vk)
-                  const sblOnly = SBL_ONLY[`${g} ${vk}`]
-                  const flag = (x.var === 1 || sblOnly) && <button className="var-flag" aria-expanded={open} onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>
+                  const about = VERSE_NOTE[`${g} ${vk}`]
+                  const flag = (x.var === 1 || about) && <button className="var-flag" aria-expanded={open} onClick={() => toggle(setOpenVar, vk)}>◆ variant</button>
                   return (
                     <div className="rverse" key={x.r} id={`v-${c}-${vn}`}>
                       <div className="n">{vn}</div>
@@ -138,7 +138,7 @@ export default function Reader({ g, ch, v }: { g: G; ch: number; v: string | nul
                             {older[vk]?.map(o => <a key={o.href} className="ot-flag" href={o.href} title={`${o.title}: compare the words`}>{o.text}</a>)}
                           </div>
                         )}
-                        {open && sblOnly && <p className="var-own">{sblOnly}</p>}
+                        {open && about && <p className="var-own">{about}</p>}
                         {open && variants && <VariantBox words={variants[g][vk]} printed={x.w.map(t => t[0])} mode={varMode} setMode={setVarMode} />}
                       </div>
                     </div>
@@ -213,7 +213,7 @@ function VariantBox({ words, printed, mode, setMode }: { words?: import('../data
   )
 }
 
-const bare = (s: string) => s.replace(/[.,;·:]+$/, '')
+const bare = (s: string) => s.replace(/[.,;·:\u037e\u0387]+$/, '')
 const Gk = ({ w, gl }: { w: string; gl: string }) => <><span className="greek">{bare(w)}</span> “{bare(gl)}”</>
 
 /** TAGNT notes contain a few <i> tags; keep those, escape everything else. */

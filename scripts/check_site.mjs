@@ -116,7 +116,9 @@ check('the picture opens the passage behind a line, and Back keeps the filters',
   await page.click('.ot-filters .pill:has-text("John")')
   await page.selectOption('.ot-select select', 'Zec')
   await page.click('.ot-filters .seg button:has-text("Quoted")')
-  expect(await page.locator('.ot-line-mark').count() === 2, 'John quotes Zechariah twice')
+  // the address changes first and the picture follows, so give it a moment
+  await page.waitForFunction(() => document.querySelectorAll('.ot-line-mark').length === 2, null, { timeout: 2000 })
+    .catch(async () => { throw new Error(`John quotes Zechariah twice, not ${await page.locator('.ot-line-mark').count()} times`) })
   await page.evaluate(() => document.querySelector('.ot-line-mark').parentElement.dispatchEvent(new MouseEvent('click', { bubbles: true })))
   await page.waitForSelector('.ot-gos .tok')
   expect(page.url().includes('#/ot/zec-') && page.url().includes('in=jn-'), `went to ${page.url()}`)
@@ -196,7 +198,6 @@ check('the reader and the synopsis lead to the older passages', {}, async page =
 })
 
 // ---------- the second bug hunt (docs/bugs-found.md); the number is the bug's ----------
-const ready = page => page.waitForFunction(() => document.querySelector('h1') && !document.querySelector('.loading'))
 
 check('#1 Fingerprints gives the share of their own words', {}, async page => {
   await page.goto(`${base}#/fingerprints`)
@@ -205,7 +206,7 @@ check('#1 Fingerprints gives the share of their own words', {}, async page => {
 })
 
 check("#2 the KJV's Greek has its own words", {}, async page => {
-  for (const [path, word] of [['jn/1?v=18', 'υἱός'], ['lk/2?v=14', 'εὐδοκία'], ['mt/2?v=11', 'εὗρον']]) {
+  for (const [path, word] of [['jn/1?v=18', 'υἱός'], ['lk/2?v=14', 'εὐδοκία']]) {
     await page.goto(`${base}#/read/${path}`)
     await page.click('.seg button:has-text("KJV\'s Greek")')
     const words = (await page.locator('.var-stream .vw:visible .gk').allInnerTexts()).map(x => x.normalize('NFC'))
@@ -386,6 +387,32 @@ check('#14 a chapter finds all its passages, #15 also with a curly apostrophe', 
   expect((await look('lord’s prayer')).join() === "The Lord's Prayer", 'the curly apostrophe finds nothing')
   await page.fill('.search input', 'zzz')
   expect(/No passage found/.test(await page.locator('.search').innerText()), 'nothing says that nothing matches')
+})
+
+check('an open search list lets the page scroll', {}, async page => {
+  await page.goto(`${base}#/p/sower`)
+  await page.waitForSelector('.col .tok')
+  await page.fill('.search input', 'john')
+  await page.mouse.move(300, 600)
+  for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 200); await page.waitForTimeout(80); await page.mouse.move(300 + i * 20, 600) }
+  await page.waitForTimeout(200)
+  expect(await page.evaluate(() => scrollY) > 800, `the page is at ${await page.evaluate(() => scrollY)}`)
+  await page.evaluate(() => scrollTo(0, 0))
+  await page.fill('.search input', 'Mt 5-7')
+  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown')
+  const [l, b] = await page.evaluate(() => ['.search-results .sel', '.search-results'].map(q => document.querySelector(q).getBoundingClientRect()).map(r => r.bottom))
+  expect(l <= b, 'the chosen line is out of sight')
+})
+
+check('a failed part does not call a slow page broken', { offline: true }, async page => {
+  await page.route('**/data/ot/index.json', r => r.abort())
+  await page.goto(`${base}#/read/mk/1`)
+  await page.waitForSelector('.rverse')
+  await page.route('**/data/gospels/lk.json', async r => { await new Promise(x => setTimeout(x, 1000)); await r.continue() })
+  await page.goto(`${base}#/read/lk/1`)
+  await page.waitForTimeout(500)
+  expect(/Loading/.test(await page.locator('.loading').innerText()), 'says it could not load')
+  await page.waitForSelector('.rverse')
 })
 
 check('#16 a filter lets go of the line that was tapped', { ...PHONE, hasTouch: true, isMobile: true }, async page => {

@@ -63,7 +63,7 @@ export default function About() {
         </ul>
         <p>
           <b>Minor agreements</b> are words shared by Matthew and Luke in a passage they both have from Mark, where Mark
-          has nothing matching nearby. The site counts {s?.minorAgreements ?? 603} that involve a meaningful word or a run
+          has nothing matching nearby. The site counts {s?.minorAgreements ?? 599} that involve a meaningful word or a run
           of words. Many are trivial; a handful are famous puzzles.
         </p>
         <p>

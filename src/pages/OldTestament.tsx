@@ -16,7 +16,8 @@ export default function OldTestament({ query }: { query: URLSearchParams }) {
   const book = books.find(([b]) => b === query.get('book'))?.[0]
   const side: OtSide = query.get('with') === 'hebrew' ? 'h' : 'g'
   const set = (key: string, value?: string) => {
-    const q = new URLSearchParams(query)
+    // from the address itself: `query` is a moment behind it, and a quick second choice would undo the first
+    const q = new URLSearchParams(window.location.hash.split('?')[1])
     if (value) q.set(key, value); else q.delete(key)
     window.location.replace(`#/ot${q.size ? `?${q}` : ''}`)
   }

@@ -492,6 +492,10 @@ def readings(note):
     return out
 
 
+# The TR of the notes (Stephanus) has "they found"; the KJV and Scrivener's text of it have "they saw", like the modern text.
+KJV_AGREES = {("mt", "2:11")}
+
+
 def spell_out_readings(variants):
     """TAGNT keeps one word per line and names the other edition's form of it in a note. Where that
     edition is one of the two compared here, its form becomes a word of its own, beside the main one.
@@ -502,7 +506,7 @@ def spell_out_readings(variants):
             for i, w in enumerate(ws):
                 rs = readings(w[6])
                 na = next((r for r in rs if "NA28" in r[2]), None) if w[3] and not w[2] else None
-                tr = next((r for r in rs if "TR" in r[2]), None) if w[2] else None
+                tr = next((r for r in rs if "TR" in r[2]), None) if w[2] and (g, key) not in KJV_AGREES else None
                 if tr is None and w[2] and not w[3]:
                     tr = next((r for r in rs if "KJV" in r[2]), None)
                 na = na and [na[0], na[1], 1, 0, w[4], w[5], ""]

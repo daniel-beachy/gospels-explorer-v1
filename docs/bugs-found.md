@@ -20,14 +20,14 @@ Open `#/read/jn/1?v=18` and press "KJV's Greek (TR)": it reads "the only begotte
 
 Where: `scripts/build_data.py`, `build_variants`, keeps only the main word of each line and puts the other reading in the note (`w[6]`, for example `υἱός (T=huios) son - G5207=N-NSM in: Tyn+TR+Byz`); `VariantBox` in `pages/Reader.tsx` draws only the main words.
 
-**Fixed** (2026-12-29): where a note names one of the two texts, its form is now a word of its own (`spell_out_readings`): 1,568 for the KJV's Greek, 10 for the modern text. Words stand in the modern order; the box says so where the KJV's differs. Left: in a dozen places in Mark the notes give NA28 the KJV's form, while the "modern" reading shown is the one the source itself puts first.
+**Fixed** (2026-12-29): where a note names one of the two texts, its form is now a word of its own (`spell_out_readings`): 1,567 for the KJV's Greek, 10 for the modern text. Words stand in the modern order; the box says so where the KJV's differs. Left: in a dozen places in Mark the notes give NA28 the KJV's form, while the "modern" reading shown is the one the source itself puts first. Matthew 2:11 keeps "they saw" in both texts, as the KJV has it, with a line on the 1550 edition's "they found". John 7:39 follows the source, which gives the KJV οὔπω; another copy of the TR has οὐδέπω, with the same meaning.
 
 ### 3. Forms of "them" and "her" are listed as "himself", which makes a false signature word for Luke
 Click αὐτούς ("them") in Mark 1:20 in the synopsis `#/p/call-disciples`: "Dictionary form ἑαυτοῦ (heautou)", though the grammar line rightly says personal pronoun. It should be αὐτός. This holds for 286 words in the four Gospels: every αὐτούς, αὐτήν and αὐτάς but five. (αὐτόν and the rest are right.) Their Strong's number in the box, G848, is off in the same way. So Fingerprints shows ἑαυτοῦ, 178 times, among the words Luke reaches for; the real reflexive stands there 60 times. The Reader lights these words up as Luke's signature, and the counts of αὐτός are too low (it is one of Mark's top three).
 
 Where: the lemma column that `scripts/build_data.py`, `load_tokens`, takes over as it is. The wrong ones have a code starting `P-` *and* Strong's 848. The code alone won't do: ἑαυτοὺς in Mark 1:27 and one ἑαυτοῦ in Luke 14:26 are real reflexives coded `P-`. Lemmas also decide what counts as the same word in the alignment, so look at the synopsis numbers after a fix.
 
-**Fixed** (2026-12-29): 286 words moved to αὐτός (G846); ἑαυτοῦ is gone from Luke's signature words. The alignment moved a little with it (599 minor agreements, 603 before).
+**Fixed** (2026-12-29): 286 words moved to αὐτός (G846); ἑαυτοῦ is gone from Luke's signature words. The alignment moved a little with it (599 minor agreements, 603 before); two AI notes that quote a count were put right.
 
 ### 4. The names over the columns are hidden while you scroll the synopsis
 At every desktop width tried (1024 to 2000 px), open a passage told by two or more Gospels, such as `#/p/sower`, and scroll down. The heading with the Gospel's name is meant to stay in view, but it sticks at 118 px while the bar of controls reaches down to 160 px (its buttons take two rows), so the heading is completely behind it. Three columns of Greek, and nothing says which is whose.
@@ -108,7 +108,7 @@ In "Find a passage" (on every synopsis page), "John 3" gives only "Nicodemus and
 
 Where: `components/UnitSearch.tsx`: a missing verse becomes verse 1.
 
-**Fixed** (2026-12-29): chapters and ranges find every passage in them.
+**Fixed** (2026-12-29): chapters and ranges find every passage in them, and "Mt 5.3", "5:3ff" or "3:16b" work too.
 
 ### 15. Searching with a phone's own apostrophe finds nothing
 "lord’s prayer" with the curly apostrophe that iPhones type by default gives no result; "lord's prayer" does. 24 titles have an apostrophe or a quotation mark. When nothing matches, nothing says so.
@@ -122,7 +122,7 @@ At 375 px on `#/ot`, tap a line (its box opens), then choose a Gospel that the l
 
 Where: `components/OtMap.tsx`: `touched` outlives the filter.
 
-**Fixed** (2026-12-29): a line that the filter takes away is let go.
+**Fixed** (2026-12-29): a line that the filter takes away is let go. Left: a tap on a faded passage, which has no line under the filter, does nothing.
 
 ## Minor
 
@@ -160,3 +160,12 @@ Where: the `setTimeout` in the discovery effect and in `showCite`, `pages/Passag
 Where: taken over from the source data in `scripts/build_data.py`.
 
 **Fixed** (2026-12-29): all seven corrected (`fix_lemma`).
+
+## Found while fixing
+
+### 22. Two filters chosen in quick succession: the second undoes the first
+`#/ot`: the check for the picture failed now and then, on the old build too. A second choice within a moment of the first started from the old address and dropped the first one.
+
+Where: `set` in `pages/OldTestament.tsx`.
+
+**Fixed** (2026-12-29): it starts from the address itself. The check fails about two times in three on the old build.
